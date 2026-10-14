@@ -16,3 +16,7 @@ const worker=await readFile('dist/sw.js','utf8');
 if(!worker.includes('__COMPANY_IDLE_CACHE_VERSION__'))throw new Error('Offline worker version marker is missing');
 await writeFile('dist/sw.js',worker.replace('__COMPANY_IDLE_CACHE_VERSION__',version));
 console.log(JSON.stringify({offlineVersion:version,offlineFiles:paths.length}));
+// Hosting adaptation runs after the static game is complete. The existing
+// package metadata and browser application bytes remain unchanged.
+const { buildSitesWorker } = await import('./build-sites-worker.mjs');
+console.log(JSON.stringify(await buildSitesWorker()));

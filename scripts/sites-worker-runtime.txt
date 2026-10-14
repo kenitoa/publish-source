@@ -1,0 +1,56 @@
+// Bounded decoded-byte LRU avoids retaining all raster buffers in an isolate.
+const MAX_DECODED_BYTES=4*1024*1024;
+const decodedCache=new Map();
+let decodedBytes=0;
+let decodeCount=0;
+function headersFor(pathname){
+  const headers=new Headers();
+  for(const [pattern,values] of HEADER_RULES){
+    if(pattern.endsWith('*')?pathname.startsWith(pattern.slice(0,-1)):pathname===pattern){
+      for(const [name,value] of Object.entries(values))headers.set(name,value);
+    }
+  }
+  return headers;
+}
+function failure(request,status){
+  const headers=headersFor('/');headers.set('Cache-Control','no-store');
+  headers.set('Content-Type','text/plain; charset=utf-8');
+  return new Response(request.method==='HEAD'?null:'Request unavailable',{status,headers});
+}
+function decode(pathname,entry){
+  const previous=decodedCache.get(pathname);
+  if(previous){decodedCache.delete(pathname);decodedCache.set(pathname,previous);return previous;}
+  const binary=atob(entry[2]);const bytes=new Uint8Array(binary.length);
+  for(let index=0;index<binary.length;index++)bytes[index]=binary.charCodeAt(index);
+  if(bytes.length!==entry[1])throw new Error('Embedded asset length differs');
+  decodeCount++;
+  if(bytes.length<=MAX_DECODED_BYTES){
+    while(decodedBytes+bytes.length>MAX_DECODED_BYTES&&decodedCache.size){
+      const oldest=decodedCache.keys().next().value;decodedBytes-=decodedCache.get(oldest).length;decodedCache.delete(oldest);
+    }
+    decodedCache.set(pathname,bytes);decodedBytes+=bytes.length;
+  }
+  return bytes;
+}
+// Direct module diagnostics only; this exposes no HTTP endpoint or user data.
+export function assetCacheState(){return {entries:decodedCache.size,decodedBytes,decodeCount,maxDecodedBytes:MAX_DECODED_BYTES};}
+export default {
+  fetch(request){
+    if(request.method!=='GET'&&request.method!=='HEAD'){
+      const response=failure(request,405);response.headers.set('Allow','GET, HEAD');return response;
+    }
+    let pathname;
+    try{
+      const url=new URL(request.url);
+      if(url.protocol!=='http:'&&url.protocol!=='https:')return failure(request,400);
+      if(/%2f|%5c/i.test(url.pathname))return failure(request,403);
+      pathname=decodeURIComponent(url.pathname);
+    }catch{return failure(request,400);}
+    if(/[\u0000-\u001f\u007f\\]/.test(pathname)||pathname.includes('//')||pathname.split('/').some(part=>part==='.'||part==='..'))return failure(request,403);
+    const key=pathname==='/'?'/index.html':pathname;
+    const entry=Object.hasOwn(FILES,key)?FILES[key]:undefined;
+    if(!entry)return failure(request,404);
+    const headers=headersFor(key);headers.set('Content-Type',entry[0]);headers.set('Content-Length',String(entry[1]));
+    return new Response(request.method==='HEAD'?null:decode(key,entry),{status:200,headers});
+  }
+};

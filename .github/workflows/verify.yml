@@ -38,6 +38,8 @@ jobs:
         run: npm run test -- tests/campaign-route.test.ts tests/meta-route.test.ts tests/economy-strategies.test.ts tests/strategy-extensions.test.ts src/domain/history-checkpoint.test.ts
       - name: Operations and ownership tests
         run: node --test scripts/server-manager.test.mjs
+      - name: Validate Sites delivery boundaries and security policy
+        run: node --test scripts/sites-worker.test.mjs
       - name: Preserve canonical authored content
         run: node scripts/verify-canonical-sources.mjs
       - run: npm run build
