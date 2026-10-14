@@ -1,0 +1,184 @@
+{
+  "research": [
+    {
+      "id": "RE01",
+      "name": "업그레이드 예약",
+      "office": 1,
+      "cost_c": 120,
+      "seconds": 60,
+      "requires": [],
+      "effects": {
+        "rule_slots": 1
+      },
+      "desc": "부서 하나의 목표 레벨·지출 한도 예약. 일괄 구매는 연구 없이 사용."
+    },
+    {
+      "id": "RE02",
+      "name": "고객 노트",
+      "office": 2,
+      "cost_c": 300,
+      "seconds": 180,
+      "requires": [
+        "RE01"
+      ],
+      "effects": {
+        "sales": 0.05
+      },
+      "desc": "영업 처리량 +5%."
+    },
+    {
+      "id": "RE03",
+      "name": "표준 작업서",
+      "office": 2,
+      "cost_c": 360,
+      "seconds": 180,
+      "requires": [
+        "RE01"
+      ],
+      "effects": {
+        "development": 0.05
+      },
+      "desc": "개발 처리량 +5%."
+    },
+    {
+      "id": "RE04",
+      "name": "출고 체크리스트",
+      "office": 2,
+      "cost_c": 400,
+      "seconds": 180,
+      "requires": [
+        "RE01"
+      ],
+      "effects": {
+        "delivery": 0.05
+      },
+      "desc": "납품 처리량 +5%."
+    },
+    {
+      "id": "RE05",
+      "name": "경영·투자 분석",
+      "office": 3,
+      "cost_c": 2400,
+      "seconds": 600,
+      "requires": [
+        "RE02",
+        "RE03",
+        "RE04"
+      ],
+      "effects": {
+        "analysis_presets": true
+      },
+      "desc": "공개 데이터 비교·보고서 프리셋. 기본 정보는 무료, 미래 정보 제공 없음."
+    },
+    {
+      "id": "RE06",
+      "name": "부서 공통 언어",
+      "office": 3,
+      "cost_c": 3200,
+      "seconds": 900,
+      "requires": [
+        "RE03"
+      ],
+      "effects": {
+        "all": 0.05
+      },
+      "desc": "세 부서 처리량 각각 +5%."
+    },
+    {
+      "id": "RE07",
+      "name": "파트너 관리",
+      "office": 4,
+      "cost_c": 25000,
+      "seconds": 1800,
+      "requires": [
+        "RE02",
+        "RE06"
+      ],
+      "effects": {
+        "sales": 0.05
+      },
+      "desc": "영업 처리량 추가 +5%."
+    },
+    {
+      "id": "RE08",
+      "name": "검증 자동화",
+      "office": 4,
+      "cost_c": 28000,
+      "seconds": 1800,
+      "requires": [
+        "RE03",
+        "RE06"
+      ],
+      "effects": {
+        "development": 0.05
+      },
+      "desc": "개발 처리량 추가 +5%."
+    },
+    {
+      "id": "RE09",
+      "name": "통합 납품",
+      "office": 4,
+      "cost_c": 30000,
+      "seconds": 1800,
+      "requires": [
+        "RE04",
+        "RE06"
+      ],
+      "effects": {
+        "delivery": 0.05
+      },
+      "desc": "납품 처리량 추가 +5%."
+    },
+    {
+      "id": "RE10",
+      "name": "조직 지식 저장소",
+      "office": 5,
+      "cost_c": 1000000,
+      "seconds": 3600,
+      "requires": [
+        "RE07",
+        "RE08",
+        "RE09"
+      ],
+      "effects": {
+        "all": 0.1
+      },
+      "desc": "세 부서 처리량 각각 +10%."
+    },
+    {
+      "id": "RE11",
+      "name": "프로젝트 프리셋",
+      "office": 5,
+      "cost_c": 3000000,
+      "seconds": 3600,
+      "requires": [
+        "RE05",
+        "RE10"
+      ],
+      "effects": {
+        "contract_presets": 5
+      },
+      "desc": "프로젝트 배치 프리셋 5개. 동시 계약 슬롯 자체를 늘리지 않음."
+    },
+    {
+      "id": "RE12",
+      "name": "회사의 운영 원칙",
+      "office": 6,
+      "cost_c": 20000000,
+      "seconds": 7200,
+      "requires": [
+        "RE10"
+      ],
+      "effects": {
+        "all": 0.05,
+        "final_project": true
+      },
+      "desc": "세 부서 처리량 각각 +5%, 대표 프로젝트 해금."
+    }
+  ],
+  "research_capacity_bonus_cap": 0.3,
+  "active_slots": 1,
+  "queue_slots": 3,
+  "cancel_refund_ratio": 1,
+  "rule_check_seconds": 30
+}

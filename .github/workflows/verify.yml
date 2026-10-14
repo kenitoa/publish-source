@@ -1,0 +1,102 @@
+name: Verify company idle release
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code-and-package:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test
+      - name: Replay complete economy and bounded long histories
+        env:
+          RUN_CAMPAIGN_ROUTE: '1'
+          RUN_META_ROUTE: '1'
+          RUN_ECONOMY_STRATEGIES: '1'
+          RUN_EXTENDED_STRATEGIES: '1'
+          RUN_LONG_HISTORY: '1'
+        run: npm run test -- tests/campaign-route.test.ts tests/meta-route.test.ts tests/economy-strategies.test.ts tests/strategy-extensions.test.ts src/domain/history-checkpoint.test.ts
+      - name: Operations and ownership tests
+        run: node --test scripts/server-manager.test.mjs
+      - name: Preserve canonical authored content
+        run: node scripts/verify-canonical-sources.mjs
+      - run: npm run build
+      - name: Verify exact HTTP build and security headers
+        shell: pwsh
+        run: |
+          $env:COMPANY_IDLE_NO_BROWSER = '1'
+          & ./scripts/play-built.ps1 -Port 4184
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          try {
+            node scripts/verify-release-http.mjs http://127.0.0.1:4184/
+            $verificationExit = $LASTEXITCODE
+          } finally {
+            & ./scripts/manage-server.ps1 -Action Stop -Port 4184
+          }
+          exit $verificationExit
+      - name: Build standalone archive and checksum
+        run: node scripts/package-game.mjs
+      - name: Validate packaged content hashes
+        run: node scripts/verify-package.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: code-package-${{ github.sha }}
+          path: |
+            dist/
+            output/game/package-*.json
+            output/game/release-http-report.json
+            output/game/canonical-preservation.json
+            output/game/*실행본*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  browsers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.22.3'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npx playwright test -c playwright.crossbrowser.config.ts --project='${{ matrix.engine }}-*'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: browser-${{ matrix.engine }}-${{ github.sha }}
+          path: |
+            output/game/crossbrowser/
+            output/game/screenshots/
+            dist/offline-manifest.json
+          if-no-files-found: error
+          retention-days: 14

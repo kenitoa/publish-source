@@ -1,0 +1,3961 @@
+[
+  {
+    "id": "GP-P01",
+    "title": "상점 자료 정리 출시",
+    "originalEntityId": "P01",
+    "category": "capability",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P01"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P01",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [],
+    "activation": "본사 생성 직후 이미 출시된 P01의 상태를 확인하는 초기 목표다. 유료 개발·추가 대기는 없다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P01",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": 0,
+    "workPerUnit": {
+      "sales": 1,
+      "development": 1,
+      "delivery": 1
+    },
+    "basePriceMinor": 500,
+    "whyThisGoal": "처음부터 있는 균형 제품으로 생산·비용·병목을 이해한다. 후반에도 균형 회사의 유효 상품으로 남는다.",
+    "progressDisplay": "P01 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 0 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "새 본사에 P01 출시ID와 배분10,000 bps가 존재하는지 확인한다.",
+      "초기 세 부서와 단가5 C·기본비용20%·순이익80% 설명을 확인하고 원하는 다음 목표를 고정한다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계1와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "초기 P01 출시ID가 존재하면 자동 완료 기록만 남긴다. 초기화 또는 재열람으로 지원금이나 출시 보상을 새로 만들지 않는다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GS-B00",
+      "GK-K01"
+    ],
+    "estimatedTime": "개발 작업 자체 0 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "새 본사 P01 출시·배분100%가 저장되면 GP-P01은 완료다. 시작 회사현금200 C는 이 목표 때문에 증가하거나 감소하지 않는다."
+  },
+  {
+    "id": "GP-P02",
+    "title": "동네 홍보 배너 출시",
+    "originalEntityId": "P02",
+    "category": "capability",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P02"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P02",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02"
+    ],
+    "activation": "사무실 단계2 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P02",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 15000,
+    "startDurationSeconds": 90,
+    "workPerUnit": {
+      "sales": 2,
+      "development": 3,
+      "delivery": 1
+    },
+    "basePriceMinor": 1400,
+    "whyThisGoal": "개발 편중 [2,3,1] 작업 비율을 활용해 배너 고객과 K02를 만난다. 단가14 C만 보고 P01보다 항상 우수하다고 판단하지 않는다.",
+    "progressDisplay": "P02 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 150 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 150 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 15,000 minor를 한 번 차감하고 90 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계2와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P02의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K02",
+      "Q11"
+    ],
+    "estimatedTime": "개발 작업 자체 90 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 150 C를 지불하고 작업이 시작되면 t+90에 P02 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P03",
+    "title": "예약 안내 서비스 출시",
+    "originalEntityId": "P03",
+    "category": "capability",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P03"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P03",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02"
+    ],
+    "activation": "사무실 단계2 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P03",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 18000,
+    "startDurationSeconds": 120,
+    "workPerUnit": {
+      "sales": 3,
+      "development": 2,
+      "delivery": 2
+    },
+    "basePriceMinor": 1100,
+    "whyThisGoal": "남는 영업 용량을 예약 안내로 바꾸고 첫 품질 계약 K09를 준비한다. [6,4,5] 용량에서는 100% 기준 P01보다 매출이 높지만 모든 용량에서 같지는 않다.",
+    "progressDisplay": "P03 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 180 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 180 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 18,000 minor를 한 번 차감하고 120 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계2와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P03의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K09",
+      "Q11"
+    ],
+    "estimatedTime": "개발 작업 자체 120 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 180 C를 지불하고 작업이 시작되면 t+120에 P03 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P04",
+    "title": "작은 매장 운영 앱 출시",
+    "originalEntityId": "P04",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P04"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P04",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03"
+    ],
+    "activation": "사무실 단계3 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P04",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 150000,
+    "startDurationSeconds": 300,
+    "workPerUnit": {
+      "sales": 7,
+      "development": 12,
+      "delivery": 4
+    },
+    "basePriceMinor": 5400,
+    "whyThisGoal": "개발이 충분한 회사의 매장 앱과 품질70 계약 K10을 준비한다. 개발12 work가 병목이 되는지 비교한다.",
+    "progressDisplay": "P04 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 1,500 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 1,500 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 150,000 minor를 한 번 차감하고 300 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계3와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P04의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K10",
+      "Q19"
+    ],
+    "estimatedTime": "개발 작업 자체 300 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 1,500 C를 지불하고 작업이 시작되면 t+300에 P04 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P05",
+    "title": "고객 교육 패키지 출시",
+    "originalEntityId": "P05",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P05"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P05",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03"
+    ],
+    "activation": "사무실 단계3 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P05",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 120000,
+    "startDurationSeconds": 300,
+    "workPerUnit": {
+      "sales": 8,
+      "development": 4,
+      "delivery": 12
+    },
+    "basePriceMinor": 5200,
+    "whyThisGoal": "납품·지원 중심의 교육 제품과 K03를 준비한다. 낮은 개발4 work 대신 납품12 work의 부담을 확인한다.",
+    "progressDisplay": "P05 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 1,200 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 1,200 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 120,000 minor를 한 번 차감하고 300 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계3와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P05의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K03",
+      "Q19"
+    ],
+    "estimatedTime": "개발 작업 자체 300 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 1,200 C를 지불하고 작업이 시작되면 t+300에 P05 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P06",
+    "title": "지역 브랜드 사이트 출시",
+    "originalEntityId": "P06",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P06"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P06",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03"
+    ],
+    "activation": "사무실 단계3 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P06",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 160000,
+    "startDurationSeconds": 360,
+    "workPerUnit": {
+      "sales": 9,
+      "development": 9,
+      "delivery": 9
+    },
+    "basePriceMinor": 4500,
+    "whyThisGoal": "[9,9,9] 균형 운영과 지역 브랜드 이야기를 연다. 업무당 단가5 C는 P01과 같으므로 새 이름만으로 효율 배수를 기대하지 않는다.",
+    "progressDisplay": "P06 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 1,600 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 1,600 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 160,000 minor를 한 번 차감하고 360 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계3와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P06의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "Q19",
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "개발 작업 자체 360 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 1,600 C를 지불하고 작업이 시작되면 t+360에 P06 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P07",
+    "title": "지역 예약 플랫폼 출시",
+    "originalEntityId": "P07",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P07"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P07",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04"
+    ],
+    "activation": "사무실 단계4 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P07",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 1200000,
+    "startDurationSeconds": 900,
+    "workPerUnit": {
+      "sales": 18,
+      "development": 25,
+      "delivery": 12
+    },
+    "basePriceMinor": 11600,
+    "whyThisGoal": "개발형 지역 플랫폼을 출시해 장기 고객망 K05를 준비한다. 슬롯과 현금의 장기 계획을 선택하게 한다.",
+    "progressDisplay": "P07 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 12,000 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 12,000 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 1,200,000 minor를 한 번 차감하고 900 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계4와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P07의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K05"
+    ],
+    "estimatedTime": "개발 작업 자체 900 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 12,000 C를 지불하고 작업이 시작되면 t+900에 P07 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P08",
+    "title": "배송 관리 솔루션 출시",
+    "originalEntityId": "P08",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P08"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P08",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04"
+    ],
+    "activation": "사무실 단계4 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P08",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 1000000,
+    "startDurationSeconds": 900,
+    "workPerUnit": {
+      "sales": 24,
+      "development": 16,
+      "delivery": 32
+    },
+    "basePriceMinor": 14200,
+    "whyThisGoal": "납품형 배송 솔루션과 K04를 준비한다. 납품32 work를 감당할 직원·연구와 다른 제품의 여유를 비교한다.",
+    "progressDisplay": "P08 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 10,000 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 10,000 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 1,000,000 minor를 한 번 차감하고 900 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계4와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P08의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K04"
+    ],
+    "estimatedTime": "개발 작업 자체 900 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 10,000 C를 지불하고 작업이 시작되면 t+900에 P08 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P09",
+    "title": "지역 데이터 보고서 출시",
+    "originalEntityId": "P09",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P09"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P09",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04"
+    ],
+    "activation": "사무실 단계4 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P09",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 1400000,
+    "startDurationSeconds": 1200,
+    "workPerUnit": {
+      "sales": 36,
+      "development": 48,
+      "delivery": 18
+    },
+    "basePriceMinor": 22400,
+    "whyThisGoal": "지역 데이터 제품과 품질80 K11의 기반을 만든다. 제품 단계4와 계약 단계5는 서로 다른 해금 조건이다.",
+    "progressDisplay": "P09 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 14,000 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 14,000 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 1,400,000 minor를 한 번 차감하고 1,200 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계4와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P09의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K11"
+    ],
+    "estimatedTime": "개발 작업 자체 1,200 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 14,000 C를 지불하고 작업이 시작되면 t+1,200에 P09 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P10",
+    "title": "도시 에너지 최적화 출시",
+    "originalEntityId": "P10",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P10"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P10",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05"
+    ],
+    "activation": "사무실 단계5 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P10",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 25000000,
+    "startDurationSeconds": 1800,
+    "workPerUnit": {
+      "sales": 60,
+      "development": 40,
+      "delivery": 80
+    },
+    "basePriceMinor": 35600,
+    "whyThisGoal": "도시 에너지 고객과 장기 K07를 연다. 가격356 C보다 납품80 work와 충분한 생산 배분이 실제 속도를 결정한다.",
+    "progressDisplay": "P10 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 250,000 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 250,000 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 25,000,000 minor를 한 번 차감하고 1,800 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계5와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P10의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K07"
+    ],
+    "estimatedTime": "개발 작업 자체 1,800 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 250,000 C를 지불하고 작업이 시작되면 t+1,800에 P10 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P11",
+    "title": "기업 연결 API 출시",
+    "originalEntityId": "P11",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P11"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P11",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05"
+    ],
+    "activation": "사무실 단계5 이상일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P11",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 30000000,
+    "startDurationSeconds": 2400,
+    "workPerUnit": {
+      "sales": 80,
+      "development": 96,
+      "delivery": 64
+    },
+    "basePriceMinor": 46000,
+    "whyThisGoal": "개발 중심 기업 연결과 K06를 준비한다. 개발96 work에 대비해 직원·연구·시너지를 조합한다.",
+    "progressDisplay": "P11 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 300,000 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 300,000 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 30,000,000 minor를 한 번 차감하고 2,400 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계5와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P11의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K06"
+    ],
+    "estimatedTime": "개발 작업 자체 2,400 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 300,000 C를 지불하고 작업이 시작되면 t+2,400에 P11 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GP-P12",
+    "title": "모두의 업무 플랫폼 출시",
+    "originalEntityId": "P12",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-001",
+      "rules/ch05_products.json#PRD-002",
+      "rules/ch05_products.json#PRD-003",
+      "rules/ch05_products.json#PRD-004",
+      "design/economy_parameters.json#products.P12"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GP-P12",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE06",
+      "GR-RE12"
+    ],
+    "activation": "사무실 단계6 이상 및 RE12 완료일 때 개발 가능한 목표로 표시한다. 목표 고정만으로 구매하지 않는다.",
+    "conditions": [
+      {
+        "metric": "productStatus:P12",
+        "operator": "eq",
+        "target": "launched",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 500000000,
+    "startDurationSeconds": 3600,
+    "workPerUnit": {
+      "sales": 200,
+      "development": 200,
+      "delivery": 200
+    },
+    "basePriceMinor": 100000,
+    "whyThisGoal": "본편 대표제품과 필수 K08를 준비한다. [200,200,200] 균형 업무당 단가5 C이므로 목적은 숨은 수익 배수가 아니라 대표작·고객망·완주 연결이다.",
+    "progressDisplay": "P12 잠김/개발 가능/예약/개발 중/출시 완료. 개발비 5,000,000 C, 남은 회사초, 현재 판매 배분은 따로 표시한다.",
+    "actions": [
+      "현재 부서 최종 용량에서 P01과 이 제품의 수량/min·매출/min·순이익/min을 비교한다. 가격만으로 자동 추천하지 않는다.",
+      "개발비 5,000,000 C를 확인하고 활성 개발1·대기2의 공석에 직접 시작 또는 예약한다. 예약에는 돈을 차감하지 않는다.",
+      "실제 시작 시 500,000,000 minor를 한 번 차감하고 3,600 회사초를 진행한다. 기존 상품 판매는 계속하며 진행중 개발은 취소하지 않는다.",
+      "출시 완료를 기록한다. 판매하려면 사용자가 유효 포트폴리오로 배분을 바꾸며 출시만으로 기존 배분을 변경하지 않는다."
+    ],
+    "blockedHints": [
+      "단계 부족: 현재/필요 단계6와 연결 사무실 게이트를 보여 준다. 실제 경과분만으로 해금하지 않는다.",
+      "현금 부족: 개발비-현재 회사현금의 양수 부족액만 표시한다. 투자 계좌·주문 예약금·아직 받을 계약금은 사용할 현금이 아니다.",
+      "개발 공석 부족: 현재 작업과 FIFO 앞선 예약을 보여 준다. 머리 자금 부족 시 뒤 상품이 자동 추월하지 않는다.",
+      "P12라면 RE12 완료가 먼저 필요하다. 다른 제품에는 표 외 연구·직원·주식 조건을 추가하지 않는다."
+    ],
+    "completion": "P12의 고유 출시ID가 확정 저장된 경계에 목표를 1회 완료한다. 예약 등록·비용 지급·개발 시작은 완료가 아니다.",
+    "existingEffects": "기존 제품 출시·도감·연계 일화 접근만 유지한다. 목표 카드 완료로 개발비 환불, 현금 선물, 단가·마진·용량 보너스를 지급하지 않는다.",
+    "nextGoalIds": [
+      "GK-K08",
+      "Q26"
+    ],
+    "estimatedTime": "개발 작업 자체 3,600 회사초. 단계·선행연구·현금 모으기·FIFO 대기는 별도이며 달력 출시시간 보장이 아니다. 부재 인정은 최대24시간이다.",
+    "successExample": "조건을 만족해 회사초 t에 5,000,000 C를 지불하고 작업이 시작되면 t+3,600에 P12 출시ID와 목표 완료 기록이 확정된다. 그동안의 일반 생산수익은 별도이며 목표 추가 현금은0 C다."
+  },
+  {
+    "id": "GS-B00",
+    "title": "서하늘에게 반복 업무 위임",
+    "originalEntityId": "B00",
+    "category": "capability",
+    "release": "P0",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch03_production.json#PRO-001",
+      "rules/ch04_staff.json#EMP-001",
+      "rules/ch08_campaign.json#STG-006",
+      "design/economy_parameters.json#startingState.automationCoordinator"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-B00",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GP-P01"
+    ],
+    "activation": "튜토리얼 소개 확인 또는 건너뛰기 뒤 B00 후보를 언제든 확인한다. 120 C를 직접 확인해 채용한다.",
+    "conditions": [
+      {
+        "metric": "coordinatorHired:B00",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 12000,
+    "startDurationSeconds": 0,
+    "whyThisGoal": "첫 자동화 전에도1 work/min 기본 처리가 흐른다. 위임 뒤 세 부서 정상 용량을 사용해 Lv.1 기준 P01 순이익4→16 C/min으로 바뀐다.",
+    "progressDisplay": "B00 미채용/채용 완료·필요120 C·현재 회사현금·차감 후 잔액. 별도 활동 슬롯과 XP는 없음.",
+    "actions": [
+      "120 C 채용 가격과 위임하는 수주·처리·수금을 확인한다.",
+      "B00 채용을 승인하고 다음1초 경계에 채용·자동화 상태가 함께 저장된 결과를 확인한다.",
+      "자동화 직후 [영업6,개발4,납품5]에서 개발 병목을 확인한다. 부서 직원12명의 채용과 구분한다."
+    ],
+    "blockedHints": [
+      "회사 현금이120 C보다 작으면 부족액과 기본 자동 수익을 표시한다. 클릭 연타·뽑기·현실 결제를 요구하지 않는다.",
+      "중복 채용 요청은 추가 차감 없이 기존 상태를 반환한다. B00는 직원 활동·멘토 슬롯을 사용하지 않는다."
+    ],
+    "completion": "B00 고유 채용과 자동 운영 ON이 함께 확정된 뒤1회 완료한다. 소개 대사 읽기만으로 완료하거나 가상의 직원을 복제하지 않는다.",
+    "existingEffects": "기존 정상 자동화 해금만 적용한다. B00 가산 용량0%, 부서 XP 없음, 목표 추가 현금0 C다.",
+    "nextGoalIds": [
+      "Q03",
+      "OP-BOTTLENECK",
+      "GS-S01",
+      "GS-D01",
+      "GS-O01"
+    ],
+    "estimatedTime": "채용 작업 대기시간0초·실제 확정은 다음1초 경계. 첫1~2분은 소개 탐색 목표이며 시간 잠금이나 보상 트리거가 아니다.",
+    "successExample": "준비금200+온보딩 지원40-채용120=명목120 C가 남는다. 실제 경과 생산수익은 별도다. GS-B00의 추가 지원금은0 C다."
+  },
+  {
+    "id": "GS-S01",
+    "title": "민서 확정 채용",
+    "originalEntityId": "S01",
+    "category": "capability",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "기획서16.1의 P0 직원3명은 이름 미지정이다. 목표서에서 S01/D01/O01을 P0 표시·코칭 대상으로 선택한 세부 명확화이며 원본 배포범위 확정값이 아니다.",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.S01"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-S01",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [],
+    "activation": "사무실 단계1 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 200 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:S01",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 20000,
+    "startDurationSeconds": 0,
+    "department": "sales",
+    "baseCapacityBonusBps": 1000,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "낮은 초기 비용의 영업 보강과 D01 동시 활동 시 SY01 첫 약속의 조건을 제공한다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 200 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계1와 회사 현금 200 C를 확인하고 인물의 고정 부서·기본 가산 10%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 1단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "S01 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 10%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-TEAM",
+      "GS-D01",
+      "Q22"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 민서를 회사현금 300 C에서 채용하면 해당 확정경계 기준 200 C만 지출해100 C가 남는다. 미배치여도 GS-S01는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-S02",
+    "title": "유나 확정 채용",
+    "originalEntityId": "S02",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.S02"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-S02",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02"
+    ],
+    "activation": "사무실 단계2 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 800 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:S02",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 80000,
+    "startDurationSeconds": 0,
+    "department": "sales",
+    "baseCapacityBonusBps": 1200,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "영업 기본12%와 O03 동시 활동 시 SY03 고객의 다음 날을 선택한다. 공개 정보 요약은 미래 주가 예측이 아니다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 800 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계2와 회사 현금 800 C를 확인하고 인물의 고정 부서·기본 가산 12%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 2단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "S02 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 12%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-TEAM",
+      "GS-O03",
+      "Q22"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 유나를 회사현금 900 C에서 채용하면 해당 확정경계 기준 800 C만 지출해100 C가 남는다. 미배치여도 GS-S02는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-S03",
+    "title": "건우 확정 채용",
+    "originalEntityId": "S03",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.S03"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-S03",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03"
+    ],
+    "activation": "사무실 단계3 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 10,000 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:S03",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 1000000,
+    "startDurationSeconds": 0,
+    "department": "sales",
+    "baseCapacityBonusBps": 1400,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "영업 기본14%를 확보해 B2B 고객 이야기를 연다. 장기 계약의 완료금에 별도 개인 배수를 붙이지 않는다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 10,000 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계3와 회사 현금 10,000 C를 확인하고 인물의 고정 부서·기본 가산 14%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 3단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "S03 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 14%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-LEARNING",
+      "Q22",
+      "Q28"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 건우를 회사현금 10,100 C에서 채용하면 해당 확정경계 기준 10,000 C만 지출해100 C가 남는다. 미배치여도 GS-S03는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-S04",
+    "title": "세진 확정 채용",
+    "originalEntityId": "S04",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.S04"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-S04",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05"
+    ],
+    "activation": "사무실 단계5 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 250,000 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:S04",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 25000000,
+    "startDurationSeconds": 0,
+    "department": "sales",
+    "baseCapacityBonusBps": 1800,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "영업 기본18%의 후반 대안이다. 초기 숙련 인물·시너지와 교체 기회비용을 비교하며 도시 파트너 이야기를 연다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 250,000 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계5와 회사 현금 250,000 C를 확인하고 인물의 고정 부서·기본 가산 18%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 5단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "S04 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 18%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-LEARNING",
+      "Q22",
+      "Q28"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 세진를 회사현금 250,100 C에서 채용하면 해당 확정경계 기준 250,000 C만 지출해100 C가 남는다. 미배치여도 GS-S04는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-D01",
+    "title": "도현 확정 채용",
+    "originalEntityId": "D01",
+    "category": "capability",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "기획서16.1의 P0 직원3명은 이름 미지정이다. 목표서에서 S01/D01/O01을 P0 표시·코칭 대상으로 선택한 세부 명확화이며 원본 배포범위 확정값이 아니다.",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.D01"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-D01",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [],
+    "activation": "사무실 단계1 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 220 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:D01",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 22000,
+    "startDurationSeconds": 0,
+    "department": "development",
+    "baseCapacityBonusBps": 1200,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "개발 기본12%로 초기 병목을 돕고 S01 동시 활동 시 SY01 첫 약속의 조건을 제공한다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 220 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계1와 회사 현금 220 C를 확인하고 인물의 고정 부서·기본 가산 12%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 1단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "D01 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 12%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-TEAM",
+      "GS-S01",
+      "Q22"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 도현를 회사현금 320 C에서 채용하면 해당 확정경계 기준 220 C만 지출해100 C가 남는다. 미배치여도 GS-D01는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-D02",
+    "title": "서윤 확정 채용",
+    "originalEntityId": "D02",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.D02"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-D02",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02"
+    ],
+    "activation": "사무실 단계2 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 900 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:D02",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 90000,
+    "startDurationSeconds": 0,
+    "department": "development",
+    "baseCapacityBonusBps": 1000,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "개발 기본10%의 다른 인물 선택과 균형 상품 이야기를 연다. 접근성·기본 편의는 이 직원을 사야 열리는 효과가 아니다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 900 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계2와 회사 현금 900 C를 확인하고 인물의 고정 부서·기본 가산 10%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 2단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "D02 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 10%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-LEARNING",
+      "Q22",
+      "Q28"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 서윤를 회사현금 1,000 C에서 채용하면 해당 확정경계 기준 900 C만 지출해100 C가 남는다. 미배치여도 GS-D02는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-D03",
+    "title": "하린 확정 채용",
+    "originalEntityId": "D03",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.D03"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-D03",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03"
+    ],
+    "activation": "사무실 단계3 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 12,000 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:D03",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 1200000,
+    "startDurationSeconds": 0,
+    "department": "development",
+    "baseCapacityBonusBps": 1400,
+    "qualityScoreWhenActive": 5,
+    "whyThisGoal": "개발 기본14%와 활동 배치 시 품질+5를 선택한다. O02와 동시 활동 시 SY02 끝까지 책임을 만들 수 있다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 12,000 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계3와 회사 현금 12,000 C를 확인하고 인물의 고정 부서·기본 가산 14%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 3단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "D03 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 14%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다. 하린의 기존 품질+5는 활동일 때만 적용하며 멘토·미배치는+0이다.",
+    "nextGoalIds": [
+      "OP-QUALITY",
+      "OP-TEAM",
+      "GS-O02",
+      "Q28"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 하린를 회사현금 12,100 C에서 채용하면 해당 확정경계 기준 12,000 C만 지출해100 C가 남는다. 미배치여도 GS-D03는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-D04",
+    "title": "태오 확정 채용",
+    "originalEntityId": "D04",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.D04"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-D04",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05"
+    ],
+    "activation": "사무실 단계5 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 300,000 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:D04",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 30000000,
+    "startDurationSeconds": 0,
+    "department": "development",
+    "baseCapacityBonusBps": 1800,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "개발 기본18%의 플랫폼 대안과 대표제품 이야기를 연다. 높은 기본 가산만으로 초기 숙련·시너지를 항상 압도하지 않는다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 300,000 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계5와 회사 현금 300,000 C를 확인하고 인물의 고정 부서·기본 가산 18%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 5단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "D04 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 18%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-LEARNING",
+      "Q22",
+      "Q28"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 태오를 회사현금 300,100 C에서 채용하면 해당 확정경계 기준 300,000 C만 지출해100 C가 남는다. 미배치여도 GS-D04는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-O01",
+    "title": "수빈 확정 채용",
+    "originalEntityId": "O01",
+    "category": "capability",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "기획서16.1의 P0 직원3명은 이름 미지정이다. 목표서에서 S01/D01/O01을 P0 표시·코칭 대상으로 선택한 세부 명확화이며 원본 배포범위 확정값이 아니다.",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.O01"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-O01",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [],
+    "activation": "사무실 단계1 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 180 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:O01",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 18000,
+    "startDurationSeconds": 0,
+    "department": "delivery",
+    "baseCapacityBonusBps": 1000,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "납품 기본10%로 마지막 처리 용량을 돕고 안전한 복귀 운영 이야기를 연다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 180 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계1와 회사 현금 180 C를 확인하고 인물의 고정 부서·기본 가산 10%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 1단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "O01 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 10%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-LEARNING",
+      "Q22",
+      "Q28"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 수빈를 회사현금 280 C에서 채용하면 해당 확정경계 기준 180 C만 지출해100 C가 남는다. 미배치여도 GS-O01는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-O02",
+    "title": "지수 확정 채용",
+    "originalEntityId": "O02",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.O02"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-O02",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02"
+    ],
+    "activation": "사무실 단계2 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 700 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:O02",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 70000,
+    "startDurationSeconds": 0,
+    "department": "delivery",
+    "baseCapacityBonusBps": 1200,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "납품 기본12%와 D03 동시 활동 시 SY02 끝까지 책임의 조건을 제공한다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 700 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계2와 회사 현금 700 C를 확인하고 인물의 고정 부서·기본 가산 12%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 2단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "O02 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 12%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-TEAM",
+      "GS-D03",
+      "Q22"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 지수를 회사현금 800 C에서 채용하면 해당 확정경계 기준 700 C만 지출해100 C가 남는다. 미배치여도 GS-O02는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-O03",
+    "title": "은재 확정 채용",
+    "originalEntityId": "O03",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.O03"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-O03",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03"
+    ],
+    "activation": "사무실 단계3 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 9,000 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:O03",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 900000,
+    "startDurationSeconds": 0,
+    "department": "delivery",
+    "baseCapacityBonusBps": 1400,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "납품 기본14%와 S02 동시 활동 시 SY03 고객의 다음 날의 조건을 제공한다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 9,000 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계3와 회사 현금 9,000 C를 확인하고 인물의 고정 부서·기본 가산 14%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 3단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "O03 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 14%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-TEAM",
+      "GS-S02",
+      "Q22"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 은재를 회사현금 9,100 C에서 채용하면 해당 확정경계 기준 9,000 C만 지출해100 C가 남는다. 미배치여도 GS-O03는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GS-O04",
+    "title": "우진 확정 채용",
+    "originalEntityId": "O04",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-002",
+      "rules/ch04_staff.json#EMP-003",
+      "rules/ch04_staff.json#EMP-004",
+      "rules/ch04_staff.json#EMP-005",
+      "rules/ch04_staff.json#EMP-006",
+      "design/economy_parameters.json#staff.roles.O04"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GS-O04",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05"
+    ],
+    "activation": "사무실 단계5 이상이면 후보로 영구 등장한다. 채용하려면 회사 현금 200,000 C가 필요하며 활동 공석은 채용 조건이 아니다.",
+    "conditions": [
+      {
+        "metric": "staffHired:O04",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 20000000,
+    "startDurationSeconds": 0,
+    "department": "delivery",
+    "baseCapacityBonusBps": 1800,
+    "qualityScoreWhenActive": 0,
+    "whyThisGoal": "납품 기본18%의 후반 대안과 도시 운영 이야기를 연다. 미접속 직원 이탈·복지 미구매 벌점은 없다.",
+    "progressDisplay": "미해금/후보/채용 완료·비용 200,000 C·현재 배치·XP·숙련. 목표 완료는 채용이며 배치·숙련은 후속 선택으로 구분한다.",
+    "actions": [
+      "단계5와 회사 현금 200,000 C를 확인하고 인물의 고정 부서·기본 가산 18%를 비교한다.",
+      "다음1초 경계 확정 채용을 승인한다. 기본은 미배치이고 슬롯 지정 동시 채용을 선택하면 그 슬롯까지 전체 검사한다.",
+      "채용 기록을 확인한다. 필요한 경우 현재 병목과 시너지를 보고 무료 배치하되 목표 완료를 위해 배치·XP60·시너지를 강제하지 않는다."
+    ],
+    "blockedHints": [
+      "현금 부족이면 회사현금에서 부족액만 계산한다. 투자 계좌·예약 주문·미래 보너스를 사용할 수 없다.",
+      "단계 미달이면 5단계 게이트를 안내한다. 후보 재추첨·뽑기·유료 인재권은 없다.",
+      "활동 슬롯이 가득 찼어도 미배치 채용은 가능하다. 다른 부서·미채용·중복 슬롯 배치는 허용하지 않는다.",
+      "회사 급여는 생산 영업비용20%에 이미 포함된다. 채용 목표가 임금을 별도로 청구하지 않는다."
+    ],
+    "completion": "O04 고유 채용ID와 비용 차감이 확정 저장되면1회 완료한다. 고용 버튼 접수·대사·후보 열람·임시 미리보기는 완료가 아니다.",
+    "existingEffects": "현재 배치 뒤 기존 기본 18%+숙련 가산을 적용한다. 활동100%·멘토50%·직원 계층60% 상한을 유지하며 목표 자체 추가 가산0%다.",
+    "nextGoalIds": [
+      "OP-LEARNING",
+      "Q22",
+      "Q28"
+    ],
+    "estimatedTime": "채용 고정 대기시간0초·확정은 다음1초 경계. 사무실 진입·현금 모으기는 별도이며 특정 달력일까지 고용을 약속하지 않는다.",
+    "successExample": "해금된 후보 우진를 회사현금 200,100 C에서 채용하면 해당 확정경계 기준 200,000 C만 지출해100 C가 남는다. 미배치여도 GS-O04는 완료이고 목표 추가금·별도 급여차감은0 C다."
+  },
+  {
+    "id": "GK-K01",
+    "title": "맞은편 문구점 계약 완료",
+    "originalEntityId": "K01",
+    "category": "optional",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "기획서6.10의 MVP K01/K02/K09와 P0 제품3개에 맞춘 목표 표시·코칭 선택이다. 이 목표서가 계약 구현·배포 완료를 증명하지 않는다.",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K01"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K01",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GP-P01"
+    ],
+    "activation": "사무실 단계1 이상·P01출시·short모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K01",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K01",
+        "operator": "gte",
+        "target": 50000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 50000000,
+    "minimumQualityScore": null,
+    "productId": "P01",
+    "mode": "short",
+    "workPerUnit": {
+      "sales": 1,
+      "development": 1,
+      "delivery": 1
+    },
+    "existingCompletionBonusMinor": 5000,
+    "whyThisGoal": "수락 이후 실제 P01판매와 도입 지원금을 구분해 첫 고객의 약속을 끝낸다.",
+    "progressDisplay": "K01 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/50개 (50,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 50 C.",
+    "actions": [
+      "P01 출시와 단계1를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P01에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 50개를 채우면 기존 완료금 50 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P01 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K01 고유 완료ID·진도 50,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K01 완료금 50 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 49/50개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 50 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K02",
+    "title": "골목 축제 계약 완료",
+    "originalEntityId": "K02",
+    "category": "optional",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "기획서6.10의 MVP K01/K02/K09와 P0 제품3개에 맞춘 목표 표시·코칭 선택이다. 이 목표서가 계약 구현·배포 완료를 증명하지 않는다.",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K02"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K02",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02",
+      "GP-P02"
+    ],
+    "activation": "사무실 단계2 이상·P02출시·short모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K02",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K02",
+        "operator": "gte",
+        "target": 80000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 80000000,
+    "minimumQualityScore": null,
+    "productId": "P02",
+    "mode": "short",
+    "workPerUnit": {
+      "sales": 2,
+      "development": 3,
+      "delivery": 1
+    },
+    "existingCompletionBonusMinor": 22400,
+    "whyThisGoal": "P02출시와 배너 판매를 연결해 제품 변경의 결과를 확인한다.",
+    "progressDisplay": "K02 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/80개 (80,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 224 C.",
+    "actions": [
+      "P02 출시와 단계2를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P02에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 80개를 채우면 기존 완료금 224 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P02 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K02 고유 완료ID·진도 80,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K02 완료금 224 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 79/80개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 224 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K03",
+    "title": "작은 교육센터 계약 완료",
+    "originalEntityId": "K03",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K03"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K03",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03",
+      "GP-P05"
+    ],
+    "activation": "사무실 단계3 이상·P05출시·short모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K03",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K03",
+        "operator": "gte",
+        "target": 60000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 60000000,
+    "minimumQualityScore": null,
+    "productId": "P05",
+    "mode": "short",
+    "workPerUnit": {
+      "sales": 8,
+      "development": 4,
+      "delivery": 12
+    },
+    "existingCompletionBonusMinor": 62400,
+    "whyThisGoal": "P05의 납품 편중 선택을 작은 교육 고객의 약속으로 기록한다.",
+    "progressDisplay": "K03 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/60개 (60,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 624 C.",
+    "actions": [
+      "P05 출시와 단계3를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P05에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 60개를 채우면 기존 완료금 624 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P05 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K03 고유 완료ID·진도 60,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K03 완료금 624 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 59/60개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 624 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K04",
+    "title": "배송협의회 계약 완료",
+    "originalEntityId": "K04",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K04"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K04",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04",
+      "GP-P08"
+    ],
+    "activation": "사무실 단계4 이상·P08출시·short모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K04",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K04",
+        "operator": "gte",
+        "target": 200000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 200000000,
+    "minimumQualityScore": null,
+    "productId": "P08",
+    "mode": "short",
+    "workPerUnit": {
+      "sales": 24,
+      "development": 16,
+      "delivery": 32
+    },
+    "existingCompletionBonusMinor": 568000,
+    "whyThisGoal": "P08의 납품 병목을 관리해 배송 고객의 프로젝트를 끝낸다.",
+    "progressDisplay": "K04 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/200개 (200,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 5,680 C.",
+    "actions": [
+      "P08 출시와 단계4를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P08에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 200개를 채우면 기존 완료금 5,680 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P08 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K04 고유 완료ID·진도 200,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K04 완료금 5,680 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 199/200개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 5,680 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K05",
+    "title": "지역 예약연합 계약 완료",
+    "originalEntityId": "K05",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K05"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K05",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04",
+      "GP-P07"
+    ],
+    "activation": "사무실 단계4 이상·P07출시·long모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K05",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K05",
+        "operator": "gte",
+        "target": 300000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 300000000,
+    "minimumQualityScore": null,
+    "productId": "P07",
+    "mode": "long",
+    "workPerUnit": {
+      "sales": 18,
+      "development": 25,
+      "delivery": 12
+    },
+    "existingCompletionBonusMinor": 696000,
+    "whyThisGoal": "P07의 큰 목표를 오프라인과 함께 이어가는 장기 운영 경험을 만든다.",
+    "progressDisplay": "K05 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/300개 (300,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 6,960 C.",
+    "actions": [
+      "P07 출시와 단계4를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P07에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 300개를 채우면 기존 완료금 6,960 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P07 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K05 고유 완료ID·진도 300,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K05 완료금 6,960 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 299/300개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 6,960 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K06",
+    "title": "파트너 기업망 계약 완료",
+    "originalEntityId": "K06",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K06"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K06",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05",
+      "GP-P11"
+    ],
+    "activation": "사무실 단계5 이상·P11출시·long모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K06",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K06",
+        "operator": "gte",
+        "target": 1000000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 1000000000,
+    "minimumQualityScore": null,
+    "productId": "P11",
+    "mode": "long",
+    "workPerUnit": {
+      "sales": 80,
+      "development": 96,
+      "delivery": 64
+    },
+    "existingCompletionBonusMinor": 9200000,
+    "whyThisGoal": "기업 연결 P11과 파트너 고객망을 연결한다. 다른 장기 계약과 같은 슬롯을 사용한다.",
+    "progressDisplay": "K06 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/1,000개 (1,000,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 92,000 C.",
+    "actions": [
+      "P11 출시와 단계5를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P11에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 1,000개를 채우면 기존 완료금 92,000 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P11 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K06 고유 완료ID·진도 1,000,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K06 완료금 92,000 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 999/1,000개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 92,000 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K07",
+    "title": "도시 에너지팀 계약 완료",
+    "originalEntityId": "K07",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K07"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K07",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05",
+      "GP-P10"
+    ],
+    "activation": "사무실 단계5 이상·P10출시·long모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K07",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K07",
+        "operator": "gte",
+        "target": 2000000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 2000000000,
+    "minimumQualityScore": null,
+    "productId": "P10",
+    "mode": "long",
+    "workPerUnit": {
+      "sales": 60,
+      "development": 40,
+      "delivery": 80
+    },
+    "existingCompletionBonusMinor": 14240000,
+    "whyThisGoal": "P10의 도시 납품 배분을 선택해 에너지 프로젝트 회고를 만든다.",
+    "progressDisplay": "K07 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/2,000개 (2,000,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 142,400 C.",
+    "actions": [
+      "P10 출시와 단계5를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P10에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 2,000개를 채우면 기존 완료금 142,400 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P10 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K07 고유 완료ID·진도 2,000,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K07 완료금 142,400 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 1,999/2,000개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 142,400 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K08",
+    "title": "모두의 업무연합 계약 완료",
+    "originalEntityId": "K08",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K08"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K08",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE06",
+      "GP-P12"
+    ],
+    "activation": "사무실 단계6 이상·P12출시·long모드 공석이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K08",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K08",
+        "operator": "gte",
+        "target": 100000000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 100000000000,
+    "minimumQualityScore": null,
+    "productId": "P12",
+    "mode": "long",
+    "workPerUnit": {
+      "sales": 200,
+      "development": 200,
+      "delivery": 200
+    },
+    "existingCompletionBonusMinor": 2000000000,
+    "whyThisGoal": "P12 대표제품의 실제 납품을 기록한다. 본편 필수 계약이며 누적매출·레벨·퀘스트도 별도로 필요하다.",
+    "progressDisplay": "K08 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/100,000개 (100,000,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 20,000,000 C.",
+    "actions": [
+      "P12 출시와 단계6를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P12에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "품질 조건은 없다. 수락순 앞 계약부터 수량을 받고 앞 계약의 완료 초과량만 뒤 적격 계약에 이어진다.",
+      "적격 진도 100,000개를 채우면 기존 완료금 20,000,000 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P12 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "단계·출시 미달이면 필요한 게이트와 제품 목표를 표시한다. 현실 마감·취소 벌금·접속 연속일 조건은 없다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K08 고유 완료ID·진도 100,000,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K08 완료금 20,000,000 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "GATE07",
+      "Q30"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 99,999/100,000개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 20,000,000 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K09",
+    "title": "예약 고객모임 계약 완료",
+    "originalEntityId": "K09",
+    "category": "optional",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "기획서6.10의 MVP K01/K02/K09와 P0 제품3개에 맞춘 목표 표시·코칭 선택이다. 이 목표서가 계약 구현·배포 완료를 증명하지 않는다.",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K09"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K09",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02",
+      "GP-P03"
+    ],
+    "activation": "사무실 단계2 이상·P03출시·quality모드 공석·현재 품질60 이상이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K09",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K09",
+        "operator": "gte",
+        "target": 100000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 100000000,
+    "minimumQualityScore": 60,
+    "productId": "P03",
+    "mode": "quality",
+    "workPerUnit": {
+      "sales": 3,
+      "development": 2,
+      "delivery": 2
+    },
+    "existingCompletionBonusMinor": 22000,
+    "whyThisGoal": "연구로 품질60을 확보해 P03판매 중 적격 진도만 인정되는 구조를 익힌다.",
+    "progressDisplay": "K09 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/100개 (100,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 220 C.",
+    "actions": [
+      "P03 출시와 단계2를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P03에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "각 생산구간 품질60 이상을 유지하면 새 적격수량만 인정한다. 품질이 낮아지면 진도만 대기하고 일반 판매는 계속된다.",
+      "적격 진도 100개를 채우면 기존 완료금 220 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P03 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "품질 미달: 기본50+RE03/06/10/12 각10+D03활동5를 공개한다. 60 미만 기간의 과거 판매를 나중에 몰아서 인정하지 않는다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K09 고유 완료ID·진도 100,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K09 완료금 220 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 99/100개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 220 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K10",
+    "title": "체인상점 본부 계약 완료",
+    "originalEntityId": "K10",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K10"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K10",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03",
+      "GP-P04"
+    ],
+    "activation": "사무실 단계3 이상·P04출시·quality모드 공석·현재 품질70 이상이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K10",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K10",
+        "operator": "gte",
+        "target": 200000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 200000000,
+    "minimumQualityScore": 70,
+    "productId": "P04",
+    "mode": "quality",
+    "workPerUnit": {
+      "sales": 7,
+      "development": 12,
+      "delivery": 4
+    },
+    "existingCompletionBonusMinor": 216000,
+    "whyThisGoal": "품질70 연구와 개발형 P04를 함께 운용한다. 품질은 가격배수가 아니다.",
+    "progressDisplay": "K10 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/200개 (200,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 2,160 C.",
+    "actions": [
+      "P04 출시와 단계3를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P04에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "각 생산구간 품질70 이상을 유지하면 새 적격수량만 인정한다. 품질이 낮아지면 진도만 대기하고 일반 판매는 계속된다.",
+      "적격 진도 200개를 채우면 기존 완료금 2,160 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P04 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "품질 미달: 기본50+RE03/06/10/12 각10+D03활동5를 공개한다. 70 미만 기간의 과거 판매를 나중에 몰아서 인정하지 않는다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K10 고유 완료ID·진도 200,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K10 완료금 2,160 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 199/200개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 2,160 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K11",
+    "title": "지역 데이터위원회 계약 완료",
+    "originalEntityId": "K11",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K11"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K11",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05",
+      "GP-P09"
+    ],
+    "activation": "사무실 단계5 이상·P09출시·quality모드 공석·현재 품질80 이상이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K11",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K11",
+        "operator": "gte",
+        "target": 1000000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 1000000000,
+    "minimumQualityScore": 80,
+    "productId": "P09",
+    "mode": "quality",
+    "workPerUnit": {
+      "sales": 36,
+      "development": 48,
+      "delivery": 18
+    },
+    "existingCompletionBonusMinor": 4480000,
+    "whyThisGoal": "품질80과 P09 데이터 제품을 연결해 검증된 고객 기록을 만든다.",
+    "progressDisplay": "K11 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/1,000개 (1,000,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 44,800 C.",
+    "actions": [
+      "P09 출시와 단계5를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P09에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "각 생산구간 품질80 이상을 유지하면 새 적격수량만 인정한다. 품질이 낮아지면 진도만 대기하고 일반 판매는 계속된다.",
+      "적격 진도 1,000개를 채우면 기존 완료금 44,800 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P09 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "품질 미달: 기본50+RE03/06/10/12 각10+D03활동5를 공개한다. 80 미만 기간의 과거 판매를 나중에 몰아서 인정하지 않는다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다."
+    ],
+    "completion": "K11 고유 완료ID·진도 1,000,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K11 완료금 44,800 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 999/1,000개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 44,800 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GK-K12",
+    "title": "플랫폼 운영위원회 계약 완료",
+    "originalEntityId": "K12",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-001",
+      "rules/ch07_contracts.json#CON-002",
+      "rules/ch07_contracts.json#CON-003",
+      "rules/ch07_contracts.json#CON-004",
+      "rules/ch07_contracts.json#CON-005",
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch07_contracts.json#CON-007",
+      "design/economy_parameters.json#contracts.definitions.K12"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GK-K12",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE06",
+      "GP-P12"
+    ],
+    "activation": "사무실 단계6 이상·P12출시·quality모드 공석·현재 품질85 이상이면 직접 수락한다. 목표 고정은 수락 명령이 아니다.",
+    "conditions": [
+      {
+        "metric": "contractStatus:K12",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "contractCreditedQuantityMicro:K12",
+        "operator": "gte",
+        "target": 100000000000,
+        "unit": "micro_product",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": null,
+    "targetQuantityMicro": 100000000000,
+    "minimumQualityScore": 85,
+    "productId": "P12",
+    "mode": "quality",
+    "workPerUnit": {
+      "sales": 200,
+      "development": 200,
+      "delivery": 200
+    },
+    "existingCompletionBonusMinor": 2000000000,
+    "whyThisGoal": "본편 필수가 아닌 고품질 대표제품 후일담이다. K08과 같은 판매수량을 중복 인정하지 않는다.",
+    "progressDisplay": "K12 미해금/수락 가능/활성/품질 대기/취소/완료, 적격납품 n/100,000개 (100,000,000,000 micro 목표), 남은 수량·우선 계약·기존 완료금 20,000,000 C.",
+    "actions": [
+      "P12 출시와 단계6를 확인하고 같은 모드 활성 계약1건 제한을 검사한다. 수락은 비용0이다.",
+      "P12에 유효 배분을 확보해 수락 이후 새 판매를 진행한다. 기존 미수락 판매를 소급 넣지 않고 같은 수량을 다른 계약과 중복 배정하지 않는다.",
+      "각 생산구간 품질85 이상을 유지하면 새 적격수량만 인정한다. 품질이 낮아지면 진도만 대기하고 일반 판매는 계속된다.",
+      "적격 진도 100,000개를 채우면 기존 완료금 20,000,000 C가 자동 확정된다. 목표 카드에서 별도 보상받기를 눌러 같은 금액을 재청구하지 않는다."
+    ],
+    "blockedHints": [
+      "모드 공석 부족: 기존 계약을 그대로 계속하거나 취소·새 수락의 전체 교체 명령을 확인한다. 새 조건 실패 때 기존 계약도 유지한다.",
+      "상품 배분0%이면 P12 새 진도가 없다. 판매속도와 계약수락 순번을 확인하고 유효100% 합계 안에서 배분한다.",
+      "품질 미달: 기본50+RE03/06/10/12 각10+D03활동5를 공개한다. 85 미만 기간의 과거 판매를 나중에 몰아서 인정하지 않는다.",
+      "취소 진도는 저장하며 재수락하면 남은 수량에서 계속한다. 완료 계약은 재수락·리셋·반복 파밍하지 않는다.",
+      "P12는 RE12 완료 후 출시되므로 정상 본사에서 네 품질 연구를 유지하면 품질90이다. 하린 채용·활동을 K12의 필수 목표로 요구하지 않는다."
+    ],
+    "completion": "K12 고유 완료ID·진도 100,000,000,000 micro·원래 완료금 정산이 함께 확정되면1회 목표 완료다. 완료 뒤 현재 품질·상품 배분·직원 변경으로 목표를 미완료로 되돌리지 않는다.",
+    "existingEffects": "원래 K12 완료금 20,000,000 C와 원래 고객 기록/해금만 발생한다. 목표 reward.cashMinor=0이며 완료금은 생산매출 게이트 제외·추가20% 비용 차감 없음이다.",
+    "nextGoalIds": [
+      "Q30"
+    ],
+    "estimatedTime": "고정 마감 없음. 남은 적격 micro수량/현재 배정 micro수량률로 유효 운영 ETA를 계산한다. 배분0·품질미달·앞선 계약이면 ETA를 보류하고 달력 완주시간을 보장하지 않는다.",
+    "successExample": "진도 99,999/100,000개에서 수락 이후 새 적격1개를 이 계약에 배정하면 완료다. 원래 보너스 20,000,000 C는 한 번 지급하고 GK목표 추가금은0 C다. 재접속·재알림·목표 다시 고정으로 더 받지 않는다."
+  },
+  {
+    "id": "GR-RE01",
+    "title": "업그레이드 예약 연구 완료",
+    "originalEntityId": "RE01",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE01"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE01",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [],
+    "activation": "사무실 단계1 이상·선행 없음 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE01",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 12000,
+    "startDurationSeconds": 60,
+    "capacityBonusesBps": {
+      "sales": 0,
+      "development": 0,
+      "delivery": 0
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "목표부서·목표레벨·총지출·현금하한을 정한 자동 강화 규칙1개를 연다. 이미 제공하는 수동 일괄구매를 새 보상으로 팔지 않는다.",
+    "progressDisplay": "RE01 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 120 C·작업시간 60 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계1와 모든 선행 없음을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 120 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 60초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE01의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "부서 하나의 목표 레벨·지출 한도 예약. 일괄 구매는 연구 없이 사용. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE02",
+      "GR-RE03",
+      "GR-RE04",
+      "OP-RESERVE"
+    ],
+    "estimatedTime": "활성 연구 작업 60 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 120 C를 실제 지불하고 RE01를 시작해 취소 없이 t+60에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+60에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE02",
+    "title": "고객 노트 연구 완료",
+    "originalEntityId": "RE02",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE02"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE02",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02",
+      "GR-RE01"
+    ],
+    "activation": "사무실 단계2 이상·선행 RE01 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE02",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 30000,
+    "startDurationSeconds": 180,
+    "capacityBonusesBps": {
+      "sales": 500,
+      "development": 0,
+      "delivery": 0
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "영업 연구계층+5%를 얻고 RE07·RE05의 선행을 갖춘다. 현재 개발 병목이면 즉시 회사 수익 증가가 없을 수 있다.",
+    "progressDisplay": "RE02 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 300 C·작업시간 180 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계2와 모든 선행 RE01을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 300 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 180초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE02의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "영업 처리량 +5%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE05",
+      "GR-RE07"
+    ],
+    "estimatedTime": "활성 연구 작업 180 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 300 C를 실제 지불하고 RE02를 시작해 취소 없이 t+180에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+180에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE03",
+    "title": "표준 작업서 연구 완료",
+    "originalEntityId": "RE03",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE03"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE03",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02",
+      "GR-RE01"
+    ],
+    "activation": "사무실 단계2 이상·선행 RE01 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE03",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 36000,
+    "startDurationSeconds": 180,
+    "capacityBonusesBps": {
+      "sales": 0,
+      "development": 500,
+      "delivery": 0
+    },
+    "qualityScoreAddition": 10,
+    "whyThisGoal": "개발 연구계층+5%와 계약 품질+10을 얻어 기본 품질60과 RE06 선행을 갖춘다.",
+    "progressDisplay": "RE03 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 360 C·작업시간 180 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계2와 모든 선행 RE01을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 360 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 180초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE03의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "개발 처리량 +5%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE05",
+      "GR-RE06",
+      "GR-RE08"
+    ],
+    "estimatedTime": "활성 연구 작업 180 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 360 C를 실제 지불하고 RE03를 시작해 취소 없이 t+180에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+180에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE04",
+    "title": "출고 체크리스트 연구 완료",
+    "originalEntityId": "RE04",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE04"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE04",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE02",
+      "GR-RE01"
+    ],
+    "activation": "사무실 단계2 이상·선행 RE01 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE04",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 40000,
+    "startDurationSeconds": 180,
+    "capacityBonusesBps": {
+      "sales": 0,
+      "development": 0,
+      "delivery": 500
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "납품 연구계층+5%를 얻고 RE09·RE05의 선행을 갖춘다. 영업·개발만 강화한 회사의 납품 병목을 비교한다.",
+    "progressDisplay": "RE04 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 400 C·작업시간 180 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계2와 모든 선행 RE01을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 400 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 180초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE04의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "납품 처리량 +5%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE05",
+      "GR-RE09"
+    ],
+    "estimatedTime": "활성 연구 작업 180 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 400 C를 실제 지불하고 RE04를 시작해 취소 없이 t+180에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+180에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE05",
+    "title": "경영·투자 분석 연구 완료",
+    "originalEntityId": "RE05",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE05"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE05",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03",
+      "GR-RE02",
+      "GR-RE03",
+      "GR-RE04"
+    ],
+    "activation": "사무실 단계3 이상·선행 RE02,RE03,RE04 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE05",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 240000,
+    "startDurationSeconds": 600,
+    "capacityBonusesBps": {
+      "sales": 0,
+      "development": 0,
+      "delivery": 0
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "이미 공개된 경영·투자 데이터 비교 프리셋을 연다. 미래 주가·무조건 이기는 정답·기본 정보 접근권을 독점하지 않는다.",
+    "progressDisplay": "RE05 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 2,400 C·작업시간 600 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계3와 모든 선행 RE02,RE03,RE04을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 2,400 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 600초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE05의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "공개 데이터 비교·보고서 프리셋. 기본 정보는 무료, 미래 정보 제공 없음. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE11"
+    ],
+    "estimatedTime": "활성 연구 작업 600 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 2,400 C를 실제 지불하고 RE05를 시작해 취소 없이 t+600에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+600에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE06",
+    "title": "부서 공통 언어 연구 완료",
+    "originalEntityId": "RE06",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE06"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE06",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03",
+      "GR-RE03"
+    ],
+    "activation": "사무실 단계3 이상·선행 RE03 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE06",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 320000,
+    "startDurationSeconds": 900,
+    "capacityBonusesBps": {
+      "sales": 500,
+      "development": 500,
+      "delivery": 500
+    },
+    "qualityScoreAddition": 10,
+    "whyThisGoal": "세 부서 연구계층 각+5%와 품질+10을 얻고 전문 연구3개로 이어진다. RE03과 함께 품질70이다.",
+    "progressDisplay": "RE06 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 3,200 C·작업시간 900 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계3와 모든 선행 RE03을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 3,200 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 900초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE06의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "세 부서 처리량 각각 +5%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE07",
+      "GR-RE08",
+      "GR-RE09"
+    ],
+    "estimatedTime": "활성 연구 작업 900 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 3,200 C를 실제 지불하고 RE06를 시작해 취소 없이 t+900에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+900에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE07",
+    "title": "파트너 관리 연구 완료",
+    "originalEntityId": "RE07",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE07"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE07",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04",
+      "GR-RE02",
+      "GR-RE06"
+    ],
+    "activation": "사무실 단계4 이상·선행 RE02,RE06 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE07",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 2500000,
+    "startDurationSeconds": 1800,
+    "capacityBonusesBps": {
+      "sales": 500,
+      "development": 0,
+      "delivery": 0
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "영업 연구계층 추가+5%와 RE10의 한 선행을 갖춘다. 다른 전문 연구도 함께 필요하다.",
+    "progressDisplay": "RE07 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 25,000 C·작업시간 1,800 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계4와 모든 선행 RE02,RE06을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 25,000 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 1,800초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE07의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "영업 처리량 추가 +5%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE10"
+    ],
+    "estimatedTime": "활성 연구 작업 1,800 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 25,000 C를 실제 지불하고 RE07를 시작해 취소 없이 t+1,800에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+1,800에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE08",
+    "title": "검증 자동화 연구 완료",
+    "originalEntityId": "RE08",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE08"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE08",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04",
+      "GR-RE03",
+      "GR-RE06"
+    ],
+    "activation": "사무실 단계4 이상·선행 RE03,RE06 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE08",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 2800000,
+    "startDurationSeconds": 1800,
+    "capacityBonusesBps": {
+      "sales": 0,
+      "development": 500,
+      "delivery": 0
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "개발 연구계층 추가+5%와 RE10의 한 선행을 갖춘다. 이름이 검증이어도 표 밖 품질 점수는 추가하지 않는다.",
+    "progressDisplay": "RE08 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 28,000 C·작업시간 1,800 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계4와 모든 선행 RE03,RE06을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 28,000 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 1,800초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE08의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "개발 처리량 추가 +5%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE10"
+    ],
+    "estimatedTime": "활성 연구 작업 1,800 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 28,000 C를 실제 지불하고 RE08를 시작해 취소 없이 t+1,800에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+1,800에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE09",
+    "title": "통합 납품 연구 완료",
+    "originalEntityId": "RE09",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE09"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE09",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE04",
+      "GR-RE04",
+      "GR-RE06"
+    ],
+    "activation": "사무실 단계4 이상·선행 RE04,RE06 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE09",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 3000000,
+    "startDurationSeconds": 1800,
+    "capacityBonusesBps": {
+      "sales": 0,
+      "development": 0,
+      "delivery": 500
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "납품 연구계층 추가+5%와 RE10의 한 선행을 갖춘다. 세 전문 연구의 AND 선행을 이해한다.",
+    "progressDisplay": "RE09 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 30,000 C·작업시간 1,800 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계4와 모든 선행 RE04,RE06을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 30,000 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 1,800초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE09의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "납품 처리량 추가 +5%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE10"
+    ],
+    "estimatedTime": "활성 연구 작업 1,800 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 30,000 C를 실제 지불하고 RE09를 시작해 취소 없이 t+1,800에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+1,800에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE10",
+    "title": "조직 지식 저장소 연구 완료",
+    "originalEntityId": "RE10",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE10"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE10",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05",
+      "GR-RE07",
+      "GR-RE08",
+      "GR-RE09"
+    ],
+    "activation": "사무실 단계5 이상·선행 RE07,RE08,RE09 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE10",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 100000000,
+    "startDurationSeconds": 3600,
+    "capacityBonusesBps": {
+      "sales": 1000,
+      "development": 1000,
+      "delivery": 1000
+    },
+    "qualityScoreAddition": 10,
+    "whyThisGoal": "세 부서 각+10%와 품질+10을 얻어 RE12·RE11의 선행을 갖춘다. 품질 연구3개는 기본 품질80을 만든다.",
+    "progressDisplay": "RE10 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 1,000,000 C·작업시간 3,600 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계5와 모든 선행 RE07,RE08,RE09을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 1,000,000 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 3,600초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE10의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "세 부서 처리량 각각 +10%. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GR-RE11",
+      "GR-RE12"
+    ],
+    "estimatedTime": "활성 연구 작업 3,600 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 1,000,000 C를 실제 지불하고 RE10를 시작해 취소 없이 t+3,600에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+3,600에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE11",
+    "title": "프로젝트 프리셋 연구 완료",
+    "originalEntityId": "RE11",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE11"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE11",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE05",
+      "GR-RE05",
+      "GR-RE10"
+    ],
+    "activation": "사무실 단계5 이상·선행 RE05,RE10 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE11",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 300000000,
+    "startDurationSeconds": 3600,
+    "capacityBonusesBps": {
+      "sales": 0,
+      "development": 0,
+      "delivery": 0
+    },
+    "qualityScoreAddition": 0,
+    "whyThisGoal": "직원·제품 배치 프로젝트 프리셋5개를 연다. 동시 계약3건·연구1건·상품개발1건을 늘리지 않는다.",
+    "progressDisplay": "RE11 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 3,000,000 C·작업시간 3,600 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계5와 모든 선행 RE05,RE10을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 3,000,000 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 3,600초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE11의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "프로젝트 배치 프리셋 5개. 동시 계약 슬롯 자체를 늘리지 않음. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [],
+    "estimatedTime": "활성 연구 작업 3,600 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 3,000,000 C를 실제 지불하고 RE11를 시작해 취소 없이 t+3,600에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+3,600에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "GR-RE12",
+    "title": "회사의 운영 원칙 연구 완료",
+    "originalEntityId": "RE12",
+    "category": "capability",
+    "release": "P1",
+    "mandatoryForCampaign": true,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-001",
+      "rules/ch06_research.json#RES-002",
+      "rules/ch06_research.json#RES-003",
+      "rules/ch06_research.json#RES-004",
+      "rules/ch06_research.json#RES-005",
+      "rules/ch06_research.json#RES-006",
+      "rules/ch06_research.json#RES-007",
+      "design/research_parameters.json#RE12"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:GR-RE12",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE06",
+      "GR-RE10"
+    ],
+    "activation": "사무실 단계6 이상·선행 RE10 완료이면 실제 연구 시작 가능하다. 앞선 활성/대기 선행이 있으면 규칙에 맞는 FIFO 예약만 먼저 등록할 수 있다.",
+    "conditions": [
+      {
+        "metric": "researchStatus:RE12",
+        "operator": "eq",
+        "target": "completed",
+        "unit": "status",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 2000000000,
+    "startDurationSeconds": 7200,
+    "capacityBonusesBps": {
+      "sales": 500,
+      "development": 500,
+      "delivery": 500
+    },
+    "qualityScoreAddition": 10,
+    "whyThisGoal": "세 부서 각+5%와 품질+10, 대표제품P12 개발조건을 갖춘다. 최소 선행망10개 연구로 완주 준비를 마치고 P12는 별도 개발비를 낸다.",
+    "progressDisplay": "RE12 잠김/가능/예약/연구 중/완료·선행별 완료표시·시작비 20,000,000 C·작업시간 7,200 회사초·큐대기 사유를 나눈다.",
+    "actions": [
+      "현재 단계6와 모든 선행 RE10을 확인한다. 연구 효과와 현재 병목 개선 여부를 함께 비교한다.",
+      "시작비 20,000,000 C를 확인하고 활성1·대기3의 공석에 직접 시작 또는 예약한다. 예약 단계에는 현금을 차감하지 않는다.",
+      "실제 시작된 회사초부터 7,200초를 진행한다. 진행중 취소는 실제 지불액100% 환불·시간 초기화이며 목표는 완료되지 않는다.",
+      "고유 완료ID가 저장된 뒤 완료를 확인한다. 같은 완료 경계의 연구 취소는 완료가 먼저여서 환급0이고 효과는 유지된다."
+    ],
+    "blockedHints": [
+      "선행 누락은 AND 조건별로 표시한다. 미래 사무실 연구·순환 대기를 예약으로 우회하지 않는다.",
+      "FIFO 머리 현금이 부족하면 뒤 연구 추월 없이 다음1초 경계 재검사한다. 같은 초 사용자 명령 뒤 연구→제품→자동강화 순으로 자금을 사용한다.",
+      "완료 전 취소·예약 취소·창 닫기는 완료가 아니다. 완료 연구의 효과·원가를 복원했다며 재지급하지 않는다.",
+      "연구가 같은 초에 끝나도 직전 생산에 새 처리량·품질을 소급 적용하지 않는다. 연구 시간은 회사시간이며 부재 최대24시간 공통 상한이다."
+    ],
+    "completion": "RE12의 고유 completedID가 확정 저장되면1회 완료다. 선행 완료만으로 대신 달성하거나 비용 지급·예약을 완료로 세지 않는다.",
+    "existingEffects": "세 부서 처리량 각각 +5%, 대표 프로젝트 해금. 기존 연구효과만 적용하며 목표 추가 현금0 C·추가 가산0%다. 완료한 부서 연구 합계는30% 상한이다.",
+    "nextGoalIds": [
+      "GP-P12",
+      "Q27"
+    ],
+    "estimatedTime": "활성 연구 작업 7,200 회사초. 사무실·선행 작업·현금 모으기·FIFO 대기는 별도이며 달력 완료시간 보장이 아니다.",
+    "successExample": "회사초 t에 20,000,000 C를 실제 지불하고 RE12를 시작해 취소 없이 t+7,200에 도달하면 완료ID·기존 효과·목표 완료를 한 번 기록한다. t+7,200에 취소를 눌러도 완료가 먼저여서 환급0이고 목표 추가금도0 C다."
+  },
+  {
+    "id": "OP-BOTTLENECK",
+    "title": "현재 병목의 투자 이유 확인",
+    "originalEntityId": "PRO-009",
+    "category": "optional",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch03_production.json#PRO-005",
+      "rules/ch03_production.json#PRO-009"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:OP-BOTTLENECK",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GS-B00"
+    ],
+    "activation": "B00 채용 뒤 부서 구매 비교 화면을 열 수 있을 때 선택하는 학습 목표다.",
+    "conditions": [
+      {
+        "metric": "bottleneckComparisonReviewed",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": 0,
+    "whyThisGoal": "기존 규칙을 이해하고 사용한 기록을 남기는 선택 학습 목표다. 캠페인·게이트의 새 경제 조건이 아니다.",
+    "progressDisplay": "현재/구매후 용량·제품 수량·회사 순이익 비교를 확인했는지 표시한다. 실제 구매 횟수나 연타를 요구하지 않는다.",
+    "actions": [
+      "같은 제품·배분·수요로 현재 병목과 두 부서의 구매 후 상태를 비교한다.",
+      "부서 자체 증가와 회사 순이익 증가가 다름을 보여주는 설명을 펼쳐 확인한다. 구매 여부는 사용자가 선택한다."
+    ],
+    "blockedHints": [
+      "B00 미채용이면 정상 용량 비교가 아닌1 work/min 제한을 설명한다.",
+      "즉시 수익 증가0인 구매는 회수시간 숫자를 만들지 않고 현재 병목에서 효과 없음으로 표시한다."
+    ],
+    "completion": "현재 병목·현재/구매후 순이익 근거 설명 열람을 저장하면1회 완료한다. 시험 정답·실제 비용 지출을 요구하지 않는다.",
+    "existingEffects": "기존 행동에 원래 정의된 효과만 적용한다. 이 코칭 목표는 별도 현금·아이템·용량·품질·순위 보상을 만들지 않는다.",
+    "nextGoalIds": [
+      "Q03",
+      "OP-BALANCE"
+    ],
+    "estimatedTime": "학습 열람·유효설정은 해당 확정경계에 기록한다. 채용·연구·판매를 선택한 경우 그 기존 비용·작업시간이 따로 필요하며 달력 완료 약속이 아니다.",
+    "successExample": "[6,4,5]에서 영업강화는 수익16 C/min 그대로, 개발Lv.2는17.92 C/min이라는 비교를 열어 확인하면 완료다."
+  },
+  {
+    "id": "OP-BALANCE",
+    "title": "두 제품의 유효 배분 구성",
+    "originalEntityId": "PRD-005",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch05_products.json#PRD-005",
+      "rules/ch05_products.json#PRD-007"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:OP-BALANCE",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GATE03"
+    ],
+    "activation": "단계3 이상·출시제품2개 이상일 때 선택 가능한 운영 코칭 목표다.",
+    "conditions": [
+      {
+        "metric": "activeProductCountAtConfirmedPortfolio",
+        "operator": "gte",
+        "target": 2,
+        "unit": "count",
+        "scope": "company_lineage"
+      },
+      {
+        "metric": "portfolioShareTotalBpsAtConfirmedPortfolio",
+        "operator": "eq",
+        "target": 10000,
+        "unit": "bps",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": 0,
+    "whyThisGoal": "기존 규칙을 이해하고 사용한 기록을 남기는 선택 학습 목표다. 캠페인·게이트의 새 경제 조건이 아니다.",
+    "progressDisplay": "출시상품 수·열린 판매슬롯·활성목록·배분합계10,000 bps를 표시한다. 가장 높은 단일상품 이익을 넘길 필요는 없다.",
+    "actions": [
+      "출시된 서로 다른 제품2개 이상을 선택한다.",
+      "같은 상품 비중을 세 부서에 공통 적용하고 활성 합계10,000 bps로 확인한다.",
+      "이전 배분으로 직전 구간을 정산한 뒤 새 포트폴리오의 확정 결과를 확인한다."
+    ],
+    "blockedHints": [
+      "단계2 이하는1판매슬롯이므로 상품이2개여도 혼합을 확정하지 않는다.",
+      "합계9,999bps·중복상품·미출시상품은 전체 거절한다. 자동보정하지 않는다."
+    ],
+    "completion": "유효2상품 이상 포트폴리오가 실제 확정된 경계에1회 완료한다. 이후1상품으로 돌아가도 학습 완료기록은 유지한다.",
+    "existingEffects": "기존 행동에 원래 정의된 효과만 적용한다. 이 코칭 목표는 별도 현금·아이템·용량·품질·순위 보상을 만들지 않는다.",
+    "nextGoalIds": [
+      "GK-K02",
+      "Q19"
+    ],
+    "estimatedTime": "학습 열람·유효설정은 해당 확정경계에 기록한다. 채용·연구·판매를 선택한 경우 그 기존 비용·작업시간이 따로 필요하며 달력 완료 약속이 아니다.",
+    "successExample": "[6,9,5]에서 P02 6,000+P01 4,000 bps를 확정하면 매출35.2 C/min·기본순이익28.16 C/min의 혼합 사례로 완료다."
+  },
+  {
+    "id": "OP-TEAM",
+    "title": "명명 시너지 한 조합 확인",
+    "originalEntityId": "EMP-009",
+    "category": "optional",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-006",
+      "rules/ch04_staff.json#EMP-009"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:OP-TEAM",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GS-B00"
+    ],
+    "activation": "채용한 직원으로 SY01~SY03 중 유효 활동 조합을 만들 수 있을 때 선택한다. 특정 두 인물을 본편 필수로 만들지 않는다.",
+    "conditions": [
+      {
+        "metric": "namedSynergyActiveCountAtConfirmedPlacement",
+        "operator": "gte",
+        "target": 1,
+        "unit": "count",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": 0,
+    "whyThisGoal": "기존 규칙을 이해하고 사용한 기록을 남기는 선택 학습 목표다. 캠페인·게이트의 새 경제 조건이 아니다.",
+    "progressDisplay": "활동 인물ID·현재 시너지명·대상부서+10%·부서 시너지20% 상한을 보여 준다.",
+    "actions": [
+      "도감에서 공개된 세 시너지 조건을 비교한다.",
+      "선택한 두 인물을 자기 부서의 열린 활동 슬롯에 배치한다.",
+      "멘토는 활동 조건을 충족하지 않음을 확인하고 한 유효 조합 확정을 기록한다."
+    ],
+    "blockedHints": [
+      "미채용·다른 부서·중복 슬롯은 배치 실패로 기존 상태를 유지한다.",
+      "둘 중 하나가 멘토이면 시너지0이며 채용만으로 활성화하지 않는다."
+    ],
+    "completion": "유효 현재 활동 조합이 한 번 확정되어 적어도1명명 시너지가 활성인 상태를 기록하면 완료한다. 이후 교체해도 목표의 학습 기록은 유지한다.",
+    "existingEffects": "기존 행동에 원래 정의된 효과만 적용한다. 이 코칭 목표는 별도 현금·아이템·용량·품질·순위 보상을 만들지 않는다.",
+    "nextGoalIds": [
+      "OP-LEARNING",
+      "Q18"
+    ],
+    "estimatedTime": "학습 열람·유효설정은 해당 확정경계에 기록한다. 채용·연구·판매를 선택한 경우 그 기존 비용·작업시간이 따로 필요하며 달력 완료 약속이 아니다.",
+    "successExample": "S01 민서와D01 도현을 각각 영업·개발 활동에 두면 SY01 첫 약속으로 두 부서가각+10%를 받는다. OP목표가 또+10%를 지급하지 않는다."
+  },
+  {
+    "id": "OP-LEARNING",
+    "title": "직원 한 명의 첫 숙련 확인",
+    "originalEntityId": "EMP-008",
+    "category": "optional",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch04_staff.json#EMP-008"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:OP-LEARNING",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GS-B00"
+    ],
+    "activation": "B00 이후 채용된 직원 한 명 이상을 유효 활동 또는 멘토로 운영할 때 선택한다.",
+    "conditions": [
+      {
+        "metric": "maximumStaffRankReached",
+        "operator": "gte",
+        "target": 2,
+        "unit": "rank",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": 0,
+    "whyThisGoal": "기존 규칙을 이해하고 사용한 기록을 남기는 선택 학습 목표다. 캠페인·게이트의 새 경제 조건이 아니다.",
+    "progressDisplay": "선택직원 XP/60·남은 유효운영초·부분분 잔여를 표시한다. 전직원 승진이나36시간 최고숙련은 요구하지 않는다.",
+    "actions": [
+      "유효 활동·멘토에 놓인 한 인물의 XP와 잔여 운영시간을 확인한다.",
+      "생산이 자동 운영된 누적60분을 진행해 XP60·숙련2에 도달한다. 클릭 수·제품 수량은 XP를 늘리지 않는다.",
+      "첫 숙련+2%는 직원 원가산의 기존 효과이며 새 목표의 효과가 아님을 확인한다."
+    ],
+    "blockedHints": [
+      "미배치 기간에는 신규XP가 없지만 기존XP·잔여는 보존한다.",
+      "30초 활동+30초 미배치는XP0·잔여30초다. 오프라인상한초과시간도XP0이다."
+    ],
+    "completion": "본사 어느 고유직원이든 숙련2 이상에 최초 도달한 저장 상태를 확인하면 완료한다. 특정 이름이나 전원 승진을 요구하지 않는다.",
+    "existingEffects": "기존 행동에 원래 정의된 효과만 적용한다. 이 코칭 목표는 별도 현금·아이템·용량·품질·순위 보상을 만들지 않는다.",
+    "nextGoalIds": [
+      "Q18",
+      "Q28"
+    ],
+    "estimatedTime": "한 직원의 유효 운영시간60분(기존XP60 문턱). 이미 숙련2이면 기록만 등록한다. 해금·채용·미배치·부재24시간초과휴지는 별도이며 달력1시간 완료 보장이 아니다.",
+    "successExample": "민서를 유효 활동60분 운용해 XP60이 되면 숙련2·기존직원가산+2%와 목표기록을 받는다. 1분을3상품으로 나눠도XP3이 되지 않는다."
+  },
+  {
+    "id": "OP-RESERVE",
+    "title": "보호 하한이 있는 자동 강화 계획",
+    "originalEntityId": "RES-008",
+    "category": "optional",
+    "release": "P1",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P1 본편 목표 로드맵",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch06_research.json#RES-008",
+      "rules/ch06_research.json#RES-009"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:OP-RESERVE",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GS-B00",
+      "GR-RE01"
+    ],
+    "activation": "RE01 완료 뒤 단일 자동 강화 규칙을 사용자가 구성할 때 선택한다.",
+    "conditions": [
+      {
+        "metric": "validUpgradeReservationConfigured",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": 0,
+    "whyThisGoal": "기존 규칙을 이해하고 사용한 기록을 남기는 선택 학습 목표다. 캠페인·게이트의 새 경제 조건이 아니다.",
+    "progressDisplay": "부서·목표Lv.·총자동한도·누적자동지출·사용자현금하한·현재운영준비금·실제보호하한을 표시한다.",
+    "actions": [
+      "고정부서·유효목표레벨·총자동한도·0이상 사용자현금하한을 입력한다.",
+      "구매후 잔액이 max(사용자하한,현재15분운영준비금) 이상일 때만30초경계 다음1레벨을 산다는 미리보기를 확인한다.",
+      "유효 규칙을 명시 승인한다. 계획만으로 현금을 묶거나 투자가격을 매수하지 않는다."
+    ],
+    "blockedHints": [
+      "RE01 미완료·잘못된 부서·음수값·현재 이하 목표는 유효 계획으로 기록하지 않는다.",
+      "예산이 작거나 현금 부족이면 규칙은 대기사유를 표시한다. 목표 완료를 위해 실제 한 레벨 구매를 강제하지 않는다."
+    ],
+    "completion": "규칙·예산·보호하한의 유효 명시설정이 저장되면1회 완료한다. 자동 소비는 이후 원래30초 규칙대로만 실행된다.",
+    "existingEffects": "기존 행동에 원래 정의된 효과만 적용한다. 이 코칭 목표는 별도 현금·아이템·용량·품질·순위 보상을 만들지 않는다.",
+    "nextGoalIds": [
+      "OP-BOTTLENECK",
+      "GATE03"
+    ],
+    "estimatedTime": "학습 열람·유효설정은 해당 확정경계에 기록한다. 채용·연구·판매를 선택한 경우 그 기존 비용·작업시간이 따로 필요하며 달력 완료 약속이 아니다.",
+    "successExample": "현금500 C·기본순이익16 C/min이면 준비금240 C다. 개발목표Lv.2·총한도30 C·사용자하한100 C를 승인해 유효계획을 저장하면 완료다. 이후구매는원래비30 C만쓴다."
+  },
+  {
+    "id": "OP-QUALITY",
+    "title": "품질 계약의 근거 읽기",
+    "originalEntityId": "CON-006",
+    "category": "optional",
+    "release": "P0",
+    "mandatoryForCampaign": false,
+    "scope": "company_lineage",
+    "releaseBasis": "P0 기존 기획 범위에 맞춘 목표 표시 선택; 콘텐츠 배포 완료 주장이 아님",
+    "basis": "기존 규칙 기반 목표 추적 세부 확정",
+    "sourceRefs": [
+      "rules/ch07_contracts.json#CON-006",
+      "rules/ch06_research.json#RES-007"
+    ],
+    "reward": {
+      "cashMinor": 0,
+      "items": [],
+      "economicEffect": "existingunlock-only/no extragift"
+    },
+    "repeatPolicy": "본사 저장 계보당 목표 달성 기록1회. 원래 콘텐츠의 지급·해금은 원래 ID로만 처리하며 이 목표 ID로 재지급하지 않는다.",
+    "retention": "사무실 이전·복귀·정상 저장 복원 뒤 완료 기록을 유지한다. 지사는 별도 운영판이므로 지사 성과를 본사 목표에 자동 합치지 않는다.",
+    "completionCreditKey": "goalCredit:OP-QUALITY",
+    "lateRegistration": "목표 도입 이전 저장이 조건을 이미 만족하면 완료 기록만 소급 등록하고 현금·아이템·효과를 추가 지급하지 않는다.",
+    "prerequisiteGoalIds": [
+      "GS-B00"
+    ],
+    "activation": "품질 설명 메뉴 또는 품질계약 미해금 카드에서 근거를 볼 수 있을 때 선택한다.",
+    "conditions": [
+      {
+        "metric": "qualityEligibilityExplanationReviewed",
+        "operator": "eq",
+        "target": true,
+        "unit": "boolean",
+        "scope": "company_lineage"
+      }
+    ],
+    "costMinor": 0,
+    "startDurationSeconds": 0,
+    "whyThisGoal": "기존 규칙을 이해하고 사용한 기록을 남기는 선택 학습 목표다. 캠페인·게이트의 새 경제 조건이 아니다.",
+    "progressDisplay": "기본50·완료RE03/06/10/12각10·D03활동5·현재점수·선택계약문턱을 분리해 보여 준다.",
+    "actions": [
+      "현재 품질과 한 품질계약의 필요 점수를 비교한다.",
+      "미달 중 일반판매는 계속되지만 계약 새진도는0이고 기존진도는 유지된다는 설명을 확인한다.",
+      "품질 점수가 단가·마진·제품수량의 별도 배수가 아님을 확인한다. 계약 수락은 후속 선택이다."
+    ],
+    "blockedHints": [
+      "계약이 아직 잠겨도 조건설명 열람은 가능하다. 실제품질상승·계약완료를 이 학습목표의 완료조건으로 강제하지 않는다.",
+      "하린멘토는품질+0이다. 기본정보·접근성은유료직원·연구뒤에숨기지않는다."
+    ],
+    "completion": "공개된 품질 산식과 적격/부적격 진도 설명을 열람했다고 저장하면1회 완료한다. 정답퀴즈·하린 채용·주식 거래는 요구하지 않는다.",
+    "existingEffects": "기존 행동에 원래 정의된 효과만 적용한다. 이 코칭 목표는 별도 현금·아이템·용량·품질·순위 보상을 만들지 않는다.",
+    "nextGoalIds": [
+      "GR-RE03",
+      "GK-K09"
+    ],
+    "estimatedTime": "학습 열람·유효설정은 해당 확정경계에 기록한다. 채용·연구·판매를 선택한 경우 그 기존 비용·작업시간이 따로 필요하며 달력 완료 약속이 아니다.",
+    "successExample": "RE03완료로품질60이고K09문턱60이라는근거를읽으면학습기록을완료한다. K09수락·P03출시·100개납품은별도목표다."
+  }
+]

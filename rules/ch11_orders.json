@@ -1,0 +1,339 @@
+{
+  "number": 11,
+  "title": "시장가·지정가·부분 체결의 주문 규칙",
+  "subtitle": "시세 확인, 자산 예약, 수수료 누적, 취소·만료 경합을 모호하지 않게 정한다",
+  "sections": [
+    {
+      "heading": "ORD-001 | 공통 입력과 명령 적용 시각",
+      "paragraphs": [
+        "주문 입력은 accountId·requestId·symbol·side(BUY/SELL)·quantity·orderType(MARKET/LIMIT)이다. 수량은 1 이상 정수 10진값이며 절대 상한 9,007,199,254,740,991을 넘지 않는다. 알려지지 않은 종목, 미출시 종목, 소수주, 음수·0주, 지수 문자열, NaN, 공매도는 자산 변경 전에 거절한다. 화면 입력의 천 단위 구분자는 검증 전 정규화하되 값을 추정해 보정하지 않는다.",
+        "경제 명령은 다음 1초 회사 정산 경계에 접수 순서로 적용한다. 미리보기·수량 조절은 즉시 표시되지만 확정 저장은 경계의 구간 정산·완료/만료·시장 tick 뒤다. 명령이 시장 경계 직전에 제출되었어도 그 경계 적용 시점의 최종 시세와 자산을 사용한다. 과거 시각에 명령을 삽입하거나 새 매수가 직전 기간 배당을 받도록 하지 않는다.",
+        "같은 계좌의 동시 명령은 확정 receiptSequence로 정렬하고, 각 명령마다 앞 명령의 결과를 반영해 자유 현금·주식·예약·B를 다시 검사한다. 같은 requestId와 같은 내용은 한 번만 처리하고 기존 결과를 반환한다. 같은 ID의 다른 내용은 REQUEST_CONFLICT다. 요청이 거절되면 현금·수수료·보유·원가 변화는 0이며, 거절 이유와 가능 수량을 반환한다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#currency",
+        "design/market_parameters.json#marketOrders",
+        "design/ch08_market.json#8.6"
+      ],
+      "ruleIds": [
+        "ORD-001"
+      ]
+    },
+    {
+      "heading": "ORD-002 | 시장가 quote 와 만료",
+      "paragraphs": [
+        "시장가 확인에는 marketRuleVersion·tick·marketSnapshotRevision의 3개 키와 가격·수량·대금·수수료·총비용/순대금·매수 후 원가 한도를 표시한다. 사용자 최종 확인 명령은 이 키를 포함한다. 적용 직전 3개 중 하나라도 현재 확정 시세와 다르면 QUOTE_CHANGED로 거절하고 새 계산을 보여 다시 확인받는다. 구가격을 실제로 약속한 것처럼 처리하거나 새 가격으로 묵시적 체결하지 않는다.",
+        "marketSnapshotRevision은 최종 가격 snapshot·tick·시장 규칙이 바뀔 때만 증가한다. 본업 생산·자동저장·입출금·다른 주문 처리의 프로필 revision 변화는 같은 시세를 만료시키지 않는다. 대신 Application은 적용 시점의 현재 프로필 expectedRevision을 확보해 자산을 원자적으로 재검증한다.",
+        "제출 때 10.00C였으나 적용 경계에서 10.12C가 되면 거래 0·수수료 0이며 새 총비용 확인 화면으로 돌아간다. 새 시세가 계산상 같은 가격이어도 tick 또는 규칙 버전이 달라지면 재확인이 필요하다. 차트 조회용 과거 snapshot으로 주문할 수 없다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#marketOrders.snapshotIdentity",
+        "design/market_parameters.json#marketOrders.marketSnapshotRevisionChangesOnlyOn",
+        "design/ch08_market.json#8.6"
+      ],
+      "ruleIds": [
+        "ORD-002"
+      ]
+    },
+    {
+      "heading": "ORD-003 | 시장가 전량 체결과 최대 수량",
+      "paragraphs": [
+        "시장가는 현재 최종 p로 전량 체결 또는 전량 거절한다. 매수 q는 q×p+ceil(q×p/100)<=자유 현금, 기존 종목 원가+예약+총비용<=floor(0.4B), 전체 원가+예약+총비용<=B, q<=NPC 잔여 주식을 모두 만족해야 한다. 고정 100주 상한은 없으며 지정가 tick 처리량 20주도 시장가에는 적용하지 않는다.",
+        "가능 최대 수량은 위 정수 부등식을 만족하는 최대 q다. floor(현금/(p×1.01)) 같은 부동소수점 근사를 그대로 승인 기준으로 쓰지 않고 정수 탐색 후 정확히 다시 검증한다. 매도 가능 최대는 보유-매도 예약이며 NPC에 돌려줄 주식을 전량 확정한다. 매도 수수료도 1% 올림이고 순대금은 q×p-f다.",
+        "매수는 계좌 현금↓·보유↑·취득원가↑·NPC 주식↓를 동시에 반영한다. 매도는 보유↓·원가 비례 제거·현금↑·NPC 주식↑를 동시에 반영한다. 원가와 손익은 FIN-007~009를 따른다. 자산 부족 때 q 중 일부만 몰래 체결하지 않고 전체 거절 후 새 가능 수량을 제시한다."
+      ],
+      "table": {
+        "headers": [
+          "거절조건",
+          "응답핵심"
+        ],
+        "rows": [
+          [
+            "자유현금부족",
+            "필요총비용·현재자유현금·부족액·가능 q"
+          ],
+          [
+            "종목40%초과",
+            "현재원가/예약·상한·수수료 포함가능 q"
+          ],
+          [
+            "전체 B 초과",
+            "전체원가/예약·남은원가여유"
+          ],
+          [
+            "매도보유부족",
+            "보유·예약·자유주식"
+          ],
+          [
+            "NPC 재고부족",
+            "해당종목현재최대공급 q"
+          ]
+        ]
+      },
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#marketOrders",
+        "design/ch08_market.json#8.6"
+      ],
+      "ruleIds": [
+        "ORD-003"
+      ]
+    },
+    {
+      "heading": "ORD-004 | 지정가 등록·만료 선택·첫 평가 tick",
+      "paragraphs": [
+        "P1 지정가에는 정수 조건 가격 L(10~1,000,000 최소 단위), 양의 정수 수량, 만료 선택 16·48·96tick이 추가된다. 기본은 96tick이다. 등록 적용 시점의 현재 tick을 createdTick, 만료=createdTick+선택값으로 저장한다. 최초 체결 평가는 createdTick+1의 새 확정 snapshot이다. 현재 가격이 이미 조건을 만족해도 등록 순간에 시장가로 변환하지 않는다.",
+        "계좌 전체 OPEN+PARTIAL 주문은 최대 8건이며 종목별 8건이 아니다. 양방향 등록은 허용하되 자유 현금·주식 및 원가 한도를 각각 예약한다. 등록 시 한도와 예약 검사를 통과하면 creationSequence가 단조 증가하는 orderId를 발급한다. 미출시 기능·가격 범위 위반·8건 초과·예약 불가는 REJECTED이고 예약은 0이다.",
+        "등록 뒤 수량·조건 가격·만료를 직접 수정하는 기능은 없다. 수정은 잔여 취소 후 새 주문 등록이며 새 creationSequence와 새 만료를 받는다. 취소 전 이미 체결된 부분을 새 주문이 되돌리지 않는다. 등록과 동시에 회사가 새 생산수익을 얻어도 투자 현금은 별도이므로 해당 수익을 예약 재원으로 쓰지 않는다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#limitOrdersP1",
+        "design/ch08_market.json#8.7"
+      ],
+      "ruleIds": [
+        "ORD-004"
+      ]
+    },
+    {
+      "heading": "ORD-005 | 매수·매도 예약의 정확한 식",
+      "paragraphs": [
+        "매수 주문의 누적 체결대금 G_c, 이미 지급한 누적 수수료 F_c, 잔여 수량 q_r, 지정 가격 L에 대해 예약액 R=L×q_r+ceil((G_c+L×q_r)/100)-F_c다. 신규 G_c=F_c=0이면 L×전체 수량+ceil(L×전체 수량/100)이다. 이 식은 누적 올림 수수료의 잔여 최대 증분을 보장한다. 예약액은 투자 현금 안의 부분 집합이며 FIN-006의 B·40% 한도에 포함한다.",
+        "매도 예약은 잔여 q_r주다. 동일 주식을 서로 다른 매도 주문에 중복 예약하거나 시장가로 다시 팔 수 없다. 매도 예약에는 별도 현금 예약이 없고 매도 수수료는 실제 매도대금에서 차감한다. 예약해도 보유 권리·원가·배당 권리는 유지한다.",
+        "부분 매수의 체결 가격 p<=L이면 실지급 대금과 수수료를 차감한 뒤 위 식으로 잔여 예약을 재계산한다. 유리한 가격 차이의 예약 해제분은 즉시 자유 현금으로 반환한다. 부분 체결 후 기존 예약 전액과 새 취득원가를 동시에 남겨 한도를 이중 점유하지 않는다. 취소·만료는 잔여 예약만 0으로 하며 투자 현금을 추가 지급하지 않는다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#limitOrdersP1.buyReservation",
+        "design/market_parameters.json#ledger.reservedCashIsSubsetOfCashNotAdditionalAsset",
+        "design/ch08_market.json#8.7"
+      ],
+      "ruleIds": [
+        "ORD-005"
+      ]
+    },
+    {
+      "heading": "ORD-006 | 부분 체결의 누적 수수료",
+      "paragraphs": [
+        "매수·매도 지정가 모두 이번 체결 수수료 f_new=ceil((G_c+이번 총대금)/100)-F_c다. 체결 뒤 G_c에 이번 총대금을 더하고 F_c에 f_new를 더한다. 부분마다 ceil(이번 총대금/100)을 독립 부과하지 않는다. 누적 수수료는 항상 ceil(누적 대금/100)이고, 잔여 취소 때 이미 지급한 수수료를 환불하지 않는다.",
+        "가격 1.01C로 2주를 1주씩 체결하면 첫 대금 101 최소 단위·누적 수수료 2, 두 번째 대금 101·누적 대금 202·총수수료 3이므로 두 번째 수수료는 1이다. 전체 한 번 체결의 대금 202·수수료 3과 같다. 부분별 2+2=4로 차감하는 것은 오류다. 한 주문에서 서로 다른 가격으로 체결되어도 같은 누적식이다.",
+        "매수 2주 지정가 1.01C의 초기 예약은 205 최소 단위다. 첫 주가 1.00C에 체결되면 대금 100·수수료 1·누적 G 100/F 1, 잔여 예약 101+ceil(201/100)-1=103 최소 단위다. 실지출 101+잔여 예약 103=204이므로 초기 예약 대비 1 최소 단위가 자유화된다. 취득원가는 그 첫 체결의 101만 증가한다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#limitOrdersP1.cumulativeOrderFeeFormula",
+        "design/ch08_market.json#8.7"
+      ],
+      "ruleIds": [
+        "ORD-006"
+      ]
+    },
+    {
+      "heading": "ORD-007 | tick 처리량·우선순위·부분 수량",
+      "paragraphs": [
+        "각 종목의 해당 tick 지정가 총처리량 H=max(20,floor(B×2000/(10000×최종 p)))주다. B,p는 같은 최소 단위이므로 비율의 단위는 주다. 해당 경계의 시장 처리 시작에 B와 최종 p로 한 번 고정한다. 매수·매도가 H를 공유하고 종목별로 독립한다. B 300C·p 10C면 H 20주, B 100000C·p 10C면 H 2000주다.",
+        "유효 조건은 매수 p<=L, 매도 p>=L이다. 후보를 creationSequence 오름차순, 동률 orderId 오름차순으로 처리한다. 가격이 더 유리한 주문에 우선권을 주지 않는다. 체결 가격은 L이 아닌 현재 최종 p다. 이번 q=min(잔여 수량,남은 H,NPC 재고[매수])이며, 매도는 이미 예약한 자기 주식 범위다. q가 0이면 체결 원장·수수료는 0이고 기존 상태를 유지한다.",
+        "앞 주문의 실제 q만큼 H를 차감하고 뒤 주문에 남은 H를 전한다. 일부 체결이면 PARTIAL, 전량이면 FILLED다. 한도·현금은 예약으로 보장하되, 저장 손상 등 불변식 위반을 발견하면 중간 체결을 만들지 않고 그 시장 사건을 진단 가능한 오류로 중단한다. 사용자에게 성공으로 숨기지 않는다."
+      ],
+      "table": {
+        "headers": [
+          "같은 종목·tick 의예",
+          "결과"
+        ],
+        "rows": [
+          [
+            "H20,order11 12주,order12 15주",
+            "11은12주 FILLED,12는8주 PARTIAL·7주잔여"
+          ],
+          [
+            "위예다음 tick 조건미충족",
+            "12잔여7주그대로,추가수수료0"
+          ],
+          [
+            "H20·첫주문조건불충족",
+            "처리량소비0,다음후보가20주까지가능"
+          ],
+          [
+            "기준 B 변경명령이같은경계대기",
+            "이번 H 는기존 B,명령적용뒤다음 tick 부터새 B"
+          ]
+        ]
+      },
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#limitOrdersP1",
+        "design/ch08_market.json#8.7"
+      ],
+      "ruleIds": [
+        "ORD-007"
+      ]
+    },
+    {
+      "heading": "ORD-008 | 같은 tick 양방향 체결 제한",
+      "paragraphs": [
+        "계좌·종목·tick마다 지정가 처리의 firstFilledDirection을 둔다. 처음 q>0으로 체결된 주문의 BUY 또는 SELL을 고정하고, 그 tick의 반대 방향 후속 후보는 조건이 맞아도 다음 tick으로 넘긴다. 체결이 0이거나 조건을 충족하지 못한 주문은 방향을 고정하지 않는다. 남은 H가 있어도 반대 방향을 같은 tick에 체결하지 않는다.",
+        "예를 들어 동시에 BUY L 11C와 SELL L 9C가 있고 p 10C이면 둘 다 조건을 만족한다. 먼저 등록한 BUY가 1주 체결되면 SELL은 이번 tick에 0주이고 예약을 유지한다. 다음 tick에 방향 잠금을 새로 시작하여 SELL도 다시 평가한다. BUY가 NPC 재고 0으로 0주면 SELL이 처음 실제로 체결되는 방향이 될 수 있다.",
+        "이 제한은 자동 지정가 체결 단계에만 적용한다. 사용자의 시장가 매수·매도는 별도 명령으로 수수료를 포함해 검증하며 같은 tick이라는 이유만으로 금지하지 않는다. 지정가는 상시 감시 부담을 줄이는 조건 주문이고 수익을 보장하는 자동 투자엔진이 아니다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#limitOrdersP1.sameIssuerOppositeDirectionsSameTick",
+        "design/ch08_market.json#8.7"
+      ],
+      "ruleIds": [
+        "ORD-008"
+      ]
+    },
+    {
+      "heading": "ORD-009 | 만료·취소·경계 경합",
+      "paragraphs": [
+        "expiryTick<=현재 tick인 OPEN/PARTIAL 주문은 해당 tick의 가격 평가보다 먼저 EXPIRED로 전환한다. 만료 tick에서는 조건을 충족해도 체결은 0이다. 잔여 예약만 해제하고 기존 체결·원가·수수료·손익은 유지한다. 생성 tick50·기간 16이면 tick51~65에서 평가 가능하고 tick66 시작에 만료된다.",
+        "취소 명령 적용 때 OPEN/PARTIAL이면 잔여만 CANCELLED로 전환한다. 이미 FILLED이면 취소 불가와 전량 체결 결과를 반환하고 기존 체결을 되돌리지 않는다. 이미 CANCELLED/EXPIRED는 현재 종료 상태를 그대로 반환하며 추가 환급은 0이다. REJECTED는 예약이 없으므로 취소 경제효과는 0이다.",
+        "tick 경계와 같은 1초에 취소가 도착하면 VAL-007에 따라 기존 지정가 체결이 먼저다. 예를 들어 잔여 10주 중 시장 처리에서 4주 체결된 뒤 취소 명령이 적용되면 4주 체결은 유지되고 6주 예약만 해제된다. 직전 일반 1초 경계에서 취소가 확정되었다면 다음 tick 체결 대상이 아니다. 새 경제 명령을 과거 시각에 소급 취소하지 않는다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#limitOrdersP1.expiryProcessedBeforeFillAtThatTick",
+        "design/ch08_market.json#8.7"
+      ],
+      "ruleIds": [
+        "ORD-009"
+      ]
+    },
+    {
+      "heading": "ORD-010 | 주문 상태와 허용 전이",
+      "paragraphs": [
+        "각 주문은 하나의 현재 상태와 append-only 상태 사건을 갖는다. 주문의 filledQuantity+remainingQuantity=originalQuantity이며, 종료 상태에서 remainingQuantity는 미체결 취소/만료분의 이력으로 남길 수 있지만 reservation은 0이다. FILLED는 filled=original, REJECTED는 filled 0·예약 0이다.",
+        "PARTIAL→CANCELLED/EXPIRED 때도 체결이 있었다는 사실은 filledQuantity와 체결 원장으로 유지한다. 상태 이름 CANCELLED를 보고 전체 거래가 없었던 것으로 손익을 지우지 않는다. 종료 주문을 OPEN으로 되돌리는 갱신 기능은 없고 새 주문은 새 ID다. 주문 상태 표시와 잔여 수량·예약 반환액을 함께 제공한다."
+      ],
+      "table": {
+        "headers": [
+          "현재상태",
+          "허용다음상태",
+          "필수결과"
+        ],
+        "rows": [
+          [
+            "등록검증중",
+            "OPEN 또는 REJECTED",
+            "성공만예약"
+          ],
+          [
+            "OPEN",
+            "PARTIAL/FILLED/CANCELLED/EXPIRED",
+            "체결또는잔여해제"
+          ],
+          [
+            "PARTIAL",
+            "PARTIAL/FILLED/CANCELLED/EXPIRED",
+            "기존체결보존"
+          ],
+          [
+            "FILLED",
+            "종료유지",
+            "잔여 예약0"
+          ],
+          [
+            "CANCELLED/EXPIRED",
+            "종료유지",
+            "재취소추가환급0"
+          ],
+          [
+            "REJECTED",
+            "종료유지",
+            "자산변경0"
+          ]
+        ]
+      },
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#limitOrdersP1.states",
+        "design/ch08_market.json#8.7"
+      ],
+      "ruleIds": [
+        "ORD-010"
+      ]
+    },
+    {
+      "heading": "ORD-011 | 원장·원자성·복구",
+      "paragraphs": [
+        "체결 기록은 requestId·orderId·tradeId·tick·회사 시각·revision·marketSnapshotRevision·issuerId·side·quantity·priceMinor·grossMinor·feeMinor·removedCostBasisMinor·cashBefore/AfterMinor·ruleVersion을 갖는다. 지정가는 추가로 original/filled/remainingQuantity·limitPrice·created/expiryTick·creationSequence·누적 G/F·예약 전후·state를 갖는다.",
+        "주문 예약·계좌 현금·주식·원가·NPC 수량·체결 원장·수수료·상태를 하나의 확정 revision으로 저장한다. 저장 중 종료 시 직전 정상 상태 또는 전체 반영 상태 중 하나로 복구하며, 현금만 차감된 중간 상태는 인정하지 않는다. tradeId가 이미 있으면 다시 차감하지 않는다. 복구는 최종 가격으로 중간 체결을 새로 추측하지 않고 확정 원장과 저장된 시장 경로를 사용한다.",
+        "신규 주문 기능을 일시중단할 때도 보유 조회·원가·원장·기존 예약 해제 동작의 결과를 명확히 한다. 규칙 버전 변경은 활성 주문의 조건·만료·예약 호환성을 검사하고 변경 전후 상태를 마이그레이션 기록으로 남긴다. 원장 경제 필드를 화면 숫자 반올림으로 수정하거나 과거 원장을 조용히 덮어쓰지 않는다."
+      ],
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/market_parameters.json#ledger",
+        "design/ch08_market.json#8.12"
+      ],
+      "ruleIds": [
+        "ORD-011"
+      ]
+    },
+    {
+      "heading": "ORD-012 | 주문 검증의 필수 사례",
+      "paragraphs": [
+        "등록·매수·매도·취소·만료·부분 체결 검사는 재화의 외부 동작을 확인한다. UI 버튼이 사라진 것만으로 체결 성공을 판정하지 않고 원장·현금·수량·원가·예약의 일치를 본다. 같은 입력과 seed를 온라인/오프라인으로 각각 재생하여 각 tick의 체결과 종료 상태까지 비교한다.",
+        "필수 사례는 아래와 같다. 이 표는 실행할 검증 명세이며, 문서 작성 시 해당 게임 런타임 테스트가 완료되었다고 표현하지 않는다. 산술 예의 독립 검산과 실제 구현의 통합 검증을 구분해 보고한다."
+      ],
+      "table": {
+        "headers": [
+          "입력/상황",
+          "기대결과"
+        ],
+        "rows": [
+          [
+            "같은시장가 request3회",
+            "주식·수수료1회"
+          ],
+          [
+            "확인뒤 snapshot 변경",
+            "체결0·수수료0·재확인"
+          ],
+          [
+            "예약현금으로두번째매수",
+            "자유현금부족거절"
+          ],
+          [
+            "동일주식2개매도예약",
+            "중복수량거절"
+          ],
+          [
+            "1.01C2주부분체결",
+            "누적수수료0.03C"
+          ],
+          [
+            "expiryTick 에서조건충족",
+            "먼저 EXPIRED·체결0"
+          ],
+          [
+            "시장 tick4주체결뒤취소",
+            "4주유지·잔여만반환"
+          ],
+          [
+            "양방향동시조건충족",
+            "최초체결방향만이번 tick"
+          ],
+          [
+            "24시간부재중여러가격",
+            "전체 tick 경로체결·부분·만료동일"
+          ],
+          [
+            "저장중종료후재개",
+            "전/후완전상태·중복 trade0"
+          ]
+        ]
+      },
+      "basis": "규칙서 세부 확정",
+      "sourceRefs": [
+        "design/ch08_market.json#8.12",
+        "design/market_parameters.json#limitOrdersP1"
+      ],
+      "ruleIds": [
+        "ORD-012"
+      ]
+    }
+  ]
+}

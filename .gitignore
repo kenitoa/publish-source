@@ -1,0 +1,17 @@
+node_modules/
+dist/
+tmp/
+output/
+assets/imagegen/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+test-results/
+playwright-report/
+.openai/local/
+.openai/publish-source/
+.DS_Store
+.company-idle/
+

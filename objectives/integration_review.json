@@ -1,0 +1,264 @@
+{
+  "reviewer": "rules_core",
+  "status": "PASS",
+  "method": "read-only cross-system specification review plus independent parameter arithmetic",
+  "scope": "main completion conditions, choice quotas, RE12 prerequisite DAG, approval aliasing, optional investing/branch/IPO/ending identity and pin corrections",
+  "filesReviewed": [
+    "campaign_goals.json",
+    "optional_goals.json",
+    "system_goals.json",
+    "ch01_framework.json",
+    "ch13_endgame.json",
+    "ch14_session_plans.json",
+    "ch15_tracking_validation.json"
+  ],
+  "sourceSha256": {
+    "campaign_goals.json": "7f75c01d58c1084b90de2edb3894c6489d47297a23de553be00e7a775e70b41a",
+    "optional_goals.json": "b64cb41a2cc4a8d29eaecc78d60b3e8b583e997ce1173391360e652b2198e7ab",
+    "system_goals.json": "5e7e8c6e98a9d6ab1fb922c2f465feb66abf5ab313e70c2cb0d9543b9d067fbb",
+    "ch01_framework.json": "88dd06048671863761fae742481cae41b8df878a8e5bca66643d2f30b3ccbef8",
+    "ch13_endgame.json": "333e4b0809db26b3740695ecf7674848f5ff396215e549de2a20e0a2c71691a6",
+    "ch14_session_plans.json": "a8f4c45b0cac24d02ed56969670c199c1284fc8acea6207f480758daf363978a",
+    "ch15_tracking_validation.json": "e8da58d082da596429263bb42478f939dff1e7778d7f724cb578c978a0d204d6"
+  },
+  "checks": [
+    {
+      "name": "Main goal coverage",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#Q01-Q30",
+        "campaign_goals.json#GATE02-GATE07"
+      ],
+      "evidence": "30 main quests and 6 approval gates; no optional content added to main coverage."
+    },
+    {
+      "name": "Optional goal flags",
+      "status": "PASS",
+      "references": [
+        "optional_goals.json#A01-A24",
+        "optional_goals.json#IN-001-IN-010",
+        "optional_goals.json#LG-001-LG-010"
+      ],
+      "evidence": "All 50 optional records remain nonmandatory."
+    },
+    {
+      "name": "No optional dependencies in campaign",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#prerequisiteGoalIds"
+      ],
+      "evidence": "No investment, branch, IPO, achievement, event, alternate-ending or coaching goal is required by a campaign prerequisite."
+    },
+    {
+      "name": "Eight products remain a choice quota",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#Q26",
+        "ch01_framework.json#1.2",
+        "ch08_products.json"
+      ],
+      "evidence": "P12 is fixed; the other 7 product choices are not forced by an AND of all GP records."
+    },
+    {
+      "name": "Eight staff remain a choice quota",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#Q28",
+        "ch01_framework.json#1.3",
+        "system_goals.json#GS"
+      ],
+      "evidence": "8 distinct department staff; B00 excluded; no named set of 8 is forced."
+    },
+    {
+      "name": "Canonical entity states after correction",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#Q26",
+        "campaign_goals.json#Q27",
+        "campaign_goals.json#GATE07",
+        "rules/ch05_products.json#PRD-001",
+        "rules/ch06_research.json#RES-001"
+      ],
+      "evidence": "The earlier RELEASED/COMPLETE aliases are corrected to launched/completed in predicates and copied economic conditions."
+    },
+    {
+      "name": "Canonical copied readiness expression",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE07.readyExpression"
+      ],
+      "evidence": "Ready-expression text now uses the same entity states as the frozen rules."
+    },
+    {
+      "name": "Original gate amounts GATE02",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE02",
+        "design/economy_parameters.json#gates"
+      ],
+      "evidence": "Original minor-unit gross, department minimum and office fee retained."
+    },
+    {
+      "name": "Original gate amounts GATE03",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE03",
+        "design/economy_parameters.json#gates"
+      ],
+      "evidence": "Original minor-unit gross, department minimum and office fee retained."
+    },
+    {
+      "name": "Original gate amounts GATE04",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE04",
+        "design/economy_parameters.json#gates"
+      ],
+      "evidence": "Original minor-unit gross, department minimum and office fee retained."
+    },
+    {
+      "name": "Original gate amounts GATE05",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE05",
+        "design/economy_parameters.json#gates"
+      ],
+      "evidence": "Original minor-unit gross, department minimum and office fee retained."
+    },
+    {
+      "name": "Original gate amounts GATE06",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE06",
+        "design/economy_parameters.json#gates"
+      ],
+      "evidence": "Original minor-unit gross, department minimum and office fee retained."
+    },
+    {
+      "name": "Original gate amounts GATE07",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE07",
+        "design/economy_parameters.json#gates"
+      ],
+      "evidence": "Original minor-unit gross, department minimum and office fee retained."
+    },
+    {
+      "name": "Final campaign conditions",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE07",
+        "ch01_framework.json#1.3",
+        "rules/ch08_campaign.json#STG-013"
+      ],
+      "evidence": "OFF06, prior four quests, 5 billion C production gross, all departments L40, P12 and K08; free approval."
+    },
+    {
+      "name": "Q30 and GATE07 one approval",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#Q30",
+        "campaign_goals.json#GATE07",
+        "ch01_framework.json#1.7"
+      ],
+      "evidence": "Shared free approval ID, no duplicate approval charge, and no Q30-to-GATE07 circular prerequisite."
+    },
+    {
+      "name": "RE12 exact minimum prerequisite DAG",
+      "status": "PASS",
+      "references": [
+        "design/research_parameters.json",
+        "system_goals.json#GR",
+        "ch10_research.json"
+      ],
+      "evidence": "10 unique prerequisite researches; 21,087,380 C and 17,700 company seconds of work only; RE05 and RE11 optional."
+    },
+    {
+      "name": "Only fixed system entities marked mandatory",
+      "status": "PASS",
+      "references": [
+        "system_goals.json#mandatoryForCampaign",
+        "ch01_framework.json#1.6"
+      ],
+      "evidence": "13 fixed system records; quotas do not imply all individual staff or products are mandatory."
+    },
+    {
+      "name": "One ending is an OR choice",
+      "status": "PASS",
+      "references": [
+        "optional_goals.json#EN-E01-EN-E03",
+        "ch13_endgame.json#13.1"
+      ],
+      "evidence": "Q29 requires one explicit identity; alternative EN records do not require all three or rewrite the completion snapshot."
+    },
+    {
+      "name": "Investment remains optional",
+      "status": "PASS",
+      "references": [
+        "optional_goals.json#IN-001-IN-010",
+        "ch01_framework.json#1.4"
+      ],
+      "evidence": "Real stock fills, return, dividends and limit orders are not campaign completion requirements."
+    },
+    {
+      "name": "P2 remains postcampaign",
+      "status": "PASS",
+      "references": [
+        "optional_goals.json#LG-001-LG-010",
+        "ch13_endgame.json#13.2-13.5"
+      ],
+      "evidence": "Main-company recollection is P1; branch/knowledge/IPO roadmap is optional P2 after GATE07, not a prerequisite of campaign completion."
+    },
+    {
+      "name": "Main company preserved after completion",
+      "status": "PASS",
+      "references": [
+        "campaign_goals.json#GATE07.retention",
+        "ch13_endgame.json#13.2"
+      ],
+      "evidence": "Read-only semantic review confirms cash, staff, products, research, stocks, orders and current company continue after completion."
+    },
+    {
+      "name": "Three suggestions and one pinned target",
+      "status": "PASS",
+      "references": [
+        "ch14_session_plans.json#14.2",
+        "ch15_tracking_validation.json#15.5",
+        "campaign_goals.json#Q09",
+        "campaign_goals.json#Q24"
+      ],
+      "evidence": "Actual pin is one; 3 is a candidate-display maximum. Q09 does not require full OV details, and Q24 does not require actual absence or an OV completion."
+    }
+  ],
+  "resolvedFindings": [
+    {
+      "id": "STATE_ALIAS_CONSISTENCY",
+      "affected": [
+        "Q26",
+        "Q27",
+        "GATE07"
+      ],
+      "status": "VERIFIED_CORRECTED",
+      "change": "Entity state targets and copied readiness conditions now use launched/completed."
+    },
+    {
+      "id": "PIN_CARDINALITY",
+      "affected": [
+        "Q09",
+        "Q24",
+        "ch14.2",
+        "ch15.5"
+      ],
+      "status": "VERIFIED_CORRECTED",
+      "change": "3 display candidates are distinguished from one pinned target; no extra OV/absence completion condition."
+    }
+  ],
+  "openFindings": [],
+  "notVerified": [
+    "runtime goal evaluator",
+    "game save or payout behavior",
+    "browser interaction",
+    "play balance",
+    "PDF visual layout"
+  ]
+}

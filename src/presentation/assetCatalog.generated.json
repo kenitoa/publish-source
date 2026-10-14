@@ -1,0 +1,3793 @@
+{
+  "version": "1.0",
+  "quality": 92,
+  "sourceFilesPreserved": true,
+  "frameCoordinatesPreserved": true,
+  "alphaExact": true,
+  "sourceBytes": 177734744,
+  "runtimeBytes": 24065256,
+  "assets": {
+    "AT01": {
+      "id": "AT01",
+      "name": "부서별 책상 성장 9종",
+      "category": "desks",
+      "url": "/game-assets/AT01.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "영업 초급",
+          "x": 46,
+          "y": 96,
+          "width": 346,
+          "height": 288
+        },
+        {
+          "index": 1,
+          "label": "영업 중급",
+          "x": 450,
+          "y": 59,
+          "width": 342,
+          "height": 324
+        },
+        {
+          "index": 2,
+          "label": "영업 고급",
+          "x": 841,
+          "y": 43,
+          "width": 388,
+          "height": 362
+        },
+        {
+          "index": 3,
+          "label": "개발 초급",
+          "x": 43,
+          "y": 495,
+          "width": 348,
+          "height": 307
+        },
+        {
+          "index": 4,
+          "label": "개발 중급",
+          "x": 436,
+          "y": 464,
+          "width": 364,
+          "height": 342
+        },
+        {
+          "index": 5,
+          "label": "개발 고급",
+          "x": 840,
+          "y": 441,
+          "width": 384,
+          "height": 377
+        },
+        {
+          "index": 6,
+          "label": "납품 초급",
+          "x": 42,
+          "y": 889,
+          "width": 349,
+          "height": 292
+        },
+        {
+          "index": 7,
+          "label": "납품 중급",
+          "x": 442,
+          "y": 853,
+          "width": 349,
+          "height": 325
+        },
+        {
+          "index": 8,
+          "label": "납품 고급",
+          "x": 837,
+          "y": 862,
+          "width": 383,
+          "height": 346
+        }
+      ],
+      "bytes": 396548,
+      "sourceBytes": 1735617,
+      "sourceSha256": "08190f6ed7b911216935627254a9b214cb0cfcd04d665040591caecdead46265",
+      "sha256": "25c41189ce016e6886a13ffb54ba7082e1c4f90fe5440b4f305d1848343b833f"
+    },
+    "AT02": {
+      "id": "AT02",
+      "name": "공용 사무 가구 8종",
+      "category": "furniture",
+      "url": "/game-assets/AT02.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "회의 탁자",
+          "x": 22,
+          "y": 305,
+          "width": 304,
+          "height": 322
+        },
+        {
+          "index": 1,
+          "label": "리셉션 소파",
+          "x": 342,
+          "y": 334,
+          "width": 305,
+          "height": 280
+        },
+        {
+          "index": 2,
+          "label": "책장",
+          "x": 669,
+          "y": 125,
+          "width": 265,
+          "height": 485
+        },
+        {
+          "index": 3,
+          "label": "전시 캐비닛",
+          "x": 982,
+          "y": 142,
+          "width": 242,
+          "height": 490
+        },
+        {
+          "index": 4,
+          "label": "방문객 의자",
+          "x": 61,
+          "y": 839,
+          "width": 210,
+          "height": 284
+        },
+        {
+          "index": 5,
+          "label": "커피 스테이션",
+          "x": 330,
+          "y": 787,
+          "width": 297,
+          "height": 377
+        },
+        {
+          "index": 6,
+          "label": "서버랙",
+          "x": 688,
+          "y": 730,
+          "width": 219,
+          "height": 406
+        },
+        {
+          "index": 7,
+          "label": "화이트보드",
+          "x": 962,
+          "y": 743,
+          "width": 270,
+          "height": 418
+        }
+      ],
+      "bytes": 238780,
+      "sourceBytes": 1260307,
+      "sourceSha256": "71b70c7ab4bf92e9aa7410bb3a2c40a12e6418b7737099cd360097588024a1f8",
+      "sha256": "18e08609b939d37dc1e4b37a0b3d7abe3097c0c5680c65b94a31cff732d30f51"
+    },
+    "AT03": {
+      "id": "AT03",
+      "name": "무료 사무실 장식 12종",
+      "category": "freeDecor",
+      "url": "/game-assets/AT03.webp",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "index": 0,
+          "label": "빈 간판",
+          "x": 90,
+          "y": 133,
+          "width": 243,
+          "height": 173
+        },
+        {
+          "index": 1,
+          "label": "화분",
+          "x": 440,
+          "y": 60,
+          "width": 239,
+          "height": 277
+        },
+        {
+          "index": 2,
+          "label": "메모보드",
+          "x": 796,
+          "y": 94,
+          "width": 222,
+          "height": 232
+        },
+        {
+          "index": 3,
+          "label": "팀 사진 빈 액자",
+          "x": 1147,
+          "y": 96,
+          "width": 214,
+          "height": 235
+        },
+        {
+          "index": 4,
+          "label": "연구 노트",
+          "x": 94,
+          "y": 465,
+          "width": 232,
+          "height": 184
+        },
+        {
+          "index": 5,
+          "label": "첫 매출 포스터",
+          "x": 483,
+          "y": 420,
+          "width": 166,
+          "height": 248
+        },
+        {
+          "index": 6,
+          "label": "벽시계",
+          "x": 817,
+          "y": 444,
+          "width": 185,
+          "height": 204
+        },
+        {
+          "index": 7,
+          "label": "트로피",
+          "x": 1173,
+          "y": 432,
+          "width": 184,
+          "height": 234
+        },
+        {
+          "index": 8,
+          "label": "도시 지도",
+          "x": 66,
+          "y": 783,
+          "width": 270,
+          "height": 205
+        },
+        {
+          "index": 9,
+          "label": "책상 램프",
+          "x": 464,
+          "y": 761,
+          "width": 192,
+          "height": 234
+        },
+        {
+          "index": 10,
+          "label": "창가 화분",
+          "x": 788,
+          "y": 784,
+          "width": 267,
+          "height": 226
+        },
+        {
+          "index": 11,
+          "label": "제품 전시대",
+          "x": 1158,
+          "y": 793,
+          "width": 208,
+          "height": 203
+        }
+      ],
+      "bytes": 236142,
+      "sourceBytes": 933107,
+      "sourceSha256": "c5b11e0e7f85418b8f87c684f072e56594b1c2607d9282be3e6605d391979374",
+      "sha256": "99db960e7b14088a9646ef5159b37550913b8415750babd541245ba22b914c9e"
+    },
+    "AT04": {
+      "id": "AT04",
+      "name": "제품·서비스 12종",
+      "category": "products",
+      "url": "/game-assets/AT04.webp",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "index": 0,
+          "label": "P01 상점 자료 정리",
+          "x": 36,
+          "y": 63,
+          "width": 339,
+          "height": 334
+        },
+        {
+          "index": 1,
+          "label": "P02 동네 홍보 배너",
+          "x": 439,
+          "y": 27,
+          "width": 229,
+          "height": 374
+        },
+        {
+          "index": 2,
+          "label": "P03 예약 안내 서비스",
+          "x": 769,
+          "y": 62,
+          "width": 277,
+          "height": 331
+        },
+        {
+          "index": 3,
+          "label": "P04 작은 매장 운영 앱",
+          "x": 1086,
+          "y": 88,
+          "width": 344,
+          "height": 304
+        },
+        {
+          "index": 4,
+          "label": "P05 고객 교육 패키지",
+          "x": 37,
+          "y": 436,
+          "width": 327,
+          "height": 288
+        },
+        {
+          "index": 5,
+          "label": "P06 지역 브랜드 사이트",
+          "x": 401,
+          "y": 441,
+          "width": 300,
+          "height": 275
+        },
+        {
+          "index": 6,
+          "label": "P07 지역 예약 플랫폼",
+          "x": 732,
+          "y": 428,
+          "width": 353,
+          "height": 283
+        },
+        {
+          "index": 7,
+          "label": "P08 배송 관리 솔루션",
+          "x": 1092,
+          "y": 463,
+          "width": 338,
+          "height": 264
+        },
+        {
+          "index": 8,
+          "label": "P09 지역 데이터 보고서",
+          "x": 62,
+          "y": 749,
+          "width": 271,
+          "height": 296
+        },
+        {
+          "index": 9,
+          "label": "P10 도시 에너지 최적화",
+          "x": 375,
+          "y": 733,
+          "width": 336,
+          "height": 325
+        },
+        {
+          "index": 10,
+          "label": "P11 기업 연결 API",
+          "x": 726,
+          "y": 816,
+          "width": 355,
+          "height": 213
+        },
+        {
+          "index": 11,
+          "label": "P12 모두의 업무 플랫폼",
+          "x": 1087,
+          "y": 757,
+          "width": 340,
+          "height": 284
+        }
+      ],
+      "bytes": 350106,
+      "sourceBytes": 1568415,
+      "sourceSha256": "af65bc094931a26c5e572fe31e40bc625cc97d4e69497854537bc514d288c5ed",
+      "sha256": "a06f19aa6a19fa970db65ded677ac66c9e183732cb71a74d8b35d89b4a166f0d"
+    },
+    "AT05": {
+      "id": "AT05",
+      "name": "운영 연구 아이콘 12종",
+      "category": "research",
+      "url": "/game-assets/AT05.webp",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "index": 0,
+          "label": "RE01 업그레이드 예약",
+          "x": 56,
+          "y": 94,
+          "width": 283,
+          "height": 271
+        },
+        {
+          "index": 1,
+          "label": "RE02 고객 노트",
+          "x": 414,
+          "y": 84,
+          "width": 300,
+          "height": 279
+        },
+        {
+          "index": 2,
+          "label": "RE03 표준 작업서",
+          "x": 780,
+          "y": 83,
+          "width": 238,
+          "height": 277
+        },
+        {
+          "index": 3,
+          "label": "RE04 출고 체크리스트",
+          "x": 1114,
+          "y": 74,
+          "width": 279,
+          "height": 300
+        },
+        {
+          "index": 4,
+          "label": "RE05 경영·투자 분석",
+          "x": 41,
+          "y": 424,
+          "width": 289,
+          "height": 260
+        },
+        {
+          "index": 5,
+          "label": "RE06 부서 공통 언어",
+          "x": 391,
+          "y": 406,
+          "width": 309,
+          "height": 290
+        },
+        {
+          "index": 6,
+          "label": "RE07 파트너 관리",
+          "x": 746,
+          "y": 415,
+          "width": 317,
+          "height": 255
+        },
+        {
+          "index": 7,
+          "label": "RE08 검증 자동화",
+          "x": 1114,
+          "y": 425,
+          "width": 271,
+          "height": 266
+        },
+        {
+          "index": 8,
+          "label": "RE09 통합 납품",
+          "x": 30,
+          "y": 737,
+          "width": 303,
+          "height": 289
+        },
+        {
+          "index": 9,
+          "label": "RE10 조직 지식 저장소",
+          "x": 410,
+          "y": 729,
+          "width": 277,
+          "height": 309
+        },
+        {
+          "index": 10,
+          "label": "RE11 프로젝트 프리셋",
+          "x": 720,
+          "y": 781,
+          "width": 361,
+          "height": 207
+        },
+        {
+          "index": 11,
+          "label": "RE12 회사의 운영 원칙",
+          "x": 1106,
+          "y": 783,
+          "width": 305,
+          "height": 252
+        }
+      ],
+      "bytes": 327404,
+      "sourceBytes": 1351969,
+      "sourceSha256": "6f4f8b59ac7d5504661b856320d943d515df53eb8501dcb7385ba4ccb2a7a808",
+      "sha256": "7e2e2a952ff62751213f1400976b6160366ce616b8d51be432a2fb7dafdd4914"
+    },
+    "AT06": {
+      "id": "AT06",
+      "name": "가상 종목과 뉴스 아이콘 9종",
+      "category": "market",
+      "url": "/game-assets/AT06.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "LIFE 생활기업",
+          "x": 66,
+          "y": 82,
+          "width": 334,
+          "height": 336
+        },
+        {
+          "index": 1,
+          "label": "MORN 아침기업",
+          "x": 463,
+          "y": 66,
+          "width": 328,
+          "height": 352
+        },
+        {
+          "index": 2,
+          "label": "CLOUD 클라우드기업",
+          "x": 850,
+          "y": 117,
+          "width": 363,
+          "height": 275
+        },
+        {
+          "index": 3,
+          "label": "DATA 데이터기업",
+          "x": 62,
+          "y": 464,
+          "width": 346,
+          "height": 340
+        },
+        {
+          "index": 4,
+          "label": "ROAD 물류기업",
+          "x": 459,
+          "y": 488,
+          "width": 339,
+          "height": 310
+        },
+        {
+          "index": 5,
+          "label": "BLUE 에너지기업",
+          "x": 888,
+          "y": 471,
+          "width": 307,
+          "height": 339
+        },
+        {
+          "index": 6,
+          "label": "수요 뉴스",
+          "x": 55,
+          "y": 847,
+          "width": 348,
+          "height": 357
+        },
+        {
+          "index": 7,
+          "label": "연구 뉴스",
+          "x": 444,
+          "y": 874,
+          "width": 370,
+          "height": 318
+        },
+        {
+          "index": 8,
+          "label": "물류 뉴스",
+          "x": 855,
+          "y": 880,
+          "width": 373,
+          "height": 319
+        }
+      ],
+      "bytes": 306984,
+      "sourceBytes": 1352076,
+      "sourceSha256": "81aae6a6a0f8bca55d76eb0f60ab17f4a421dd060b36c09781e6bd8558c10cd0",
+      "sha256": "1bba44e31e1a21e9db2bbe77fc72737e604bfb7a7f98de53f8c6d990bc8d51df"
+    },
+    "AT07": {
+      "id": "AT07",
+      "name": "기본 시스템 아이콘 12종",
+      "category": "system",
+      "url": "/game-assets/AT07.webp",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "index": 0,
+          "label": "영업",
+          "x": 36,
+          "y": 65,
+          "width": 334,
+          "height": 281
+        },
+        {
+          "index": 1,
+          "label": "개발",
+          "x": 374,
+          "y": 99,
+          "width": 340,
+          "height": 258
+        },
+        {
+          "index": 2,
+          "label": "납품",
+          "x": 764,
+          "y": 97,
+          "width": 312,
+          "height": 252
+        },
+        {
+          "index": 3,
+          "label": "현금",
+          "x": 1109,
+          "y": 95,
+          "width": 299,
+          "height": 258
+        },
+        {
+          "index": 4,
+          "label": "시간",
+          "x": 52,
+          "y": 408,
+          "width": 280,
+          "height": 283
+        },
+        {
+          "index": 5,
+          "label": "저장",
+          "x": 398,
+          "y": 429,
+          "width": 295,
+          "height": 254
+        },
+        {
+          "index": 6,
+          "label": "연구",
+          "x": 738,
+          "y": 403,
+          "width": 339,
+          "height": 270
+        },
+        {
+          "index": 7,
+          "label": "투자",
+          "x": 1119,
+          "y": 415,
+          "width": 289,
+          "height": 262
+        },
+        {
+          "index": 8,
+          "label": "계약",
+          "x": 43,
+          "y": 736,
+          "width": 273,
+          "height": 287
+        },
+        {
+          "index": 9,
+          "label": "직원",
+          "x": 382,
+          "y": 777,
+          "width": 325,
+          "height": 233
+        },
+        {
+          "index": 10,
+          "label": "기록관",
+          "x": 765,
+          "y": 743,
+          "width": 296,
+          "height": 271
+        },
+        {
+          "index": 11,
+          "label": "설정",
+          "x": 1120,
+          "y": 735,
+          "width": 291,
+          "height": 287
+        }
+      ],
+      "bytes": 263742,
+      "sourceBytes": 1324603,
+      "sourceSha256": "a84f3f8c069d8e391e629f7a9fdf1d530b874d1b72bb64f52df97191da200ad6",
+      "sha256": "2aeb6d28250ab4645c914e77edce1f838758b7493da3b7c92d20a99c78edf08f"
+    },
+    "AT08": {
+      "id": "AT08",
+      "name": "업적 A01–A12 배지",
+      "category": "achievements",
+      "url": "/game-assets/AT08.webp",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "index": 0,
+          "label": "A01 첫 자동 출근",
+          "x": 24,
+          "y": 36,
+          "width": 325,
+          "height": 320
+        },
+        {
+          "index": 1,
+          "label": "A02 회사 첫 수익",
+          "x": 381,
+          "y": 36,
+          "width": 324,
+          "height": 320
+        },
+        {
+          "index": 2,
+          "label": "A03 균형의 시작",
+          "x": 742,
+          "y": 37,
+          "width": 326,
+          "height": 321
+        },
+        {
+          "index": 3,
+          "label": "A04 창문이 생겼다",
+          "x": 1102,
+          "y": 37,
+          "width": 326,
+          "height": 321
+        },
+        {
+          "index": 4,
+          "label": "A05 우리 팀",
+          "x": 22,
+          "y": 375,
+          "width": 327,
+          "height": 319
+        },
+        {
+          "index": 5,
+          "label": "A06 하나를 끝까지",
+          "x": 380,
+          "y": 374,
+          "width": 325,
+          "height": 319
+        },
+        {
+          "index": 6,
+          "label": "A07 운영 연구자",
+          "x": 743,
+          "y": 375,
+          "width": 326,
+          "height": 320
+        },
+        {
+          "index": 7,
+          "label": "A08 회사 첫 지름길",
+          "x": 1101,
+          "y": 374,
+          "width": 326,
+          "height": 320
+        },
+        {
+          "index": 8,
+          "label": "A09 알고 한 첫 거래",
+          "x": 24,
+          "y": 706,
+          "width": 326,
+          "height": 318
+        },
+        {
+          "index": 9,
+          "label": "A10 기다린 소식",
+          "x": 380,
+          "y": 706,
+          "width": 326,
+          "height": 319
+        },
+        {
+          "index": 10,
+          "label": "A11 세 산업의 관찰자",
+          "x": 743,
+          "y": 705,
+          "width": 327,
+          "height": 321
+        },
+        {
+          "index": 11,
+          "label": "A12 분산 기록",
+          "x": 1100,
+          "y": 706,
+          "width": 326,
+          "height": 320
+        }
+      ],
+      "bytes": 435794,
+      "sourceBytes": 1999822,
+      "sourceSha256": "a666e20be323dad325d83cecb5b01bd9941064e8f60fdbee8baca612b6fe33d8",
+      "sha256": "556dad4c199dfe0af1a7e175a1b5be26fa35824cacb1ff0eebdd2c9f559afabf"
+    },
+    "AT09": {
+      "id": "AT09",
+      "name": "업적 A13–A24 배지",
+      "category": "achievements",
+      "url": "/game-assets/AT09.webp",
+      "width": 1448,
+      "height": 1086,
+      "frames": [
+        {
+          "index": 0,
+          "label": "A13 넓어진 회사",
+          "x": 31,
+          "y": 29,
+          "width": 326,
+          "height": 321
+        },
+        {
+          "index": 1,
+          "label": "A14 정리된 일",
+          "x": 384,
+          "y": 28,
+          "width": 327,
+          "height": 322
+        },
+        {
+          "index": 2,
+          "label": "A15 직원들의 성장",
+          "x": 738,
+          "y": 28,
+          "width": 327,
+          "height": 322
+        },
+        {
+          "index": 3,
+          "label": "A16 회사의 지식",
+          "x": 1092,
+          "y": 28,
+          "width": 325,
+          "height": 322
+        },
+        {
+          "index": 4,
+          "label": "A17 여섯 번째 주소",
+          "x": 31,
+          "y": 363,
+          "width": 326,
+          "height": 321
+        },
+        {
+          "index": 5,
+          "label": "A18 대표의 결정",
+          "x": 385,
+          "y": 364,
+          "width": 326,
+          "height": 322
+        },
+        {
+          "index": 6,
+          "label": "A19 대표 제품",
+          "x": 737,
+          "y": 362,
+          "width": 328,
+          "height": 324
+        },
+        {
+          "index": 7,
+          "label": "A20 큰 회사가 되다",
+          "x": 1092,
+          "y": 364,
+          "width": 325,
+          "height": 322
+        },
+        {
+          "index": 8,
+          "label": "A21 우리 회사의 얼굴",
+          "x": 31,
+          "y": 698,
+          "width": 326,
+          "height": 324
+        },
+        {
+          "index": 9,
+          "label": "A22 이어지는 회사",
+          "x": 384,
+          "y": 699,
+          "width": 327,
+          "height": 323
+        },
+        {
+          "index": 10,
+          "label": "A23 공개된 회사",
+          "x": 736,
+          "y": 699,
+          "width": 327,
+          "height": 324
+        },
+        {
+          "index": 11,
+          "label": "A24 돌아온 대표",
+          "x": 1090,
+          "y": 699,
+          "width": 328,
+          "height": 323
+        }
+      ],
+      "bytes": 509450,
+      "sourceBytes": 2270472,
+      "sourceSha256": "44679d62baa98d429dba3eca69defbc2bb803c83215120f06e5e8e3e8e768be7",
+      "sha256": "71c91b6de29887f5c6ba7bf12d3962271b8a223d8d5b0977f6977020701446ab"
+    },
+    "AT10": {
+      "id": "AT10",
+      "name": "완료 피드백 정지 프레임 4종",
+      "category": "feedback",
+      "url": "/game-assets/AT10.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "업그레이드 완료",
+          "x": 104,
+          "y": 95,
+          "width": 448,
+          "height": 462
+        },
+        {
+          "index": 1,
+          "label": "제품 출시",
+          "x": 698,
+          "y": 122,
+          "width": 463,
+          "height": 452
+        },
+        {
+          "index": 2,
+          "label": "연구 완료",
+          "x": 111,
+          "y": 688,
+          "width": 436,
+          "height": 431
+        },
+        {
+          "index": 3,
+          "label": "사무실 확장",
+          "x": 695,
+          "y": 660,
+          "width": 472,
+          "height": 473
+        }
+      ],
+      "bytes": 409556,
+      "sourceBytes": 1258890,
+      "sourceSha256": "11ac88b373c91c07cff0e0420077313e7aed20046df9607058a6cf62a239187d",
+      "sha256": "57bfa0afa88ca1e9e6af6bf5650f1734ea6d9a56f795bfc0cc48e945002a3dc4"
+    },
+    "AT11": {
+      "id": "AT11",
+      "name": "나무 테마 가구 6종",
+      "category": "cosmetics",
+      "url": "/game-assets/AT11.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "나무 책상",
+          "x": 80,
+          "y": 91,
+          "width": 433,
+          "height": 376
+        },
+        {
+          "index": 1,
+          "label": "나무 의자",
+          "x": 653,
+          "y": 70,
+          "width": 262,
+          "height": 401
+        },
+        {
+          "index": 2,
+          "label": "나무 화분",
+          "x": 1120,
+          "y": 94,
+          "width": 310,
+          "height": 345
+        },
+        {
+          "index": 3,
+          "label": "나무 책장",
+          "x": 97,
+          "y": 496,
+          "width": 382,
+          "height": 463
+        },
+        {
+          "index": 4,
+          "label": "나무 램프",
+          "x": 656,
+          "y": 572,
+          "width": 275,
+          "height": 336
+        },
+        {
+          "index": 5,
+          "label": "나무 파티션",
+          "x": 1082,
+          "y": 513,
+          "width": 363,
+          "height": 446
+        }
+      ],
+      "bytes": 242326,
+      "sourceBytes": 1994447,
+      "sourceSha256": "5ddbb0c7eef69e8c4d209c3b92b494be67091622ba79937730f558e0f5d847e7",
+      "sha256": "65bf9c93e48a70c1500b8301dd7b16fe73f2c914080a379a008331acc7574789"
+    },
+    "AT12": {
+      "id": "AT12",
+      "name": "청록 테마 가구 6종",
+      "category": "cosmetics",
+      "url": "/game-assets/AT12.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "청록 책상",
+          "x": 64,
+          "y": 96,
+          "width": 481,
+          "height": 383
+        },
+        {
+          "index": 1,
+          "label": "청록 의자",
+          "x": 650,
+          "y": 95,
+          "width": 277,
+          "height": 397
+        },
+        {
+          "index": 2,
+          "label": "청록 화분",
+          "x": 1118,
+          "y": 101,
+          "width": 336,
+          "height": 367
+        },
+        {
+          "index": 3,
+          "label": "청록 책장",
+          "x": 101,
+          "y": 521,
+          "width": 393,
+          "height": 435
+        },
+        {
+          "index": 4,
+          "label": "청록 램프",
+          "x": 654,
+          "y": 578,
+          "width": 243,
+          "height": 345
+        },
+        {
+          "index": 5,
+          "label": "청록 파티션",
+          "x": 1079,
+          "y": 560,
+          "width": 398,
+          "height": 383
+        }
+      ],
+      "bytes": 230062,
+      "sourceBytes": 1958051,
+      "sourceSha256": "73680ab8fc060c6bfc9ff8bb7e59ba8649df10823c49e94ef8e15828d53cb534",
+      "sha256": "f6d1d7cf01bc1d1dcb1246bbcba5d8f9898943e184e2f0e1ce98d59d763f0d9f"
+    },
+    "AT13": {
+      "id": "AT13",
+      "name": "도시 테마 가구 6종",
+      "category": "cosmetics",
+      "url": "/game-assets/AT13.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "도시 책상",
+          "x": 40,
+          "y": 32,
+          "width": 507,
+          "height": 448
+        },
+        {
+          "index": 1,
+          "label": "도시 의자",
+          "x": 640,
+          "y": 34,
+          "width": 298,
+          "height": 457
+        },
+        {
+          "index": 2,
+          "label": "도시 화분",
+          "x": 1078,
+          "y": 34,
+          "width": 375,
+          "height": 443
+        },
+        {
+          "index": 3,
+          "label": "도시 책장",
+          "x": 85,
+          "y": 482,
+          "width": 340,
+          "height": 511
+        },
+        {
+          "index": 4,
+          "label": "도시 램프",
+          "x": 628,
+          "y": 526,
+          "width": 340,
+          "height": 422
+        },
+        {
+          "index": 5,
+          "label": "도시 파티션",
+          "x": 1065,
+          "y": 515,
+          "width": 405,
+          "height": 463
+        }
+      ],
+      "bytes": 288352,
+      "sourceBytes": 2067865,
+      "sourceSha256": "15c953dfae16fd1e02abf50f212417c4fd55d85005250417fe7002e9098ab2e0",
+      "sha256": "80d9d8ec2c40fc7c72799fa434fdb9e6a44c66dc62ac44a45cab012b6b960420"
+    },
+    "F00_portrait": {
+      "id": "F00_portrait",
+      "name": "지안",
+      "category": "portrait",
+      "url": "/game-assets/F00_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 137542,
+      "sourceBytes": 1315193,
+      "sourceSha256": "f96c15bf94d76d5ae926d67cbea5c594c4a204f0e5e4c704f94a6760b38b4d7b",
+      "sha256": "28023c1b5c5d40a4f0677389083916b2cc0528d3d8e17fc8c5b03fb2437be427"
+    },
+    "F00_pose_atlas": {
+      "id": "F00_pose_atlas",
+      "name": "지안",
+      "category": "pose_atlas",
+      "url": "/game-assets/F00_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 209122,
+      "sourceBytes": 1750423,
+      "sourceSha256": "8dbeace96c230a420a47c83008fb9b4111236b3377f44fd41eeed9aac32052a6",
+      "sha256": "9ed22fbd068246ed11ec304e8be17f1825dfad9b24a91570e0a6ad2ffbdcd105"
+    },
+    "B00_portrait": {
+      "id": "B00_portrait",
+      "name": "서하늘",
+      "category": "portrait",
+      "url": "/game-assets/B00_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 138032,
+      "sourceBytes": 1184261,
+      "sourceSha256": "dcd8a7a78983d7cbb7335dfc0f66149c3010e0f975ba3c0b85bda51e9982ae3a",
+      "sha256": "6c867647094cc8e97fcfa8a22a58eb7f8bca6e572f64f461e054f869262b4257"
+    },
+    "B00_pose_atlas": {
+      "id": "B00_pose_atlas",
+      "name": "서하늘",
+      "category": "pose_atlas",
+      "url": "/game-assets/B00_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 516
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 517,
+          "width": 512,
+          "height": 507
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 199266,
+      "sourceBytes": 1727505,
+      "sourceSha256": "7140f5d190414c9477519c931639f11c073fbc5df062a4c04e758a6b65804177",
+      "sha256": "29ecc56c0af4c9a22de5917cc5bbaa98bc4e794e69fe3644528c2e05b3f78869"
+    },
+    "S01_portrait": {
+      "id": "S01_portrait",
+      "name": "민서",
+      "category": "portrait",
+      "url": "/game-assets/S01_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 173154,
+      "sourceBytes": 1252673,
+      "sourceSha256": "4f18da8905952a4fdaf3fdb7f7745a92088847e065522326b1cabc667c53c8c9",
+      "sha256": "98ff9e94aa01dc5540473683532c0218bc0eef8edd044981b7f4c09a6f09cea9"
+    },
+    "S01_pose_atlas": {
+      "id": "S01_pose_atlas",
+      "name": "민서",
+      "category": "pose_atlas",
+      "url": "/game-assets/S01_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 218050,
+      "sourceBytes": 1721450,
+      "sourceSha256": "f7534d78e461a4a72b3112afef12881e412e415ef3ffd357f1b2f46fe2f2931e",
+      "sha256": "07dea74921575411ae4e4c7823ffb96b3d52122c2ff4cad2aeeb74236516926a"
+    },
+    "S02_portrait": {
+      "id": "S02_portrait",
+      "name": "유나",
+      "category": "portrait",
+      "url": "/game-assets/S02_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 133428,
+      "sourceBytes": 1154500,
+      "sourceSha256": "11f5c3f3e0e6493fba55fa2a2e6f128674466c8a92b18551f13dcb7e9c80c437",
+      "sha256": "91cd25724252110f3ea9b1a1f21727b492e1e751472e77781857e2aeb633ca34"
+    },
+    "S02_pose_atlas": {
+      "id": "S02_pose_atlas",
+      "name": "유나",
+      "category": "pose_atlas",
+      "url": "/game-assets/S02_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 174216,
+      "sourceBytes": 1592976,
+      "sourceSha256": "5b01b7f60a0ec19d26f575b0ef37966f85425be068ff53da73c44a584c24e6af",
+      "sha256": "7e638b0f8dbe3f62bbdf2bb06d3c171f946cb6805caee076a5cc457e99f83a04"
+    },
+    "S03_portrait": {
+      "id": "S03_portrait",
+      "name": "건우",
+      "category": "portrait",
+      "url": "/game-assets/S03_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 179840,
+      "sourceBytes": 1518506,
+      "sourceSha256": "3aa6fc16ba1a9f4ff977437d803607a0561c9fcb6ec23a268265ae5fe75f68e3",
+      "sha256": "443b01723154691832d33cd603b207fd1d69a58050248e5bfc85d47464fa8654"
+    },
+    "S03_pose_atlas": {
+      "id": "S03_pose_atlas",
+      "name": "건우",
+      "category": "pose_atlas",
+      "url": "/game-assets/S03_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 215360,
+      "sourceBytes": 1793125,
+      "sourceSha256": "ad57fb53a9180effcb8fc410c507d595e58bd4921d385c0d0ffbe81791b77b3d",
+      "sha256": "da421ab6a1b06c19852ead2a96d34ffac5c8d36aa45bb32433a931a92d680a86"
+    },
+    "S04_portrait": {
+      "id": "S04_portrait",
+      "name": "세진",
+      "category": "portrait",
+      "url": "/game-assets/S04_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 150906,
+      "sourceBytes": 1361840,
+      "sourceSha256": "0a9782f070ba234c19159d2fd4023a5ba6e1dd0b650a677895825b635bbdfaa9",
+      "sha256": "14544ca4900d36f346be6187f7f4f4e7ad5762eb567fe2881587c74047ec114e"
+    },
+    "S04_pose_atlas": {
+      "id": "S04_pose_atlas",
+      "name": "세진",
+      "category": "pose_atlas",
+      "url": "/game-assets/S04_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 508
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 509,
+          "width": 512,
+          "height": 515
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 215566,
+      "sourceBytes": 1729463,
+      "sourceSha256": "7a322fe21e44a96f8c3b71c94fba9246614b424633cd924f7cc6cf710292b7a7",
+      "sha256": "95c71d478b0215796c8ee213611088b7aa684d96c5db65e4bf78c9888ef4ef72"
+    },
+    "D01_portrait": {
+      "id": "D01_portrait",
+      "name": "도현",
+      "category": "portrait",
+      "url": "/game-assets/D01_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 170332,
+      "sourceBytes": 1504198,
+      "sourceSha256": "b03f0766add6922fc7ec0e4df19730126a7743444c0db1b8bb912012b9b4750b",
+      "sha256": "2cc9fca8f243aa8b74871529b1bb8e14bf275d3105e83865ca5c70c766a94e69"
+    },
+    "D01_pose_atlas": {
+      "id": "D01_pose_atlas",
+      "name": "도현",
+      "category": "pose_atlas",
+      "url": "/game-assets/D01_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 219584,
+      "sourceBytes": 1804031,
+      "sourceSha256": "6aa3f0d408a10d2b7a4d16d2f0f06b9f19988c97e813f2955e67da18c528d63f",
+      "sha256": "bd8c929551f912340c10609388f28c80fb5a615ba8e223669a9e216daa196e4d"
+    },
+    "D02_portrait": {
+      "id": "D02_portrait",
+      "name": "서윤",
+      "category": "portrait",
+      "url": "/game-assets/D02_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 165204,
+      "sourceBytes": 1378183,
+      "sourceSha256": "ea7286358d5c45e076716e2404d73ed3bfc145ed7f4b6f51b341442e423e8e6e",
+      "sha256": "3894d371243ded4b0c4f1597ccfe5521296d12e01ade9e1b94f3f48b691a9b5f"
+    },
+    "D02_pose_atlas": {
+      "id": "D02_pose_atlas",
+      "name": "서윤",
+      "category": "pose_atlas",
+      "url": "/game-assets/D02_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 229464,
+      "sourceBytes": 1775227,
+      "sourceSha256": "6cbf96106ace4f377985356d1fa805ba7401a26483d9bfa298b1ab2b5914f642",
+      "sha256": "8eba662e4c7409f5fa98a88599364fd4e734d54dff93ada943c4882d77a58654"
+    },
+    "D03_portrait": {
+      "id": "D03_portrait",
+      "name": "하린",
+      "category": "portrait",
+      "url": "/game-assets/D03_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 163658,
+      "sourceBytes": 1460750,
+      "sourceSha256": "8e834889532ad7d75b8c2e37e49ff6c895644bfc6b64a83fb4e66a534aabe498",
+      "sha256": "31337e3cf6984c8d9b1aec89fec83e37f2449805639bc1fb62f6df7c017a75c6"
+    },
+    "D03_pose_atlas": {
+      "id": "D03_pose_atlas",
+      "name": "하린",
+      "category": "pose_atlas",
+      "url": "/game-assets/D03_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 216878,
+      "sourceBytes": 1808864,
+      "sourceSha256": "5dccd20ecd724b051d91dd2492a37e8251009b38d59bf7c168150754eb3da963",
+      "sha256": "bb7afe8f0a71863704a55d083de2ca6961557ebc39a9fa20c870d08946e09b67"
+    },
+    "N01_portrait": {
+      "id": "N01_portrait",
+      "name": "윤해솔",
+      "category": "portrait",
+      "url": "/game-assets/N01_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 169228,
+      "sourceBytes": 1285600,
+      "sourceSha256": "78cfcdaf4ac55f534de12d0692efac45045c291e677a8b7d22fb2f509ca72acc",
+      "sha256": "743aec66aaa594c2e3c59094687c9249d04827b1f840a01909166de88654d8aa"
+    },
+    "N02_portrait": {
+      "id": "N02_portrait",
+      "name": "장도윤",
+      "category": "portrait",
+      "url": "/game-assets/N02_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 141462,
+      "sourceBytes": 1349707,
+      "sourceSha256": "c75a716dc40235c964bfcba3e5b16867e493aec61366e7e618f16b61f8226150",
+      "sha256": "95e0af92e3167e04d635f910151b1ded8395d83ae04b736a07e907408bb13896"
+    },
+    "N03_portrait": {
+      "id": "N03_portrait",
+      "name": "배온유",
+      "category": "portrait",
+      "url": "/game-assets/N03_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 167434,
+      "sourceBytes": 1315275,
+      "sourceSha256": "682158b2273ca89b0c863f96171630d092924105c15791d52afe7141d8b1ad74",
+      "sha256": "dcf9dfe33aa254e5acefc0783593cbc6cc3ef8e207bf702532c41addae8dcca5"
+    },
+    "D04_portrait": {
+      "id": "D04_portrait",
+      "name": "태오",
+      "category": "portrait",
+      "url": "/game-assets/D04_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 172084,
+      "sourceBytes": 1364067,
+      "sourceSha256": "86ca6ad780063206d8e2e2b106bf018c1afef5a126163d64244f88ded7f67019",
+      "sha256": "2d62b8650c967ebbcc4714ad95078aaf9ba077802bc7403fe73f6593bb4b93a1"
+    },
+    "D04_pose_atlas": {
+      "id": "D04_pose_atlas",
+      "name": "태오",
+      "category": "pose_atlas",
+      "url": "/game-assets/D04_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 198802,
+      "sourceBytes": 1718589,
+      "sourceSha256": "b40c34f5c63f36143436cbc37590ff8b050ff73721ed6a2491dfe9c0be4124b1",
+      "sha256": "4121efeb7c70330e317eaa4ac20862b01c2e7503dc8e79d991aa47ad511022c7"
+    },
+    "O01_portrait": {
+      "id": "O01_portrait",
+      "name": "수빈",
+      "category": "portrait",
+      "url": "/game-assets/O01_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 147698,
+      "sourceBytes": 1338084,
+      "sourceSha256": "d560f2108477b5591eb314d6ea9c81168ad60f71d7fe06ce1e8944eaccb746f8",
+      "sha256": "3b03fd331f3f77b1a7e400d724e4c6b5b7e4835e8ffc2ab23b6bf61ee26f463b"
+    },
+    "O01_pose_atlas": {
+      "id": "O01_pose_atlas",
+      "name": "수빈",
+      "category": "pose_atlas",
+      "url": "/game-assets/O01_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 201568,
+      "sourceBytes": 1684793,
+      "sourceSha256": "5b6bc2d9b1beb998c002f9471d6ca293cb4e4ab4c8dd883174de49f4725de61c",
+      "sha256": "5a1873e2ba4beae135d6889f7ee90ea3352e6cf3b5b07265b829d16930e672ff"
+    },
+    "O02_portrait": {
+      "id": "O02_portrait",
+      "name": "지수",
+      "category": "portrait",
+      "url": "/game-assets/O02_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 165394,
+      "sourceBytes": 1316327,
+      "sourceSha256": "fd68c9e9ffc13af145a0e1a92ad96bb22fcae39f62c7828dbe972546cd836ad4",
+      "sha256": "604a46b4d966343843d897e1c0af725a058f2130adc88686d88668c2899edf44"
+    },
+    "O02_pose_atlas": {
+      "id": "O02_pose_atlas",
+      "name": "지수",
+      "category": "pose_atlas",
+      "url": "/game-assets/O02_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 504
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 504
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 504
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 505,
+          "width": 512,
+          "height": 519
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 505,
+          "width": 512,
+          "height": 519
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 505,
+          "width": 512,
+          "height": 519
+        }
+      ],
+      "bytes": 204042,
+      "sourceBytes": 1705605,
+      "sourceSha256": "5cc1c334d51250c5a12e1c41d0c9017e948e8f855ec26990c55cf9c840bc5a2e",
+      "sha256": "7d849a7e1ad45fb945dd3533442b4e862c960f24fa145fbc194a8f753d16c8a8"
+    },
+    "O03_portrait": {
+      "id": "O03_portrait",
+      "name": "은재",
+      "category": "portrait",
+      "url": "/game-assets/O03_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 129658,
+      "sourceBytes": 1314913,
+      "sourceSha256": "a6826e1ddb94c3964b5f8957fe56dfc17781e5b7a2176a58444ffdd4cc6b50c9",
+      "sha256": "8878e49052d8d1d4dc74961340fb56fc420f23e75c2fb411888475516257b873"
+    },
+    "O03_pose_atlas": {
+      "id": "O03_pose_atlas",
+      "name": "은재",
+      "category": "pose_atlas",
+      "url": "/game-assets/O03_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 211520,
+      "sourceBytes": 1760223,
+      "sourceSha256": "71f3ca81ecd8f0abcd36637fef123ae3026f1e26f135accab514d1518d2d520a",
+      "sha256": "13af28e3276baa292e8927a2cd60561e1b68ceff9e790efb7674d9adf18d6e14"
+    },
+    "O04_portrait": {
+      "id": "O04_portrait",
+      "name": "우진",
+      "category": "portrait",
+      "url": "/game-assets/O04_portrait.webp",
+      "width": 1254,
+      "height": 1254,
+      "frames": [
+        {
+          "index": 0,
+          "label": "dialogue_neutral",
+          "x": 0,
+          "y": 0,
+          "width": 1254,
+          "height": 1254
+        }
+      ],
+      "bytes": 164850,
+      "sourceBytes": 1429462,
+      "sourceSha256": "5b97c445493b32a32c9915981416008df1dcd67ec327a550c9e2fa320e830ea9",
+      "sha256": "c4050da11ffb5aa1a499e8a020f4124a83231dc9cc79ea96ca2a0deb74eb6519"
+    },
+    "O04_pose_atlas": {
+      "id": "O04_pose_atlas",
+      "name": "우진",
+      "category": "pose_atlas",
+      "url": "/game-assets/O04_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 218104,
+      "sourceBytes": 1797690,
+      "sourceSha256": "3c564dd8faddb612ef876dadce743549735ae2452980db228bb5e7d3963593b5",
+      "sha256": "d52bc8a9de664f52af68319ae3c2197bdf47ce5f2e524ccb4c6c9f40ad5795b6"
+    },
+    "N01_pose_atlas": {
+      "id": "N01_pose_atlas",
+      "name": "윤해솔",
+      "category": "pose_atlas",
+      "url": "/game-assets/N01_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 234114,
+      "sourceBytes": 1764146,
+      "sourceSha256": "c2403e15ddca021aca18609352723ea95860011d0428605f2c69e548af83f076",
+      "sha256": "56511af58293ed72fcbb9740b5fc2f27092fc06fcc27a18b2b1ffc2a8616c5fe"
+    },
+    "N02_pose_atlas": {
+      "id": "N02_pose_atlas",
+      "name": "장도윤",
+      "category": "pose_atlas",
+      "url": "/game-assets/N02_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 191230,
+      "sourceBytes": 1662024,
+      "sourceSha256": "00d6ecbcaf83fecd6aba708ea5856e15093c56840279f5b755e392e9fa169ec6",
+      "sha256": "1d5ae5257a99450ec2880dad947d81a12717b685c141a5f491477453703ac1dd"
+    },
+    "N03_pose_atlas": {
+      "id": "N03_pose_atlas",
+      "name": "배온유",
+      "category": "pose_atlas",
+      "url": "/game-assets/N03_pose_atlas.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "idle",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "walk_a",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "walk_b",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "work",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "celebrate",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 217304,
+      "sourceBytes": 1837718,
+      "sourceSha256": "6e3ed01704e3d0111c3d4dd9a0baec8bf9192379c05d2710f434af6f1bb96d0a",
+      "sha256": "e430768a64c48d7e4d1b8f30b7e0ebc24ab083fa0516fefb4a4751560bc7e65c"
+    },
+    "OFF01_SHELL": {
+      "id": "OFF01_SHELL",
+      "name": "모퉁이 공유오피스 빈 공간",
+      "category": "room_shell",
+      "url": "/game-assets/OFF01_SHELL.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "모퉁이 공유오피스 빈 공간",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 124160,
+      "sourceBytes": 1610979,
+      "sourceSha256": "6461c71a5b959d9e3486aaedbe14fc947d0b8141b9f9924c85f5fee7bdbe1b20",
+      "sha256": "f8ba2ef6188956f9982c05f1fd84cf8c119c381283e2ff75f85374116ee29d19"
+    },
+    "TITLE01": {
+      "id": "TITLE01",
+      "name": "회사키우기 타이틀 일러스트",
+      "category": "key_art",
+      "url": "/game-assets/TITLE01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "회사키우기 타이틀 일러스트",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 336216,
+      "sourceBytes": 2401377,
+      "sourceSha256": "2d6d11d66a32cc641d4291e996fc43c0fc0e8dd9ac0558db072c4a3fbc73559f",
+      "sha256": "0c277a7c225a7a2ebea3d4592aa23214832483e09870b1a5aba4c74789393942"
+    },
+    "MAP01": {
+      "id": "MAP01",
+      "name": "다온시 사업 지도",
+      "category": "city_map",
+      "url": "/game-assets/MAP01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "다온시 사업 지도",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 651324,
+      "sourceBytes": 3496197,
+      "sourceSha256": "549f417f89748f81fd35f704b8da06fa8bb2247b3e798d9e90db9910014208bd",
+      "sha256": "f36b127831d48b5f32502c2269e9a13bce793fcb2e834aa447e3fe3c29ee8284"
+    },
+    "RECRUIT01": {
+      "id": "RECRUIT01",
+      "name": "직원 채용 라운지",
+      "category": "facility_scene",
+      "url": "/game-assets/RECRUIT01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "직원 채용 라운지",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 275744,
+      "sourceBytes": 2359087,
+      "sourceSha256": "05ac80e71a3ee88249cd4b15067e1edb8cbd52535adc921782118fed8d52cca3",
+      "sha256": "e48d483fc3fad251a9120f91d43f27ce567b65f67f181bc70a9cc74623d94095"
+    },
+    "RESEARCH01": {
+      "id": "RESEARCH01",
+      "name": "연구 개발 스튜디오",
+      "category": "facility_scene",
+      "url": "/game-assets/RESEARCH01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "연구 개발 스튜디오",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 272566,
+      "sourceBytes": 2301259,
+      "sourceSha256": "13777d80b361eac79d69d28e92b75c4e6089a91134a59f0554032a25c72126b4",
+      "sha256": "40432e0a24c59fcab104e69930811519cb90d38292ad2951b0ef1436f0fa65ce"
+    },
+    "EXCHANGE01": {
+      "id": "EXCHANGE01",
+      "name": "가상 투자 관찰실",
+      "category": "facility_scene",
+      "url": "/game-assets/EXCHANGE01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "가상 투자 관찰실",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 250250,
+      "sourceBytes": 2281126,
+      "sourceSha256": "55b515753cae98fd07205d2d5636b0b2a43617d29d7007341e293cfd7bc70241",
+      "sha256": "3886eca98d9b58c21b49fae95b7705e1173bcd2e41904a1577a6d9209969ab69"
+    },
+    "NEWS01": {
+      "id": "NEWS01",
+      "name": "소비 업종 뉴스 일러스트",
+      "category": "news_scene",
+      "url": "/game-assets/NEWS01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "소비 업종 뉴스 일러스트",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 348594,
+      "sourceBytes": 2580791,
+      "sourceSha256": "0f554eb56997bd3eb00a6ba9e4e1b1a6ec6fca34f6b57b8afe2ee9fa92d299e1",
+      "sha256": "8a132fb7bff58a07896b7374b4e6478cf9a9d0118a1d2e8136dfc521ae3eb000"
+    },
+    "NEWS02": {
+      "id": "NEWS02",
+      "name": "소프트웨어 업종 뉴스 일러스트",
+      "category": "news_scene",
+      "url": "/game-assets/NEWS02.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "소프트웨어 업종 뉴스 일러스트",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 250898,
+      "sourceBytes": 2227358,
+      "sourceSha256": "72c58126d4ef4d7e427cf300383bb866d2101d097b838252a5d1b94466359937",
+      "sha256": "1f9817ac51a1b13b52d0a0504a08d3d34605180f3e4f544df5821f45c4819fff"
+    },
+    "NEWS03": {
+      "id": "NEWS03",
+      "name": "물류 업종 뉴스 일러스트",
+      "category": "news_scene",
+      "url": "/game-assets/NEWS03.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "물류 업종 뉴스 일러스트",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 414138,
+      "sourceBytes": 2790673,
+      "sourceSha256": "894a3a3e3b97054e4232a398a8f1b6d935b35c7b82f8a24c4df40798e110e896",
+      "sha256": "b8177ddc27111d5bcc0543b7c752de64c8bf1215dc3ff99cadff971f2d88368a"
+    },
+    "BRANCH01": {
+      "id": "BRANCH01",
+      "name": "선택형 지사 사무실",
+      "category": "office_interior",
+      "url": "/game-assets/BRANCH01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "선택형 지사 사무실",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 247732,
+      "sourceBytes": 2183444,
+      "sourceSha256": "933813e8538272a1a423bee55ebf3bcf78b0ea8666c0c85fee9058ace115e93c",
+      "sha256": "c2436e25c05a78dd619b9fb045ea99a04f7a873f0caf42e8f0fefe86b955545e"
+    },
+    "IPO01": {
+      "id": "IPO01",
+      "name": "가상 기업 상장 기념식",
+      "category": "milestone_scene",
+      "url": "/game-assets/IPO01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "가상 기업 상장 기념식",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 389178,
+      "sourceBytes": 2498152,
+      "sourceSha256": "c59cfe04c3218b1973d0a752d06d160a1e03f3d047b5d45ffecacc88d04f2bdf",
+      "sha256": "8c3413c67225168d2948c4185cb41f34730a6efffe1b6a613463de53896393a4"
+    },
+    "F00_EXP": {
+      "id": "F00_EXP",
+      "name": "지안 대화 표정 6종",
+      "category": "expression_atlas",
+      "url": "/game-assets/F00_EXP.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "neutral",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "happy",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "worried",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "surprised",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "determined",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 261724,
+      "sourceBytes": 2100130,
+      "sourceSha256": "44cf87a38e550d71d0fb58802469789517b5eb442b3abf2ea543116b420771f0",
+      "sha256": "4ec398f3bcd09a1711efc43be1f05c43772cd4cafc343b4861be67bb877b31ce"
+    },
+    "B00_EXP": {
+      "id": "B00_EXP",
+      "name": "서하늘 대화 표정 6종",
+      "category": "expression_atlas",
+      "url": "/game-assets/B00_EXP.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "neutral",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "happy",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "worried",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "surprised",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "determined",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 268106,
+      "sourceBytes": 2151883,
+      "sourceSha256": "acbe625af2386c3f6184b3fedc2c2510e391bbd13bf307bdccece59a1c5ed452",
+      "sha256": "eace289ca5a775cfb838a5c7b32ec6b5d7a2c95714cf7c177fdd93b140f38e12"
+    },
+    "TEAM01": {
+      "id": "TEAM01",
+      "name": "초기 팀 단체 일러스트",
+      "category": "team_scene",
+      "url": "/game-assets/TEAM01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "초기 팀",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 305040,
+      "sourceBytes": 2377866,
+      "sourceSha256": "6797e9a0192d1479d96a0f50273036a4154791f474b972043d84de50d8ee9e7e",
+      "sha256": "e669c0a291ad37b2f577a6ca38bfb4ab69364cd26d627ff2bbc7a1cb2f3b5bf1"
+    },
+    "N01_EXP": {
+      "id": "N01_EXP",
+      "name": "윤해솔 대화 표정 6종",
+      "category": "expression_atlas",
+      "url": "/game-assets/N01_EXP.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "neutral",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 491
+        },
+        {
+          "index": 1,
+          "label": "happy",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 491
+        },
+        {
+          "index": 2,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 491
+        },
+        {
+          "index": 3,
+          "label": "worried",
+          "x": 0,
+          "y": 492,
+          "width": 512,
+          "height": 532
+        },
+        {
+          "index": 4,
+          "label": "surprised",
+          "x": 512,
+          "y": 492,
+          "width": 512,
+          "height": 532
+        },
+        {
+          "index": 5,
+          "label": "determined",
+          "x": 1024,
+          "y": 492,
+          "width": 512,
+          "height": 532
+        }
+      ],
+      "bytes": 283860,
+      "sourceBytes": 2124386,
+      "sourceSha256": "72eb44f4e00660d2efc6d47d871aeb54109be5a0bb393676237a6ea010643c53",
+      "sha256": "05cc7b621bedc30b20796cb8bc3471eeaad7fbb5bece48782fc020f1609a6557"
+    },
+    "N02_EXP": {
+      "id": "N02_EXP",
+      "name": "장도윤 대화 표정 6종",
+      "category": "expression_atlas",
+      "url": "/game-assets/N02_EXP.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "neutral",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 503
+        },
+        {
+          "index": 1,
+          "label": "happy",
+          "x": 513,
+          "y": 0,
+          "width": 496,
+          "height": 503
+        },
+        {
+          "index": 2,
+          "label": "thoughtful",
+          "x": 1010,
+          "y": 0,
+          "width": 526,
+          "height": 503
+        },
+        {
+          "index": 3,
+          "label": "worried",
+          "x": 0,
+          "y": 504,
+          "width": 512,
+          "height": 520
+        },
+        {
+          "index": 4,
+          "label": "surprised",
+          "x": 513,
+          "y": 504,
+          "width": 496,
+          "height": 520
+        },
+        {
+          "index": 5,
+          "label": "determined",
+          "x": 1010,
+          "y": 504,
+          "width": 526,
+          "height": 520
+        }
+      ],
+      "bytes": 281298,
+      "sourceBytes": 2188592,
+      "sourceSha256": "253af2d3e8a97d4a8731e9f9535835b44ef52e9001aad3c0a9519326f8cf9172",
+      "sha256": "f3930b1fa244c2f65e0fffd1cbbb55d64b4667b601a168218d12108d29ebaae9"
+    },
+    "N03_EXP": {
+      "id": "N03_EXP",
+      "name": "배온유 대화 표정 6종",
+      "category": "expression_atlas",
+      "url": "/game-assets/N03_EXP.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "neutral",
+          "x": 0,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 1,
+          "label": "happy",
+          "x": 512,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 2,
+          "label": "thoughtful",
+          "x": 1024,
+          "y": 0,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 3,
+          "label": "worried",
+          "x": 0,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 4,
+          "label": "surprised",
+          "x": 512,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        },
+        {
+          "index": 5,
+          "label": "determined",
+          "x": 1024,
+          "y": 512,
+          "width": 512,
+          "height": 512
+        }
+      ],
+      "bytes": 297718,
+      "sourceBytes": 2250832,
+      "sourceSha256": "37fc6ae2712a29612262a831c6296de4e610866278557df93d6e732075c7e709",
+      "sha256": "32b394c532ac6011ae1e4a0dcd8fc39acdf6ee14a9ffce6a69ebc86a9c806beb"
+    },
+    "OFF01": {
+      "id": "OFF01",
+      "name": "모퉁이 공유오피스",
+      "category": "office_interior",
+      "url": "/game-assets/OFF01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "모퉁이 공유오피스",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 214802,
+      "sourceBytes": 2073775,
+      "sourceSha256": "06e4c741aa0b3c2fde7770fa151448ef5f93c60b4ff9bfa1e7600d96f012684d",
+      "sha256": "65311f6cabf33504b7cfd837b9b0a5d5e04577a921f3250a10738c246aaf11c5"
+    },
+    "OFF02": {
+      "id": "OFF02",
+      "name": "창문 있는 사무실",
+      "category": "office",
+      "url": "/game-assets/OFF02.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF02",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 286224,
+      "sourceBytes": 2334186,
+      "sourceSha256": "fa1eedd8b1997d35df26d690a2aaa1908a2628d9b614d1ca3d438018dedcb94e",
+      "sha256": "82271bd73ecfd946d1747d7def884d60e8e7571b089e5e69498903f4156f99e6"
+    },
+    "OFF03": {
+      "id": "OFF03",
+      "name": "골목 본사",
+      "category": "office",
+      "url": "/game-assets/OFF03.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF03",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 333548,
+      "sourceBytes": 2506134,
+      "sourceSha256": "14cc43fbf4233aa9d05e13a17e9a534f1323f04e8a1e586a4f71ef39b80f5639",
+      "sha256": "1ea6a56373be2096e940aa8bec7e1679ea295c0344efb27949598f8e31a3a5df"
+    },
+    "OFF04": {
+      "id": "OFF04",
+      "name": "강변 캠퍼스",
+      "category": "office",
+      "url": "/game-assets/OFF04.webp",
+      "width": 1774,
+      "height": 887,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF04",
+          "x": 0,
+          "y": 0,
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "bytes": 315144,
+      "sourceBytes": 2122119,
+      "sourceSha256": "903401ed240a5f70c85c46e7a3ebf48ab71b9a5f3421f1574b79a274b2dca73b",
+      "sha256": "66beea7dce10f91b03ac656acc61d7729e3bd0f30841f63621ed2adbb3c7bb58"
+    },
+    "OFF05": {
+      "id": "OFF05",
+      "name": "도시혁신센터",
+      "category": "office",
+      "url": "/game-assets/OFF05.webp",
+      "width": 1774,
+      "height": 887,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF05",
+          "x": 0,
+          "y": 0,
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "bytes": 324212,
+      "sourceBytes": 2091799,
+      "sourceSha256": "024ae195d630e966bef733883e3734f8e8d9786059232a07886ab305ed992456",
+      "sha256": "91e2207c71d8cd4d5a46c76ba6a7a627b881c9c0fb02b794ac6271aa8d7e4f44"
+    },
+    "OFF06": {
+      "id": "OFF06",
+      "name": "연결의 타워 본사",
+      "category": "office",
+      "url": "/game-assets/OFF06.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF06",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 286000,
+      "sourceBytes": 2267102,
+      "sourceSha256": "c88ef459e1755587ddc44a28950dea887df595f017d54541742957db06eb1989",
+      "sha256": "fa154a42dcacabfe10605de59535326f43d527df89b3960c496dcc415c8768db"
+    },
+    "OFF02_shell": {
+      "id": "OFF02_shell",
+      "name": "창문 사무실 빈 셸",
+      "category": "office-shell",
+      "url": "/game-assets/OFF02_shell.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF02_shell",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 138858,
+      "sourceBytes": 1698326,
+      "sourceSha256": "5309a1c91004b7d33e5005dcdace384f4e9144eacf85ea893e884580358f1eeb",
+      "sha256": "984c2a79fdda4746c96ae7961da2942b6a4086ca38e86e6e1136e66dfafcede9"
+    },
+    "OFF03_shell": {
+      "id": "OFF03_shell",
+      "name": "골목 본사 빈 셸",
+      "category": "office-shell",
+      "url": "/game-assets/OFF03_shell.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF03_shell",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 161982,
+      "sourceBytes": 1903021,
+      "sourceSha256": "6dbc85d5152e3d9093b4bc895a46bade19b411866fecbd93b568b53de1a5670c",
+      "sha256": "d0cc0a49e80d8888ba1c974aa077fc4acbd9d1bd990ce5cb297410cdea763076"
+    },
+    "OFF04_shell": {
+      "id": "OFF04_shell",
+      "name": "강변 캠퍼스 빈 셸",
+      "category": "office-shell",
+      "url": "/game-assets/OFF04_shell.webp",
+      "width": 1774,
+      "height": 887,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF04_shell",
+          "x": 0,
+          "y": 0,
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "bytes": 167182,
+      "sourceBytes": 1630067,
+      "sourceSha256": "a536652cc905192d69fde204f582ae1e43cb38b9af599b9a2c20d040ddf81036",
+      "sha256": "50db33524f46985e655e267d36f6074f0632b7d5f5ebad4c4a4197b4717deae8"
+    },
+    "OFF05_shell": {
+      "id": "OFF05_shell",
+      "name": "도시혁신센터 빈 셸",
+      "category": "office-shell",
+      "url": "/game-assets/OFF05_shell.webp",
+      "width": 1774,
+      "height": 887,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF05_shell",
+          "x": 0,
+          "y": 0,
+          "width": 1774,
+          "height": 887
+        }
+      ],
+      "bytes": 175536,
+      "sourceBytes": 1587209,
+      "sourceSha256": "64be4d9897747a1158ccbcf61efd5ed07cb63d48702640443e49d3d1a142c0a8",
+      "sha256": "7e483bd673208a34012c0bcee1d7374ea482fe7dc01be95c4c2238f14187fb36"
+    },
+    "OFF06_shell": {
+      "id": "OFF06_shell",
+      "name": "연결의 타워 빈 셸",
+      "category": "office-shell",
+      "url": "/game-assets/OFF06_shell.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "OFF06_shell",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 146410,
+      "sourceBytes": 1772101,
+      "sourceSha256": "d21f283605161f2e866176a5d74275fae2b2a8999e668f3f9c6ffeccc0224bc3",
+      "sha256": "05c7f670fa3b790b49f48f00a89ffb8ac3e582952e7866ed12c11c48efb51f85"
+    },
+    "EXT01": {
+      "id": "EXT01",
+      "name": "모퉁이 공유오피스 외관",
+      "category": "exterior",
+      "url": "/game-assets/EXT01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EXT01",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 217818,
+      "sourceBytes": 1986044,
+      "sourceSha256": "bba75f9648b38b7aa4185ec4d12968ff9f7a48d0c6df9a4737fe509ff383c00c",
+      "sha256": "224d1f875109b54c197d1afa188d4b871de791db8a4857fab5b83cab966c4155"
+    },
+    "EXT02": {
+      "id": "EXT02",
+      "name": "창문 사무실 외관",
+      "category": "exterior",
+      "url": "/game-assets/EXT02.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EXT02",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 321276,
+      "sourceBytes": 2311919,
+      "sourceSha256": "e9831d479d8f66266201aa2e94a5feff8a14177e7d9fb2cf2375ef75fe073f37",
+      "sha256": "43d9107eb167e4195003a568274a02e91b15c6fe957667ffe1145a4219f5a347"
+    },
+    "EXT03": {
+      "id": "EXT03",
+      "name": "골목 본사 외관",
+      "category": "exterior",
+      "url": "/game-assets/EXT03.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EXT03",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 379714,
+      "sourceBytes": 2462519,
+      "sourceSha256": "8f98f63af5485bd5b8ed630725b8cce0a5ca858b4bde51eaf819746b1c4351b7",
+      "sha256": "385f67e525eb81ccaf5a573fca3fb273b81b9ac472dfeec1b4692b0efdc11278"
+    },
+    "EXT04": {
+      "id": "EXT04",
+      "name": "강변 캠퍼스 외관",
+      "category": "exterior",
+      "url": "/game-assets/EXT04.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EXT04",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 433008,
+      "sourceBytes": 2696729,
+      "sourceSha256": "d0feeaf3fdb16e792bfcdde66d3dccccebc68741d28c18fce92ce14195d81bee",
+      "sha256": "6413efc76ca5baed586e6481c6984a1ffe2e108924c9d9bfa7355c684f25a787"
+    },
+    "EXT05": {
+      "id": "EXT05",
+      "name": "도시혁신센터 외관",
+      "category": "exterior",
+      "url": "/game-assets/EXT05.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EXT05",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 399640,
+      "sourceBytes": 2540595,
+      "sourceSha256": "4bf2983e457433b54bc2cf3082f5ef83d1cd65f9f852215771d9ce2a4f82ea44",
+      "sha256": "03b411ede5e7959f2879306cf4e5bbf0b8a665f5cd7e86de1860df9617c7f769"
+    },
+    "EXT06": {
+      "id": "EXT06",
+      "name": "연결의 타워 외관",
+      "category": "exterior",
+      "url": "/game-assets/EXT06.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EXT06",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 331608,
+      "sourceBytes": 2284520,
+      "sourceSha256": "6e49c36f67f0415109822c731f79b63e0862b95ce3395fbc15c4cf2a7797ea8c",
+      "sha256": "1c41927b9797be3895676856bd413c85561cff79303cccb9eb7bff63bfc0d7c9"
+    },
+    "STORY01": {
+      "id": "STORY01",
+      "name": "Act01 간판보다 먼저 생긴 회사",
+      "category": "story",
+      "url": "/game-assets/STORY01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "STORY01",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 243084,
+      "sourceBytes": 2155738,
+      "sourceSha256": "4b22c76331f0ce142b0573cb4f3a1bd0c2607368779f70f4ecf46502abe9069b",
+      "sha256": "ad29607835078f0d9d9d0b2c96b79c51940568b711721d62e4fafd64680d0ac0"
+    },
+    "STORY02": {
+      "id": "STORY02",
+      "name": "Act02 창문 옆 첫 진열대",
+      "category": "story",
+      "url": "/game-assets/STORY02.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "STORY02",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 262786,
+      "sourceBytes": 2172634,
+      "sourceSha256": "ab77225e08d9f85a3c249e9834f113079b3a20d38b63ef38a7057a0b0f041c4a",
+      "sha256": "2ca2576136084fa2ec75189ec415759e42694c4a237409ac1ba4fc475d1025bb"
+    },
+    "STORY03": {
+      "id": "STORY03",
+      "name": "Act03 세 명이 가져온 질문",
+      "category": "story",
+      "url": "/game-assets/STORY03.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "STORY03",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 324790,
+      "sourceBytes": 2456775,
+      "sourceSha256": "ece9312b417a9d01dfbe57041a5307309de507619b1ae00acf6b7f98594b667f",
+      "sha256": "e658a6b30cfe76f393dfa6a1e8836f93cd24cd92394e4ec4792e32e7b3c4c763"
+    },
+    "STORY04": {
+      "id": "STORY04",
+      "name": "Act04 표에 적히지 않는 설명",
+      "category": "story",
+      "url": "/game-assets/STORY04.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "STORY04",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 261624,
+      "sourceBytes": 2181296,
+      "sourceSha256": "2edb63dcdaa3e80aa96e52b0c88b975a6389ff7c36b53abd5b958727d3f1fcab",
+      "sha256": "946b49f39b42d71b07d46ab0e9f416d779a6d3882669cc50e3d1deee8ffa568d"
+    },
+    "STORY05": {
+      "id": "STORY05",
+      "name": "Act05 일주일 뒤에도 같은 편",
+      "category": "story",
+      "url": "/game-assets/STORY05.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "STORY05",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 249210,
+      "sourceBytes": 2120696,
+      "sourceSha256": "e6086a3eb9cf11dce0b62b092f892e846ee5bb9f728892b4f909bb7538ff8e75",
+      "sha256": "955af1fd60c10ca2f83710f7c9d9b0c0863325310f0ad6e07c4caa40e70eafa6"
+    },
+    "STORY06": {
+      "id": "STORY06",
+      "name": "Act06 이름이 생긴 날",
+      "category": "story",
+      "url": "/game-assets/STORY06.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "STORY06",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 261494,
+      "sourceBytes": 2193543,
+      "sourceSha256": "0df26d7737f4cbef11e197cebce2ee73a4e61da4b3ce0fbc633f9a38cc154486",
+      "sha256": "fe5d6b26e28f812127b5d2cb3ca75bcb2a797463d7a72e0af81df0537ccae408"
+    },
+    "END01": {
+      "id": "END01",
+      "name": "E01 작은 약속을 빠르게",
+      "category": "ending",
+      "url": "/game-assets/END01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "END01",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 330932,
+      "sourceBytes": 2426963,
+      "sourceSha256": "99c9aa1d405ed11c14133c3e602983b978d5a47896ddca97cc3ac46474236631",
+      "sha256": "7793a6c336efd203f61bf62baff67e4fc39946472b707bfb510083243c3f5b5a"
+    },
+    "END02": {
+      "id": "END02",
+      "name": "E02 오래 써도 좋은 것",
+      "category": "ending",
+      "url": "/game-assets/END02.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "END02",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 294602,
+      "sourceBytes": 2294646,
+      "sourceSha256": "b97d352808e76ce0bad3cee3cc21cac4bfd8bd29576da8779dfa7d404dc580c3",
+      "sha256": "bdba3b31bdfa264c988e45bd198026c28cb17d589e0129fc58386d93586517db"
+    },
+    "END03": {
+      "id": "END03",
+      "name": "E03 함께 커지는 자리",
+      "category": "ending",
+      "url": "/game-assets/END03.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "END03",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 324960,
+      "sourceBytes": 2377477,
+      "sourceSha256": "8d528815690f849f78d6979bd2c9e449c84fc082665a0f458122ac83ac1cf9c1",
+      "sha256": "883baf4440c498b63580132cd9dd0b514e6ca1625a01e4e99c5a30dbd0ea5c1f"
+    },
+    "EV01": {
+      "id": "EV01",
+      "name": "지역 제품 박람회",
+      "category": "event",
+      "url": "/game-assets/EV01.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EV01",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 387608,
+      "sourceBytes": 2543606,
+      "sourceSha256": "6c03e6efa52128d55c6951a95fb0c4acb89563782be1f085aa9dd6847fa13b2d",
+      "sha256": "163d71088af6e2098c8ceaf4618aaad17e00135fb363eec0d5e855462f1c2fbc"
+    },
+    "EV02": {
+      "id": "EV02",
+      "name": "고객 사용법 클래스",
+      "category": "event",
+      "url": "/game-assets/EV02.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EV02",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 294788,
+      "sourceBytes": 2282202,
+      "sourceSha256": "a2b9b33a723405b00d3ef2f7918feeb5a1c37f576d1ae107e45c00196bba5509",
+      "sha256": "9d5126f247d8a9d813c68b159a051a8515961a9b0b81e1411a984204e87c7dbd"
+    },
+    "EV03": {
+      "id": "EV03",
+      "name": "함께자리 사내 축제",
+      "category": "event",
+      "url": "/game-assets/EV03.webp",
+      "width": 1536,
+      "height": 1024,
+      "frames": [
+        {
+          "index": 0,
+          "label": "EV03",
+          "x": 0,
+          "y": 0,
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "bytes": 458530,
+      "sourceBytes": 2783839,
+      "sourceSha256": "c0e027e18f87b7695c01bea190f4ab1940062af0a7f2e38380fb0378c15df26d",
+      "sha256": "f6b95e4ce0250fc0b1a78b9431c82a628da4a4164e7cb15cb0a0a162a9b6484f"
+    }
+  }
+}

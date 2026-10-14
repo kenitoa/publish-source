@@ -1,0 +1,58 @@
+[
+  {
+    "id": "R01",
+    "title": "Anthony Pecorella, Idle Games: The Mechanics and Monetization of Self-Playing Games (GDC 2015)",
+    "url": "https://www.gdcvault.com/play/1022065/Idle-Games-The-Mechanics-and",
+    "type": "개발자 발표 / 역사적 사례",
+    "accessed": "2026-10-14",
+    "note": "공식 발표 소개와 공개 슬라이드 79쪽 확인. 당시 Kongregate 사례이며 현재 장르 전체의 성과 자료가 아니다."
+  },
+  {
+    "id": "R02",
+    "title": "Idle Supermarket Tycoon: TIPS TO MAKE MORE MONEY!",
+    "url": "https://codigames.helpshift.com/hc/en/7-idle-supermarket-tycoon/faq/417-tips-to-make-more-money/?l=en&p=web",
+    "type": "개발사 공식 도움말",
+    "accessed": "2026-10-14",
+    "note": "직원·계산대·주차장 병목, 상품 단계, 도시 이동 배수 설명 확인. 실제 최신 빌드 플레이는 하지 않았다."
+  },
+  {
+    "id": "R03",
+    "title": "Idle Supermarket Tycoon - Google Play official listing",
+    "url": "https://play.google.com/store/apps/details?id=com.codigames.market.idle.tycoon&hl=en",
+    "type": "공식 스토어 / 이용자 후기",
+    "accessed": "2026-10-14",
+    "note": "개발사 기능 설명과 화면에 노출된 후기 확인. 표본은 무작위가 아니며 다운로드와 평점은 인기 원인의 증거가 아니다."
+  },
+  {
+    "id": "R04",
+    "title": "Codigames: How can I recover my previous game progress?",
+    "url": "https://codigames.helpshift.com/hc/en/7-idle-supermarket-tycoon/faq/103-how-can-i-recover-my-previous-game-progress/?l=en&p=web",
+    "type": "개발사 공식 지원 문서",
+    "accessed": "2026-10-14",
+    "note": "계정 연결 여부·기기와 OS 등 복구 제약 확인. 이 게임의 운영 규칙이며 모든 게임에 적용되는 규칙이 아니다."
+  },
+  {
+    "id": "R05",
+    "title": "Apple App Review Guidelines, 3.1.1",
+    "url": "https://developer.apple.com/app-store/review/guidelines/",
+    "type": "플랫폼 공식 정책",
+    "accessed": "2026-10-14",
+    "note": "유료 무작위 가상 아이템의 사전 확률 공개 조항 확인. 출시 시 대상 지역과 플랫폼의 최신 규정을 다시 확인해야 한다."
+  },
+  {
+    "id": "R06",
+    "title": "Google Play Console Help: Ads",
+    "url": "https://support.google.com/googleplay/android-developer/answer/9857753?hl=en",
+    "type": "플랫폼 공식 정책",
+    "accessed": "2026-10-14",
+    "note": "예상하지 못한 전면 광고 제한과 이용자가 명시적으로 선택하는 보상형 광고 구분 확인."
+  },
+  {
+    "id": "R07",
+    "title": "Steamworks Documentation: Steam Cloud",
+    "url": "https://partner.steamgames.com/doc/features/cloud",
+    "type": "플랫폼 공식 기술 문서",
+    "accessed": "2026-10-14",
+    "note": "세션 전후 동기화와 기기 간 저장 접근을 확인. 클라우드 저장 자체가 경제 원장의 서버 권위를 제공하는 것은 아니다."
+  }
+]

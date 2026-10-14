@@ -1,0 +1,11 @@
+{
+  "name": "회사키우기 · 작은 책상, 큰 회사",
+  "short_name": "회사키우기",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7ef",
+  "theme_color": "#173b3e",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

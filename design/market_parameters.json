@@ -1,0 +1,560 @@
+{
+  "schemaVersion": "company-idle-market-plan-1",
+  "status": "proposed_not_implemented_or_playtested",
+  "researchBasis": [
+    "research/ch06_virtual_stock.json",
+    "research/ch05_company.json",
+    "research/ch08_priorities.json"
+  ],
+  "model": {
+    "authority": "single_player_personal_NPC_market",
+    "pricesFromRealMarkets": false,
+    "sharedPlayerMarket": false,
+    "cashOut": false,
+    "leverage": false,
+    "shortSelling": false,
+    "marketMakerCashIsGameFaucet": true,
+    "playerOrdersChangePrice": false
+  },
+  "currency": {
+    "symbol": "C",
+    "minorUnitsPerC": 100,
+    "priceQuantumMinor": "1",
+    "shareQuantityInteger": true,
+    "ledgerAmountEncoding": "base10_integer_string",
+    "calculation": "BigInt_or_exact_fixed_precision",
+    "priceRounding": "half_up",
+    "feeRounding": "ceiling",
+    "dividendPerShareRounding": "floor",
+    "UIExactDecimals": 2
+  },
+  "time": {
+    "sharedWithCompanyAndBranches": true,
+    "marketTickSeconds": 900,
+    "earningsPeriodTicks": 96,
+    "dividendPeriodTicksP1": 96,
+    "offlineCapSeconds": 86400,
+    "forwardJumpRemainderDiscardedOnResume": true,
+    "newWallAnchorAfterForwardResume": true,
+    "backwardElapsedSeconds": 0,
+    "backwardJumpKeepsLastCreditedAnchor": true,
+    "calendarLabel": "company_day_and_time_not_real_financial_settlement_date"
+  },
+  "releaseScope": {
+    "P0Symbols": [
+      "LIFE",
+      "CLOUD",
+      "ROAD"
+    ],
+    "P0Features": [
+      "practice_account",
+      "public_issuer_results",
+      "market_buy_and_sell",
+      "cost_basis",
+      "fees",
+      "transaction_ledger",
+      "offline_price_replay"
+    ],
+    "P1Symbols": [
+      "LIFE",
+      "MORN",
+      "CLOUD",
+      "DATA",
+      "ROAD",
+      "BLUE"
+    ],
+    "P1Features": [
+      "news",
+      "cash_dividends",
+      "limit_orders",
+      "partial_fills",
+      "offline_order_replay"
+    ],
+    "P2Candidates": [
+      "market_basket",
+      "player_company_IPO"
+    ],
+    "campaignRequiresStocks": false
+  },
+  "unlock": {
+    "practiceOnboardingTargetMinutes": 10,
+    "practiceCashMinor": "100000",
+    "practiceTransfersAllowed": false,
+    "practiceCountsAsCompanyRevenueOrMetaProfit": false,
+    "realExchangeMinimumProductionGrossMinor": "150000",
+    "realExchangeMinimumOfficeStage": 2,
+    "realExchangeTargetMinutesHypothesis": [
+      45,
+      90
+    ],
+    "autoDepositAtUnlock": false
+  },
+  "budget": {
+    "reserveMinutes": 15,
+    "reserveFormula": "ceil(baseAutoNetMinorPerMinute_without_timed_buff_news_contract_stock * 15)",
+    "maximumInitialBudgetBpsOfCashAfterReserve": 3000,
+    "defaultSuggestedBudgetBpsOfCashAfterReserve": 1000,
+    "cycleSeconds": 86400,
+    "duringCycleNewDepositsAllowed": false,
+    "freeCashWithdrawalAllowed": true,
+    "autoRenewSameBudgetWithoutDeposit": true,
+    "renewalBaseFormula": "max(0, companyCashMinor + max(0,totalDepositsMinor-totalWithdrawalsMinor) - reserveMinor)",
+    "renewalMaximumBpsOfBase": 3000,
+    "renewalDepositFormula": "min(max(0,newBudgetMinor-outstandingExternalPrincipalMinor), max(0,companyCashMinor-reserveMinor))",
+    "renewalRequiresConfirmationForChange": true,
+    "existingBudgetAboveNewMaximum": "keep_existing_holdings_and_B; disallow_new_deposit_or_B_increase",
+    "singleIssuerMaximumCostBpsOfBudget": 4000,
+    "costBasisIncludesPaidBuyFee": true,
+    "openBuyReservationIncludedInCostLimits": true,
+    "totalAcquisitionCostAndBuyReservationsCannotExceedB": true,
+    "markedPriceRiseForcesLiquidation": false,
+    "budgetReductionRequiresCancelledReservationsAndRemainingCostLimits": true,
+    "internalTransfersCountAsProfit": false,
+    "costBasisRemoval": "proportional_average_integer_basis; final_sale_receives_remaining_rounding_units",
+    "portfolioPerformanceFormula": "accountCashMinor + markedHoldingsMinor + cumulativeCompanyWithdrawalsMinor - cumulativeCompanyDepositsMinor"
+  },
+  "issuerShareModel": {
+    "totalIssuedSharesEach": "1000000000000",
+    "publicFinancialDisplayBasisShares": "1000",
+    "initialPublicTableToTotalScale": "1000000000",
+    "allDividendsDebitedFromIssuerTotalCash": true,
+    "NPCWalletReceivesNonPlayerDividendRights": true,
+    "marketMakerInventoryIsRemainderOfIssuedShares": true,
+    "playerAndNPCOwnedSharesSumToIssued": true,
+    "fixedMVPMaxOrder100Shares": false,
+    "absoluteMaximumQuantity": "9007199254740991"
+  },
+  "issuers": [
+    {
+      "symbol": "LIFE",
+      "name": "바른생활",
+      "industry": "consumer",
+      "introducedIn": "P0",
+      "business": "생활용품",
+      "initialPriceMinor": "1000",
+      "initialFundamentalMinor": "1000",
+      "initialGrossPer1000SharesMinor": "480000",
+      "initialOperatingProfitPer1000SharesMinor": "80000",
+      "initialCashPer1000SharesMinor": "1600000",
+      "initialDebtPer1000SharesMinor": "800000",
+      "payoutBpsP1": 2000,
+      "sentimentInnovationAmplitude": 0.008,
+      "publicFundamentalBandBps": [
+        8500,
+        11500
+      ]
+    },
+    {
+      "symbol": "MORN",
+      "name": "아침식탁",
+      "industry": "consumer",
+      "introducedIn": "P1",
+      "business": "간편식",
+      "initialPriceMinor": "700",
+      "initialFundamentalMinor": "700",
+      "initialGrossPer1000SharesMinor": "360000",
+      "initialOperatingProfitPer1000SharesMinor": "50000",
+      "initialCashPer1000SharesMinor": "900000",
+      "initialDebtPer1000SharesMinor": "200000",
+      "payoutBpsP1": 2500,
+      "sentimentInnovationAmplitude": 0.01,
+      "publicFundamentalBandBps": [
+        8000,
+        12000
+      ]
+    },
+    {
+      "symbol": "CLOUD",
+      "name": "구름워크",
+      "industry": "software",
+      "introducedIn": "P0",
+      "business": "협업 소프트웨어",
+      "initialPriceMinor": "600",
+      "initialFundamentalMinor": "600",
+      "initialGrossPer1000SharesMinor": "300000",
+      "initialOperatingProfitPer1000SharesMinor": "35000",
+      "initialCashPer1000SharesMinor": "1100000",
+      "initialDebtPer1000SharesMinor": "300000",
+      "payoutBpsP1": 500,
+      "sentimentInnovationAmplitude": 0.02,
+      "publicFundamentalBandBps": [
+        7500,
+        12500
+      ]
+    },
+    {
+      "symbol": "DATA",
+      "name": "데이터숲",
+      "industry": "software",
+      "introducedIn": "P1",
+      "business": "업무 데이터 분석",
+      "initialPriceMinor": "1200",
+      "initialFundamentalMinor": "1200",
+      "initialGrossPer1000SharesMinor": "700000",
+      "initialOperatingProfitPer1000SharesMinor": "120000",
+      "initialCashPer1000SharesMinor": "1800000",
+      "initialDebtPer1000SharesMinor": "1200000",
+      "payoutBpsP1": 0,
+      "sentimentInnovationAmplitude": 0.026,
+      "publicFundamentalBandBps": [
+        7000,
+        13000
+      ]
+    },
+    {
+      "symbol": "ROAD",
+      "name": "새길물류",
+      "industry": "logistics",
+      "introducedIn": "P0",
+      "business": "도심 배송",
+      "initialPriceMinor": "800",
+      "initialFundamentalMinor": "800",
+      "initialGrossPer1000SharesMinor": "520000",
+      "initialOperatingProfitPer1000SharesMinor": "60000",
+      "initialCashPer1000SharesMinor": "1300000",
+      "initialDebtPer1000SharesMinor": "1000000",
+      "payoutBpsP1": 1500,
+      "sentimentInnovationAmplitude": 0.014,
+      "publicFundamentalBandBps": [
+        8000,
+        12000
+      ]
+    },
+    {
+      "symbol": "BLUE",
+      "name": "푸른항로",
+      "industry": "logistics",
+      "introducedIn": "P1",
+      "business": "광역 운송",
+      "initialPriceMinor": "1400",
+      "initialFundamentalMinor": "1400",
+      "initialGrossPer1000SharesMinor": "900000",
+      "initialOperatingProfitPer1000SharesMinor": "120000",
+      "initialCashPer1000SharesMinor": "2000000",
+      "initialDebtPer1000SharesMinor": "2200000",
+      "payoutBpsP1": 1000,
+      "sentimentInnovationAmplitude": 0.018,
+      "publicFundamentalBandBps": [
+        7500,
+        12500
+      ]
+    }
+  ],
+  "prices": {
+    "minimumPriceMinor": "10",
+    "maximumPriceMinor": "1000000",
+    "minimumFundamentalMinor": "10",
+    "maximumFundamentalMinor": "1000000",
+    "priceLogReturnFormula": "clamp(0.004*tanh(ln(F/P))+industrySentiment+issuerSentiment+publicNewsEffect,-0.06,0.06)",
+    "priceFormula": "clamp(round_half_up(P*exp(logReturn),0.01C),0.10C,10000C)",
+    "industrySentimentFormula": "clamp(0.85*previous+uniform(-0.004,0.004),-0.010,0.010)",
+    "issuerSentimentFormula": "clamp(0.80*previous+uniform(-issuerAmplitude,issuerAmplitude),-0.025,0.025)",
+    "publicNewsEffectMinimum": -0.02,
+    "publicNewsEffectMaximum": 0.02,
+    "earningsProfitDeltaDenominator": "max(abs(previousPeriodOperatingProfit),initialPeriodOperatingProfit*0.25)",
+    "fundamentalEarningsGrowthFormula": "clamp(0.15*profitDeltaRate+0.5*settledDemandDelta-0.03*cashStress,-0.05,0.05)",
+    "fundamentalUpdatesOnlyAtEarningsOrDividend": true,
+    "cashStress": "1 when issuerCash < operatingReserve else 0",
+    "issuerOperatingReserveFormula": "floor(latestPeriodNormalOperatingCost*0.25)",
+    "seedAndStatePersisted": true,
+    "futureSeedAndPriceNotExposedByGameUI": true,
+    "localSaveTamperResistanceClaimed": false,
+    "priceClickTriggeredCrash": false,
+    "P0PublicNewsEffect": 0,
+    "fundamentalBeforeDividendFormula": "clamp(round_half_up(previousF*(1+earningsGrowth)+signedEPS,0.01C),minimumF,maximumF)",
+    "earningsGrowthRepresentsValuationExpectationsNotCash": true,
+    "publicFundamentalBandFormula": "last_final_ex_dividend_F * issuer_public_band_bps/10000",
+    "publicFundamentalBandPublishTime": "after_earnings_and_actual_dividend_before_final_snapshot",
+    "publicFundamentalBandIsGuaranteedFutureValue": false,
+    "formulaIsValidatedRealWorldValuation": false,
+    "EPSMinorFormula": "truncate_towards_zero((actualOperatingProfitMinor+priorSignedEPSRemainder)/issuedShares)",
+    "EPSRemainderFormula": "actualOperatingProfitMinor+priorSignedEPSRemainder-EPSMinor*issuedShares",
+    "EPSRemainderPersistedSigned": true,
+    "EPSUsesActualNetOperatingProfitAfterAllNormalOperatingCosts": true,
+    "EPSAddToFundamentalCreditsAnyWallet": false
+  },
+  "news": [
+    {
+      "id": "N01",
+      "name": "포장재 비용 상승",
+      "industries": [
+        "consumer"
+      ],
+      "operatingCostDeltaBps": 300,
+      "priceEffect": -0.006,
+      "durationTicks": 16
+    },
+    {
+      "id": "N02",
+      "name": "협업 도구 수요 증가",
+      "industries": [
+        "software"
+      ],
+      "demandDeltaBps": 400,
+      "priceEffect": 0.008,
+      "durationTicks": 16
+    },
+    {
+      "id": "N03",
+      "name": "연료 공급 안정",
+      "industries": [
+        "logistics"
+      ],
+      "operatingCostDeltaBps": -300,
+      "priceEffect": 0.006,
+      "durationTicks": 16
+    },
+    {
+      "id": "N04",
+      "name": "신제품 테스트 지연",
+      "issuerSelection": "one_software_issuer_from_saved_rng",
+      "demandDeltaBps": -300,
+      "priceEffect": -0.01,
+      "durationTicks": 8
+    }
+  ],
+  "newsGeneration": {
+    "P1DecisionIntervalTicks": 8,
+    "eventProbabilityBpsPerDecision": 3000,
+    "eventSelection": "uniform_from_four_event_templates_with_persisted_RNG",
+    "maxConcurrentNews": 2,
+    "sameTemplateOverlapAllowed": false,
+    "expiredNewsEffect": 0,
+    "earningsDemandAndCostEffect": "tick_duration_weighted_average_of_public_events_in_earnings_period",
+    "newsAffectsPlayerProduction": false
+  },
+  "marketOrders": {
+    "minimumQuantity": "1",
+    "fixedQuantityCeiling": null,
+    "maximumQuantityFormula": "min(cashAndBudgetAndIssuerCostLimitMaxQty,marketMakerRemainingShares,absoluteMaximumQuantity)",
+    "feeBpsEachSide": 100,
+    "feeFormula": "ceil(tradeGrossMinor/100)",
+    "filledAllOrRejectedAll": true,
+    "expiredSnapshotFeeMinor": "0",
+    "snapshotIdentity": [
+      "marketRuleVersion",
+      "tick",
+      "marketSnapshotRevision"
+    ],
+    "snapshotReconfirmAfterChange": true,
+    "duplicateRequestExactlyOnce": true,
+    "marketSnapshotRevisionChangesOnlyOn": [
+      "price_snapshot",
+      "tick",
+      "market_rules"
+    ],
+    "companyProductionOrAutosaveInvalidatesMarketQuote": false,
+    "profileExpectedRevision": "captured_from_current_state_by_application_at_command_validation",
+    "fundsHoldingsReservationsBudgetRecheckedAtomically": true
+  },
+  "limitOrdersP1": {
+    "maximumOpenOrPartialOrders": 8,
+    "expiryChoicesTicks": [
+      16,
+      48,
+      96
+    ],
+    "defaultExpiryTicks": 96,
+    "expiryProcessedBeforeFillAtThatTick": true,
+    "perIssuerTickCapacityFormula": "max(20,floor(budgetMinor*2000/(10000*priceMinor)))",
+    "capacitySharedAcrossBuyAndSell": true,
+    "priority": "ascending_creation_sequence_then_order_id",
+    "buyCondition": "snapshotPrice <= limitPrice",
+    "sellCondition": "snapshotPrice >= limitPrice",
+    "fillPrice": "current_final_snapshot_price",
+    "partialFillsAllowed": true,
+    "cumulativeOrderFeeFormula": "ceil(cumulativeFilledGrossMinor/100)-alreadyChargedFeeMinor",
+    "buyReservation": "remainingMaxGrossMinor + remainingFeeUpperBoundMinor",
+    "sellReservation": "remainingOwnedShareQuantity",
+    "sameIssuerOppositeDirectionsSameTick": "firstFilledDirectionOnly; otherDirectionDeferredToNextTick",
+    "states": [
+      "OPEN",
+      "PARTIAL",
+      "FILLED",
+      "CANCELLED",
+      "EXPIRED",
+      "REJECTED"
+    ],
+    "automaticProfitableTradingEngine": false
+  },
+  "dividendsP1": {
+    "rightsSnapshot": "previous_tick_close_owned_shares",
+    "candidateTotalFormula": "min(max(Profit,0)*payoutBps/10000,max(Cash-Rc,0),N*max(min(P_pre,F_pre)-minimumPrice,0))",
+    "perShareFormula": "floor(candidateTotalMinor/N)",
+    "actualTotalFormula": "perShareMinor*N",
+    "issuerCashDebit": "actualTotalMinor",
+    "unpaidCandidateRemainder": "retained_by_issuer_not_player_receivable",
+    "priceExDividendFormula": "P_pre-perShareMinor",
+    "fundamentalExDividendFormula": "F_pre-perShareMinor",
+    "uniquePayoutKey": [
+      "issuerId",
+      "earningsPeriodId"
+    ],
+    "debtOnZeroPayout": false
+  },
+  "tickOrdering": [
+    "settle_company_and_branch_production",
+    "expire_limit_orders",
+    "snapshot_previous_close_dividend_rights",
+    "settle_issuer_results_cash_and_F_pre_when_period_due",
+    "generate_price_P_pre",
+    "settle_dividend_cash_transfers_and_ex_dividend_P_and_F",
+    "publish_final_price_snapshot",
+    "fill_limit_orders_in_priority_order",
+    "commit_atomic_ledger_and_save_revision"
+  ],
+  "ledger": {
+    "transactionFields": [
+      "requestId",
+      "orderId",
+      "tradeId",
+      "tick",
+      "revision",
+      "marketSnapshotRevision",
+      "issuerId",
+      "side",
+      "quantity",
+      "priceMinor",
+      "grossMinor",
+      "feeMinor",
+      "removedCostBasisMinor",
+      "cashBeforeMinor",
+      "cashAfterMinor",
+      "marketRuleVersion"
+    ],
+    "dividendFields": [
+      "issuerId",
+      "earningsPeriodId",
+      "rightsQuantity",
+      "perShareMinor",
+      "actualPaidMinor"
+    ],
+    "walletAndSharesAndOrdersAndLedgerAtomic": true,
+    "reservedCashIsSubsetOfCashNotAdditionalAsset": true,
+    "replayFinalPricesInsteadOfTickPathAllowed": false
+  },
+  "verifiedArithmeticExamples": {
+    "budget250SingleIssuerCapMinor": "10000",
+    "tenSharesAt10CBuyGrossMinor": "10000",
+    "tenSharesBuyFeeMinor": "100",
+    "tenSharesBuyCostMinor": "10100",
+    "budget250TenSharesAccepted": false,
+    "budget250MaxSharesAt10C": "9",
+    "minimumBudgetForTenSharesAt10CMinor": "25250",
+    "normalBudgetMinor": "30000",
+    "normalCashAfterTenSharesBuyMinor": "19900",
+    "dividendPerShareExampleMinor": "20",
+    "dividendReceivedForTenSharesMinor": "200",
+    "priceAfterExDividendWithoutOtherChangeMinor": "980",
+    "cashAfterDividendMinor": "20100",
+    "sellAt11_50GrossMinor": "11500",
+    "sellAt11_50FeeMinor": "115",
+    "sellAt11_50NetMinor": "11385",
+    "finalCashUpsideMinor": "31485",
+    "totalProfitUpsideMinor": "1485",
+    "sellAt9_20NetMinor": "9108",
+    "finalCashDownsideMinor": "29208",
+    "totalProfitDownsideMinor": "-792",
+    "samePriceNoDividendRoundTripLossMinor": "200",
+    "companyCashReserveExampleMinor": "150000",
+    "baseAutoNetPerMinuteExampleMinor": "1600",
+    "reserveExampleMinor": "24000",
+    "availableCashExampleMinor": "126000",
+    "maximumInitialBudgetExampleMinor": "37800",
+    "LIFESteadyInitialFundamentalMinor": "1000",
+    "LIFESteadyProfitPer1000SharesMinor": "80000",
+    "LIFESteadyProfitTotalMinor": "80000000000000",
+    "LIFESteadyEPSMinor": "80",
+    "LIFESteadyPayoutBps": 2000,
+    "LIFESteadyActualDividendMinorIfPriceAndCashAllow": "16",
+    "LIFESteadyFundamentalBeforeDividendMinor": "1080",
+    "LIFESteadyFundamentalAfterDividendMinor": "1064",
+    "negativeEPSHalfMinorFirstPeriod": "0",
+    "negativeEPSHalfMinorFirstPeriodRemainder": "-500000000000",
+    "negativeEPSHalfMinorTwoPeriodsTotal": "-1",
+    "negativeEPSHalfMinorTwoPeriodsRemainder": "0"
+  },
+  "IPOPhaseP2": {
+    "requiresCampaignClear": true,
+    "minimumOfficeStage": 6,
+    "consecutiveProfitableCompanyPeriods": 2,
+    "founderInitialShares": "1000",
+    "maximumFirstNewShares": "250",
+    "minimumFounderOwnershipBpsAfterFirstIPO": 8000,
+    "issueFeeBps": 200,
+    "proceedsDestination": "company_wallet",
+    "founderPersonalWalletGetsNewIssueProceeds": false,
+    "sampleIssuePriceMinorOnlyForArithmetic": "10000",
+    "actualValuationFormula": "max(0,companyCash+0.5*paidEquipmentBookCost-debt)+12*max(avgLast2PeriodOperatingProfit,0)",
+    "actualIPOPriceFormula": "round_half_up(preMoneyValue/oldIssuedShares*savedNPCDemandFactor,0.01C)",
+    "savedNPCDemandFactorRange": [
+      0.95,
+      1.05
+    ],
+    "sampleNewShareGrossMinor": "2500000",
+    "sampleIssueFeeMinor": "50000",
+    "sampleCompanyNetProceedsMinor": "2450000",
+    "sampleFounderOwnershipBpsAfterIPO": 8000,
+    "forcedCompanyReset": false,
+    "guaranteedSharePriceRise": false
+  },
+  "issuerEarnings": {
+    "periodTicks": 96,
+    "issuerDemandStateFormula": "clamp(0.70*previous+uniform(-0.03,0.03),-0.15,0.15)",
+    "expectedGrossFormula": "round_half_up(initialGross*(1+tickWeightedNewsDemand+issuerDemandState))",
+    "expectedOperatingCostFormula": "round_half_up(initialOperatingCost*(1+tickWeightedNewsCost+0.4*issuerDemandState))",
+    "operationScaleFormula": "1 if expectedProfit>=0 else min(1,cash/abs(expectedProfit))",
+    "actualGrossFormula": "floor(expectedGross*operationScale)",
+    "actualCostFormula": "min(floor(expectedCost*operationScale),cash+actualGross)",
+    "operatingProfitFormula": "actualGross-actualCost",
+    "cashBeforeDividendFormula": "oldCash+actualOperatingProfit_exactly_once_per_period",
+    "debtPrincipalChanges": false,
+    "newBorrowingOrLiquidation": false,
+    "playerTradingProfitIncluded": false,
+    "allNormalOperationAndRDCostsIncludedInOperatingCost": true,
+    "additionalAutomaticReinvestmentCashOut": false,
+    "futureAdditionalCapitalOutRequiresMatchingCashAndEPSAndFundamentalContract": true,
+    "EPSAndCashSettlementUniqueKey": [
+      "issuerId",
+      "earningsPeriodId"
+    ]
+  },
+  "branchMetaP2": {
+    "requiresCampaignClear": true,
+    "activeBranchSlots": 1,
+    "startingGrantMinor": "20000",
+    "firstCoordinatorCostMinor": "12000",
+    "maxDepartmentLevel": 20,
+    "completionMinimumEveryDepartmentLevel": 10,
+    "completionFlagshipDeliveries": 3,
+    "completionEligibleOperatingProfitMinor": "1000000",
+    "completionTimeHoursHypothesis": [
+      2,
+      4
+    ],
+    "branchStockAccount": false,
+    "parentStocksReset": false,
+    "parentCashReset": false,
+    "branchSettlementTransferFormula": "min(branchFreeCash,max(0,eligibleNormalOperatingNetCashIn-branchCapitalAndNonOperatingCashOut-alreadySettledTransfer))",
+    "startingGrantAndOneTimeQuestCashExcludedFromEligibleProfit": true,
+    "repeatSettlementExactlyOnce": true,
+    "totalKnowledgeFormula": "floor(sqrt(lifetimeCompletedBranchEligibleOperatingProfitMinor/1000000))",
+    "newKnowledgeFormula": "totalKnowledge-paidKnowledgeTotal",
+    "knowledgeUpgradeDiscountBpsPerPoint": 100,
+    "knowledgeUpgradeDiscountPointCap": 10,
+    "knowledgeAffectsMarket": false,
+    "respecCooldownSeconds": 86400,
+    "normalOperatingCostsAlreadyDeductedBeforeEligibleNetCash": true,
+    "campaignClearIncludesContract": "K08",
+    "knowledgeProductionBpsPerPoint": 200,
+    "knowledgeProductionPointCap": 10,
+    "P2ProductionFormula": "P1EffectiveCapacity*(1+min(metaProductionBps,2000)/10000)",
+    "P2DepartmentUpgradeCostFormula": "ceil(P1NextLevelCostMinor*(1-min(metaUpgradeDiscountBps,1000)/10000))",
+    "metaProductionIsSeparateFromResearch30PercentCap": true,
+    "upgradeDiscountScope": "department_upgrade_only",
+    "P1MaximumPermanentMultiplier": "2.496",
+    "P2MaximumPermanentMultiplier": "2.9952",
+    "P1MaximumFocusedMultiplier": "2.9952",
+    "P2MaximumFocusedMultiplier": "3.59424"
+  }
+}

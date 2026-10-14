@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "company-idle-session-goals-v1",
+  "goals": [
+    {
+      "id": "OV-001",
+      "title": "이번에 할 다음 행동 하나 저장",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "session_plan",
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-009",
+        "rules/ch08_campaign.json#STG-012"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "정상 회사 프로필을 읽고 목표 화면에 접근할 수 있다.",
+      "conditions": [
+        {
+          "metric": "plan.targetDefined",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.nextActionConfirmed",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.saved",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        }
+      ],
+      "progressDisplay": "대상 선택·다음 행동·저장 3개 확인. 단순 고정과 구체 계획 저장을 구분한다.",
+      "actions": [
+        "현재 메인 목표의 부족 조건을 확인한다.",
+        "부서 레벨 또는 연구처럼 구체 대상을 선택하고 다음 행동을 적는다.",
+        "예상 지출 또는 대기 조건을 읽고 계획을 확정 저장한다."
+      ],
+      "blockedHints": [
+        "목표가 모호하면 '부서 개발 L3'처럼 대상과 조건을 정한다.",
+        "현금 부족이면 기다릴 금액과 현재 기본 순수익을 함께 저장한다.",
+        "Q09에 연결하려면 부서 레벨 또는 연구 대상을 명시 고정하여 저장한다. 다른 종류의 계획은 Q09를 대신하지 않는다. Q24는 부재 설명 확인과 유효한 목표 저장 두 사실을 별도로 검사한다. OV-001의 상세 체크나 실제 부재는 메인 과제의 추가조건이 아니다."
+      ],
+      "completion": "현재 planId에서 이 카드에 명시된 조건이 모두 확정되면 완료한다. OV의 완료는 기존 Q·출시·연구·계약 완료를 대신하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0,
+        "source": "새 세션 추적 목표, 추가 경제 보상 없음"
+      },
+      "repeatPolicy": "새 planId로 반복 가능, 한 계획의 완료 연출은 한 번.",
+      "retention": "완료 계획은 최근30개 표시 기록에 남긴다. 정리해도 공식 완료·지급·경제 원장을 바꾸지 않는다.",
+      "nextGoalIds": [
+        "Q09",
+        "Q24"
+      ],
+      "estimatedTime": "플레이어가 고르는 이번 접속 길이의 안내이며 목표의 마감이나 완료 보장이 아니다.",
+      "successExample": "개발 L3 목표·다음 비용 확인·현금 충분하면 구매/부족하면 대기라는 계획이 저장되면 OV-001 완료다. 실제 L3 달성은 별도 목표다."
+    },
+    {
+      "id": "OV-002",
+      "title": "같은 기준으로 두 제품 비교",
+      "category": "optional",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "session_plan",
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch05_products.json#PRD-007"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "사무실 단계2 이상이며 비교 가능한 제품 정의가2개 이상이다.",
+      "conditions": [
+        {
+          "metric": "plan.distinctProductComparisons",
+          "operator": "gte",
+          "target": 2,
+          "unit": "distinct_product_ids",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.comparisonBasisSaved",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        }
+      ],
+      "progressDisplay": "서로 다른 제품0/2개 · 같은 용량/수요/배분의 비교 기준 저장 여부.",
+      "actions": [
+        "현재 세 부서 유효 용량과 수요를 기준점으로 저장한다.",
+        "현재 단계에서 가능한 제품 두 개의 단가와 부서 work를 비교한다.",
+        "100% 가정 비교와 실제 혼합 배분을 구분해 결론을 저장한다."
+      ],
+      "blockedHints": [
+        "단가만 높은 제품을 고르지 말고 개발·영업·납품 중 어느 부서가 막히는지 확인한다.",
+        "아직 출시하지 않은 제품의 비교는 출시 완료나 수익 수령을 의미하지 않는다."
+      ],
+      "completion": "현재 planId에서 이 카드에 명시된 조건이 모두 확정되면 완료한다. OV의 완료는 기존 Q·출시·연구·계약 완료를 대신하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0,
+        "source": "새 세션 추적 목표, 추가 경제 보상 없음"
+      },
+      "repeatPolicy": "새 planId로 반복 가능, 한 계획의 완료 연출은 한 번.",
+      "retention": "완료 계획은 최근30개 표시 기록에 남긴다. 정리해도 공식 완료·지급·경제 원장을 바꾸지 않는다.",
+      "nextGoalIds": [
+        "GP-P02",
+        "GP-P03"
+      ],
+      "estimatedTime": "플레이어가 고르는 이번 접속 길이의 안내이며 목표의 마감이나 완료 보장이 아니다.",
+      "successExample": "P01과 P02의 같은 용량 기준 분당 예상 매출·병목을 확인하고 두 결과를 저장하면 완료다. 더 높은 매출을 만들거나 제품을 실제 개발할 필요는 없다."
+    },
+    {
+      "id": "OV-003",
+      "title": "작업을 시작하거나 정확한 대기 계획 남기기",
+      "category": "optional",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "session_plan",
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch06_research.json#RES-005",
+        "rules/ch05_products.json#PRD-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "새 연구 또는 제품 개발 후보 하나를 골랐으며 활성/대기 상태를 볼 수 있다.",
+      "conditions": [
+        {
+          "metric": "plan.jobCandidateSaved",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.startOrBlockedPlanRecorded",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        }
+      ],
+      "progressDisplay": "후보1개 확인 · 실제 시작/현금 또는 선행 부족 계획 중 하나 저장.",
+      "actions": [
+        "선행 연구·사무실·현금·활성 슬롯을 확인한다.",
+        "가능하면 원래 비용을 확인하고 실제 작업을 시작한다.",
+        "아직 불가능하면 부족 이유와 다음 조건을 계획으로 저장한다."
+      ],
+      "blockedHints": [
+        "대기열 등록은 시작 비용 차감이나 작업 완료가 아니다.",
+        "연구와 제품 개발은 큐 크기·취소 규칙이 다르므로 원래 화면의 안내를 읽는다."
+      ],
+      "completion": "현재 planId에서 이 카드에 명시된 조건이 모두 확정되면 완료한다. OV의 완료는 기존 Q·출시·연구·계약 완료를 대신하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0,
+        "source": "새 세션 추적 목표, 추가 경제 보상 없음"
+      },
+      "repeatPolicy": "새 planId로 반복 가능, 한 계획의 완료 연출은 한 번.",
+      "retention": "완료 계획은 최근30개 표시 기록에 남긴다. 정리해도 공식 완료·지급·경제 원장을 바꾸지 않는다.",
+      "nextGoalIds": [
+        "GR-RE01",
+        "GP-P02"
+      ],
+      "estimatedTime": "플레이어가 고르는 이번 접속 길이의 안내이며 목표의 마감이나 완료 보장이 아니다.",
+      "successExample": "RE02를 선택했으나300 C가 부족하여 부족액과 자금 마련 계획을 저장하면 이번 학습 계획은 완료다. GR-RE02와 실제 연구 완료 과제는 계속 미완료다."
+    },
+    {
+      "id": "OV-004",
+      "title": "복귀 결과와 남은 목표 확인",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "session_plan",
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch02_time.json#TIM-008",
+        "rules/ch13_rewards_events.json#EVT-020"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "인정된 부재 또는 복귀 정산 보고서가 정상 저장된 상태다.",
+      "conditions": [
+        {
+          "metric": "plan.reportAcknowledged",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.remainingGoalReviewed",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.nextPlanSaved",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        }
+      ],
+      "progressDisplay": "정산 보고·남은 목표·다음 계획 3개 확인. 실제 부재 길이와 인정 시간은 별도 표시.",
+      "actions": [
+        "저장 완료와 인정 회사시간을 확인한다.",
+        "생산 순수익·완료 작업·선택 투자 결과를 각각 읽는다.",
+        "남은 목표의 부족 조건을 확인하고 다음 계획을 저장한다."
+      ],
+      "blockedHints": [
+        "투자를 하지 않았다면 투자 탭 확인은 요구하지 않는다.",
+        "초과 부재시간은 새 목표 진도로 다시 받을 수 없다.",
+        "A24는 실제24시간 이상 부재라는 별도 조건이며 이 카드가 대신 달성시키지 않는다."
+      ],
+      "completion": "현재 planId에서 이 카드에 명시된 조건이 모두 확정되면 완료한다. OV의 완료는 기존 Q·출시·연구·계약 완료를 대신하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0,
+        "source": "새 세션 추적 목표, 추가 경제 보상 없음"
+      },
+      "repeatPolicy": "새 planId로 반복 가능, 한 계획의 완료 연출은 한 번.",
+      "retention": "완료 계획은 최근30개 표시 기록에 남긴다. 정리해도 공식 완료·지급·경제 원장을 바꾸지 않는다.",
+      "nextGoalIds": [
+        "OV-001"
+      ],
+      "estimatedTime": "플레이어가 고르는 이번 접속 길이의 안내이며 목표의 마감이나 완료 보장이 아니다.",
+      "successExample": "2시간 부재 보고를 읽고 진행 중 연구와 개발 L5 목표를 확인해 계획을 저장하면 OV-004 완료다. A24는 실제24시간 조건이 없어 아직 미완료다."
+    },
+    {
+      "id": "OV-005",
+      "title": "한 운영 선택의 전후를 비교",
+      "category": "optional",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "session_plan",
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch03_production.json#PRO-003",
+        "rules/ch05_products.json#PRD-007"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "현재 배치·제품 배분·부서 구매 중 하나를 선택해 비교할 수 있다.",
+      "conditions": [
+        {
+          "metric": "plan.beforeSnapshotSaved",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.afterSnapshotSaved",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.comparisonConclusion",
+          "operator": "in",
+          "target": [
+            "better",
+            "same",
+            "worse"
+          ],
+          "unit": "enum",
+          "scope": "plan"
+        }
+      ],
+      "progressDisplay": "변경 전·변경 후·결론 3개 기록. 개선·유지·악화 모두 학습 완료로 인정.",
+      "actions": [
+        "변경 전 시각·부서 용량·배분·예상 순수익을 저장한다.",
+        "한 변경만 실제 확정하거나 같은 기준의 미리보기를 선택한다.",
+        "새 수치와 다른 조건 변동을 확인하고 좋아짐/같음/낮아짐을 기록한다."
+      ],
+      "blockedHints": [
+        "미리보기 비교는 실제 구매 목표나 배치 사실을 대신하지 않는다.",
+        "시간 중 자동 강화·숙련·연구가 바뀌면 그것도 기록하고 변화 전부를 한 선택 효과로 단정하지 않는다.",
+        "다시 비교하려고 불필요한 구매나 연구 취소를 할 필요는 없다."
+      ],
+      "completion": "현재 planId에서 이 카드에 명시된 조건이 모두 확정되면 완료한다. OV의 완료는 기존 Q·출시·연구·계약 완료를 대신하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0,
+        "source": "새 세션 추적 목표, 추가 경제 보상 없음"
+      },
+      "repeatPolicy": "새 planId로 반복 가능, 한 계획의 완료 연출은 한 번.",
+      "retention": "완료 계획은 최근30개 표시 기록에 남긴다. 정리해도 공식 완료·지급·경제 원장을 바꾸지 않는다.",
+      "nextGoalIds": [
+        "OV-002"
+      ],
+      "estimatedTime": "플레이어가 고르는 이번 접속 길이의 안내이며 목표의 마감이나 완료 보장이 아니다.",
+      "successExample": "개발이 병목인 상태에서 영업만 강화하면 예상 제품 수량이 같을 수 있다. 같은 결과를 기록해도 비교 목표는 완료이며 추가 효율 보너스는 없다."
+    },
+    {
+      "id": "OV-006",
+      "title": "정상 저장과 개인 백업 확인",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "session_plan",
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch15_integrity.json#SAV-002",
+        "rules/ch15_integrity.json#SAV-006"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "정상 프로필이 있고 설정의 내보내기를 사용할 수 있다.",
+      "conditions": [
+        {
+          "metric": "plan.normalSaveConfirmed",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        },
+        {
+          "metric": "plan.validBackupExported",
+          "operator": "eq",
+          "target": true,
+          "unit": "fact",
+          "scope": "plan"
+        }
+      ],
+      "progressDisplay": "정상 저장·해당 계보의 유효 백업 내보내기 2개 확인.",
+      "actions": [
+        "저장 상태와 현재 revision을 확인한다.",
+        "정상 스냅샷의 JSON 백업을 내보낸다.",
+        "백업 대상 회사와 저장 시각을 확인하고 보관한다."
+      ],
+      "blockedHints": [
+        "미확정 저장 실패 후보를 정상 백업이라고 표시하지 않는다.",
+        "백업 확인을 위해 현재 진행을 실제 복원하거나 삭제할 필요는 없다.",
+        "복원은 자산 합산이 아니라 한 전체 프로필 선택이다."
+      ],
+      "completion": "현재 planId에서 이 카드에 명시된 조건이 모두 확정되면 완료한다. OV의 완료는 기존 Q·출시·연구·계약 완료를 대신하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0,
+        "source": "새 세션 추적 목표, 추가 경제 보상 없음"
+      },
+      "repeatPolicy": "새 planId로 반복 가능, 한 계획의 완료 연출은 한 번.",
+      "retention": "완료 계획은 최근30개 표시 기록에 남긴다. 정리해도 공식 완료·지급·경제 원장을 바꾸지 않는다.",
+      "nextGoalIds": [
+        "OV-001"
+      ],
+      "estimatedTime": "플레이어가 고르는 이번 접속 길이의 안내이며 목표의 마감이나 완료 보장이 아니다.",
+      "successExample": "현재 회사의 정상 저장과 유효한 내보내기 이벤트가 확인되면 완료다. 백업 자체는 현금·업적·노하우 보상을 만들지 않는다."
+    }
+  ]
+}

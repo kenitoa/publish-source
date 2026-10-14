@@ -1,0 +1,1771 @@
+{
+  "status": "PASS",
+  "scope": "document_structure_parameter_consistency_and_independent_arithmetic_only",
+  "not_verified": [
+    "game implementation",
+    "runtime persistence",
+    "online/offline integration",
+    "browser UI",
+    "player fun or balance"
+  ],
+  "count": 251,
+  "checks": [
+    {
+      "name": "ch03_production.json chapter number",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "3",
+      "expected": "3"
+    },
+    {
+      "name": "ch03_production.json section range",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-001 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-001 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-001 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-001 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-002 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-002 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-002 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-002 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-003 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-003 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-003 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-003 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-004 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-004 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-004 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-004 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-005 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-005 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-005 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-005 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-006 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-006 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-006 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-006 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-007 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-007 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-007 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-007 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-008 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-008 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-008 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-008 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-009 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-009 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-009 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-009 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-010 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-010 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-010 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRO-010 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "ch04_staff.json chapter number",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "4",
+      "expected": "4"
+    },
+    {
+      "name": "ch04_staff.json section range",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-001 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-001 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-001 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-002 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-002 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-002 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-002 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-003 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-003 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-003 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-003 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-004 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-004 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-004 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-004 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-005 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-005 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-005 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-005 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-006 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-006 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-006 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-006 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-007 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-007 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-007 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-007 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-008 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-008 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-008 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-008 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-009 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-009 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-009 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-009 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-010 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-010 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-010 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "EMP-010 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "ch05_products.json chapter number",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "5",
+      "expected": "5"
+    },
+    {
+      "name": "ch05_products.json section range",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-001 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-001 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-001 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-002 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-002 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-002 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-002 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-003 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-003 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-003 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-003 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-004 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-004 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-004 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-004 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-005 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-005 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-005 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-005 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-006 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-006 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-006 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-007 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-007 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-007 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-007 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-008 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-008 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-008 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-008 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-009 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-009 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-009 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-010 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-010 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-010 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "PRD-010 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "ch06_research.json chapter number",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "6",
+      "expected": "6"
+    },
+    {
+      "name": "ch06_research.json section range",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-001 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-001 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-001 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-002 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-002 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-002 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-002 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-003 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-003 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-003 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-003 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-004 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-004 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-004 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-004 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-005 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-005 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-005 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-005 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-006 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-006 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-006 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-006 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-007 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-007 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-007 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-007 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-008 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-008 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-008 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-008 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-009 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-009 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-009 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-009 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-010 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-010 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-010 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "RES-010 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "ch07_contracts.json chapter number",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "7",
+      "expected": "7"
+    },
+    {
+      "name": "ch07_contracts.json section range",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-001 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-001 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-001 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-002 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-002 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-002 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-002 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-003 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-003 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-003 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-003 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-004 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-004 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-004 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-004 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-005 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-005 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-005 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-005 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-006 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-006 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-006 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-006 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-007 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-007 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-007 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-007 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-008 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-008 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-008 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-008 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-009 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-009 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-009 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-009 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-010 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-010 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-010 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-011 paragraph count",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-011 source refs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-011 basis",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "CON-011 table width",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "unique rule IDs",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "51",
+      "expected": "51"
+    },
+    {
+      "name": "total authored core rules",
+      "category": "document_structure",
+      "result": "PASS",
+      "actual": "51",
+      "expected": "51"
+    },
+    {
+      "name": "product development active/queued",
+      "category": "parameter_contract",
+      "result": "PASS",
+      "actual": "(1, 2)",
+      "expected": "(1, 2)"
+    },
+    {
+      "name": "research active/queued",
+      "category": "parameter_contract",
+      "result": "PASS",
+      "actual": "(1, 3)",
+      "expected": "(1, 3)"
+    },
+    {
+      "name": "salary included once",
+      "category": "parameter_contract",
+      "result": "PASS",
+      "actual": "(True, False)",
+      "expected": "(True, False)"
+    },
+    {
+      "name": "persistent production remainder",
+      "category": "parameter_contract",
+      "result": "PASS",
+      "actual": "True",
+      "expected": "True"
+    },
+    {
+      "name": "K01 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "5000",
+      "expected": "5000"
+    },
+    {
+      "name": "K02 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "22400",
+      "expected": "22400"
+    },
+    {
+      "name": "K03 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "62400",
+      "expected": "62400"
+    },
+    {
+      "name": "K04 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "568000",
+      "expected": "568000"
+    },
+    {
+      "name": "K05 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "696000",
+      "expected": "696000"
+    },
+    {
+      "name": "K06 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "9200000",
+      "expected": "9200000"
+    },
+    {
+      "name": "K07 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "14240000",
+      "expected": "14240000"
+    },
+    {
+      "name": "K08 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "2000000000",
+      "expected": "2000000000"
+    },
+    {
+      "name": "K09 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "22000",
+      "expected": "22000"
+    },
+    {
+      "name": "K10 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "216000",
+      "expected": "216000"
+    },
+    {
+      "name": "K11 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "4480000",
+      "expected": "4480000"
+    },
+    {
+      "name": "K12 fixed completion bonus",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "2000000000",
+      "expected": "2000000000"
+    },
+    {
+      "name": "all contract count",
+      "category": "parameter_contract",
+      "result": "PASS",
+      "actual": "12",
+      "expected": "12"
+    },
+    {
+      "name": "main mandatory contract",
+      "category": "parameter_contract",
+      "result": "PASS",
+      "actual": "['K08']",
+      "expected": "['K08']"
+    },
+    {
+      "name": "capacity permanent upper multiplier",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "312/125",
+      "expected": "312/125"
+    },
+    {
+      "name": "capacity with focus upper multiplier",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "1872/625",
+      "expected": "1872/625"
+    },
+    {
+      "name": "development level1-to3 cost minor",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "6720",
+      "expected": "6720"
+    },
+    {
+      "name": "development level2 P01 profit/min C",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "448/25",
+      "expected": "448/25"
+    },
+    {
+      "name": "development level2 payback min",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "125/8",
+      "expected": "125/8"
+    },
+    {
+      "name": "employee developer rank5 before cap",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "64",
+      "expected": "64"
+    },
+    {
+      "name": "three equal portfolio bps",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "10000",
+      "expected": "10000"
+    },
+    {
+      "name": "portfolio P02-60/P01-40 gross",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "176/5",
+      "expected": "176/5"
+    },
+    {
+      "name": "portfolio P02-60/P01-40 net",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "704/25",
+      "expected": "704/25"
+    },
+    {
+      "name": "portfolio P01-50/P03-50 gross",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "21",
+      "expected": "21"
+    },
+    {
+      "name": "portfolio P01-50/P03-50 net",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "84/5",
+      "expected": "84/5"
+    },
+    {
+      "name": "P01 level1 15sec quantity",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "name": "P01 level1 1h quantity",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "240",
+      "expected": "240"
+    },
+    {
+      "name": "P01 level1 24h quantity",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "5760",
+      "expected": "5760"
+    },
+    {
+      "name": "P01 level1 24h net C",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "23040",
+      "expected": "23040"
+    },
+    {
+      "name": "changed denominator integration preserved",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "5/12",
+      "expected": "5/12"
+    },
+    {
+      "name": "cumulative cost 4->5 minor",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "name": "cumulative cost partition 1+1+1+1+1",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "1",
+      "expected": "1"
+    },
+    {
+      "name": "RE12 mandatory research graph",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "['RE01', 'RE02', 'RE03', 'RE04', 'RE06', 'RE07', 'RE08', 'RE09', 'RE10', 'RE12']",
+      "expected": "['RE01', 'RE02', 'RE03', 'RE04', 'RE06', 'RE07', 'RE08', 'RE09', 'RE10', 'RE12']"
+    },
+    {
+      "name": "research cap each department",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "3/10",
+      "expected": "3/10"
+    },
+    {
+      "name": "quality research alone",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "90",
+      "expected": "90"
+    },
+    {
+      "name": "quality upper limit",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "95",
+      "expected": "95"
+    },
+    {
+      "name": "K08 and K12 two separate target quantities",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "200000000000",
+      "expected": "200000000000"
+    },
+    {
+      "name": "overflow allocation conserves quantity",
+      "category": "arithmetic",
+      "result": "PASS",
+      "actual": "10",
+      "expected": "10"
+    }
+  ]
+}

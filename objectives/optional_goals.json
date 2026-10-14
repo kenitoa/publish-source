@@ -1,0 +1,2581 @@
+{
+  "schemaVersion": "company-idle-optional-goals-1",
+  "status": "objective_design_not_implemented_or_playtested",
+  "goals": [
+    {
+      "id": "A01",
+      "title": "첫 자동 출근",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A01",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A01",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "회사를 시작하면 표시한다. 이미 B00 채용이 확정된 저장은 즉시 달성으로 판정한다.",
+      "conditions": [
+        {
+          "metric": "coordinator.B00.hired",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "B00 채용 0/1",
+      "actions": [
+        "직원 화면에서 서하늘의 자동 운영 역할과 120C 채용비를 확인한다.",
+        "회사 현금이 충분하면 B00 채용을 확정한다."
+      ],
+      "blockedHints": [
+        "설명 보기만으로는 채용되지 않는다.",
+        "채용비가 부족하면 본업 진행 안내를 확인한다."
+      ],
+      "completion": "B00 채용 확정 사실로 COMPLETE가 된다. 업적 보상 수령은 자동 운영 해금과 별개이며 자동 운영을 다시 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "책상 명패"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "첫 자동화 과정의 목표이며 읽는 시간이나 클릭 횟수 제한은 없다.",
+      "successExample": "서하늘 채용비 120C가 본업 장부에서 확정되고 hired=true이면 달성한다."
+    },
+    {
+      "id": "A02",
+      "title": "회사 첫 수익",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A02",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A02",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "첫 제품 P01이 납품을 시작하면 누적값을 표시한다.",
+      "conditions": [
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 25000,
+          "unit": "minor_C",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "본업 누적 총매출 / 250C",
+      "actions": [
+        "제품 운영에서 P01 납품을 유지한다.",
+        "병목 부서의 처리량과 총매출 증가를 확인한다.",
+        "총매출이 250C에 도달하면 업적 보상을 수령한다."
+      ],
+      "blockedHints": [
+        "순수익 250C가 아니라 납품 총매출 250C다.",
+        "지원금·계약 보너스·주식 매도대금은 이 값에 포함되지 않는다."
+      ],
+      "completion": "production_sale 누적 25,000 최소 단위 이상일 때 달성 사실을 영구 기록한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "첫 매출 포스터"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "현재 납품 속도에 따라 달라진다. 부족 총매출을 총매출/초로 나눈 참고시간만 표시한다.",
+      "successExample": "본업 총매출 250C·지원금 40C이면 달성한다. 총매출 210C·지원금 40C만으로는 미달이다."
+    },
+    {
+      "id": "A03",
+      "title": "균형의 시작",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A03",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A03",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "세 부서 레벨을 확인할 수 있는 시점부터 병렬 목표로 표시한다.",
+      "conditions": [
+        {
+          "metric": "departments.minimumLevel",
+          "operator": ">=",
+          "target": 5,
+          "unit": "level",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "영업 L/5 · 개발 L/5 · 납품 L/5",
+      "actions": [
+        "한 부서만 올렸는지 확인한다.",
+        "각 부서를 L5까지 업그레이드한다.",
+        "세 부서의 실제 레벨을 모두 확인한다."
+      ],
+      "blockedHints": [
+        "한 부서 L15는 세 부서 L5를 대신하지 않는다.",
+        "미리보기나 예약 목표레벨은 실제 구매 레벨이 아니다."
+      ],
+      "completion": "영업·개발·납품 모두 L5 이상인 최초 확정 상태를 기록한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "균형 배지"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "보유 현금과 구매 순서에 따라 달라진다. 레벨별 다음 비용을 함께 표시한다.",
+      "successExample": "실제 레벨 [5,5,5]이면 달성하고 [5,5,4]이면 납품 한 레벨이 남는다."
+    },
+    {
+      "id": "A04",
+      "title": "창문이 생겼다",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A04",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A04",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "OFF02 이전 조건을 볼 수 있을 때 함께 표시한다.",
+      "conditions": [
+        {
+          "metric": "officeReachedStage",
+          "operator": ">=",
+          "target": 2,
+          "unit": "stage",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "OFF02 이전 승인 0/1",
+      "actions": [
+        "GATE02 카드의 총매출·세 부서 레벨·이전비를 확인한다.",
+        "조건이 충족되면 사무실 이전을 승인한다."
+      ],
+      "blockedHints": [
+        "이전 예상 화면만 연 상태는 미완료다.",
+        "현재 단계가 높더라도 이전 이력이 있으면 소급 인정한다."
+      ],
+      "completion": "GATE02 승인으로 OFF02에 실제 도달한 사실을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "창가 식물"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "GATE02의 실제 달성 시점과 같다. 추가 대기시간은 없다.",
+      "successExample": "GATE02 이전비 80C가 확정되고 OFF02가 되면 창가 식물 수령권을 얻는다."
+    },
+    {
+      "id": "A05",
+      "title": "우리 팀",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A05",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A05",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "부서 직원의 채용 목록이 열리면 표시한다.",
+      "conditions": [
+        {
+          "metric": "distinctHiredDepartmentStaffCount",
+          "operator": ">=",
+          "target": 3,
+          "unit": "people",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "B00 제외 서로 다른 부서 직원 / 3명",
+      "actions": [
+        "채용 가능한 부서 직원과 비용을 확인한다.",
+        "서로 다른 인물 세 명을 실제 채용한다."
+      ],
+      "blockedHints": [
+        "B00는 부서 직원 12명 집계에서 제외한다.",
+        "같은 인물의 외형을 바꿔도 인원 수는 늘지 않는다."
+      ],
+      "completion": "부서 직원 12명 중 서로 다른 채용 사실이 3개 이상이면 달성한다. 세 부서에 한 명씩이어야 한다는 추가 조건은 없다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "팀 사진"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "채용에 쓸 본업 현금과 해금 인물에 따라 달라진다.",
+      "successExample": "S01·D01·O01이 채용되면 3명이다. B00·S01·D01만 있으면 2명이다."
+    },
+    {
+      "id": "A06",
+      "title": "하나를 끝까지",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A06",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A06",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "제품별 누적 납품 기록이 생기면 표시한다.",
+      "conditions": [
+        {
+          "metric": "maxProductLifetimeDeliveredMicro",
+          "operator": ">=",
+          "target": 1000000000,
+          "unit": "micro_product",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "가장 많이 납품한 한 제품 / 1,000단위",
+      "actions": [
+        "누적 납품이 가장 많은 제품을 확인한다.",
+        "그 제품을 운영 배분에 넣고 병목을 개선한다.",
+        "해당 P ID의 누적 1,000단위 도달을 확인한다."
+      ],
+      "blockedHints": [
+        "여러 제품의 합계 1,000단위는 한 제품 조건을 대신하지 않는다.",
+        "이벤트 체험 제품이나 계약 보너스를 납품 수량에 더하지 않는다."
+      ],
+      "completion": "한 P ID의 평생 본업 납품 1,000,000,000micro 이상을 인정한다. 이미 판매한 수량을 지출이나 제품 교체로 지우지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "제품 전시대"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "제품별 현재 납품 속도와 배분에 따라 달라진다.",
+      "successExample": "P01 1,000단위는 달성이다. P01 600단위+P02 400단위는 아직 미달이다."
+    },
+    {
+      "id": "A07",
+      "title": "운영 연구자",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A07",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A07",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P1 연구 목록에서 완료 수를 표시한다.",
+      "conditions": [
+        {
+          "metric": "distinctCompletedResearchCount",
+          "operator": ">=",
+          "target": 4,
+          "unit": "researches",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "서로 다른 완료 연구 / 4개",
+      "actions": [
+        "완료된 연구와 선행조건을 확인한다.",
+        "미완료 연구를 골라 연구 비용과 기간을 검토한다.",
+        "서로 다른 RE ID 네 개의 완료를 확인한다."
+      ],
+      "blockedHints": [
+        "대기열 등록·연구 시작은 완료 수가 아니다.",
+        "투자 교육이나 뉴스 읽기는 RE 연구가 아니다."
+      ],
+      "completion": "서로 다른 RE ID의 완료 사실 4개 이상을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "연구 노트"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "선행망·연구 슬롯·지불 현금에 따라 달라진다.",
+      "successExample": "RE01·RE02·RE03·RE04가 완료되면 달성한다. 세 개 완료+한 개 연구 중이면 3/4다."
+    },
+    {
+      "id": "A08",
+      "title": "회사 첫 지름길",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A08",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A08",
+        "rules/ch13_rewards_events.json#EVT-003"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "부서 예약 기능을 사용할 수 있을 때 표시한다.",
+      "conditions": [
+        {
+          "metric": "successfulPaidDepartmentReservationUpgradeCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "purchases",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "예약 규칙으로 실제 부서 구매 / 1회",
+      "actions": [
+        "예약 기능 해금과 다음 부서 비용을 확인한다.",
+        "원하는 부서 목표를 저장한다.",
+        "현금이 충분해져 예약 구매가 실제 확정되었는지 확인한다."
+      ],
+      "blockedHints": [
+        "RE01 완료나 목표 저장만으로는 달성되지 않는다.",
+        "연구·제품 대기열의 지출은 부서 예약 구매가 아니다."
+      ],
+      "completion": "예약 규칙으로 실제 유료 부서 업그레이드가 성공한 사건 1회를 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "자동화 배지"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "예약 비용이 확보될 때까지 현재 본업 속도에 따른 참고시간을 표시한다.",
+      "successExample": "예약된 개발 L3 구매가 자동 지출 단계에서 실제 확정되면 달성한다."
+    },
+    {
+      "id": "A09",
+      "title": "알고 한 첫 거래",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "investment_account",
+      "originalEntityId": "A09",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A09",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "실전 거래소 해금 뒤 선택 업적으로 표시한다. 거래하지 않고 보류할 수 있다.",
+      "conditions": [
+        {
+          "metric": "sameIssuerConfirmedBuyThenSellPairs",
+          "operator": ">=",
+          "target": 1,
+          "unit": "pairs",
+          "scope": "investment_account"
+        }
+      ],
+      "progressDisplay": "같은 종목 실제 매수 이후 실제 매도 / 1쌍",
+      "actions": [
+        "투자를 원하면 준비금·약정·수수료를 먼저 확인한다.",
+        "같은 symbol을 실전에서 최소 1주 매수한 뒤 최소 1주 매도한다.",
+        "실제 체결 원장의 순서와 수수료를 확인한다."
+      ],
+      "blockedHints": [
+        "연습 거래·학습 예시·주문 등록·취소는 실전 체결이 아니다.",
+        "이익 조건은 없다. 달성을 위해 위험을 감수할 의무도 없다."
+      ],
+      "completion": "실전 원장에서 같은 symbol의 매수 체결 최소 1주 뒤 매도 체결 최소 1주가 있으면 달성한다. 손실 거래도 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "투자 기록판"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "사용자가 거래를 선택한 때만 진행한다. 가격 상승을 기다리는 목표가 아니다.",
+      "successExample": "LIFE 1주 실제 매수 뒤 같은 가격에 1주 매도하여 0.20C를 잃어도 달성한다. 연습에서 같은 동작을 해도 미달이다."
+    },
+    {
+      "id": "A10",
+      "title": "기다린 소식",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "investment_account",
+      "originalEntityId": "A10",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A10",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P1 현금 배당 기능이 지원되는 경우에만 표시한다.",
+      "conditions": [
+        {
+          "metric": "positiveNpcDividendPayoutCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "payouts",
+          "scope": "investment_account"
+        }
+      ],
+      "progressDisplay": "실제 양수 배당 입금 / 1회",
+      "actions": [
+        "배당 정책과 실제 지급 조건을 확인한다.",
+        "보유를 선택한 경우 공시 후 실제 계좌 입금 원장을 확인한다."
+      ],
+      "blockedHints": [
+        "배당성향 표시는 지급 확정이 아니다.",
+        "권리 수량 0 또는 실제 주당 배당 0인 기간은 수령으로 세지 않는다."
+      ],
+      "completion": "실제 양수 minor가 투자 계좌에 입금된 배당 지급 ID 한 개를 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "배당 메모"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "공시는 96tick=24시간 회사 시계 주기다. 실제 지급은 이익·현금·가격 조건에 따라 0일 수 있다.",
+      "successExample": "권리 10주×주당 0.16C로 1.60C가 실제 입금되면 달성한다. 배당 0C 원장은 미달이다."
+    },
+    {
+      "id": "A11",
+      "title": "세 산업의 관찰자",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": "A11",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A11",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P1의 여섯 종목 소개를 제공할 때 표시한다.",
+      "conditions": [
+        {
+          "metric": "allSixIssuerIntroductionDispositionCount",
+          "operator": ">=",
+          "target": 6,
+          "unit": "introductions",
+          "scope": "save_lineage"
+        }
+      ],
+      "progressDisplay": "LIFE·MORN·CLOUD·DATA·ROAD·BLUE 소개 / 6개",
+      "actions": [
+        "세 산업의 종목 소개 카드를 연다.",
+        "각 소개를 명시적으로 읽거나 나중에 보기로 기록한다.",
+        "여섯 소개의 처리 상태를 확인한다."
+      ],
+      "blockedHints": [
+        "거래나 실제 매수는 필요 없다.",
+        "카드를 자동 노출한 것만으로는 명시 처리 기록이 아니다."
+      ],
+      "completion": "여섯 symbol의 소개 READ 또는 SKIPPED 처리가 모두 저장되면 달성한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "산업 지도"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "읽기 또는 나중에 보기 선택 시간만 필요하며 시장 대기는 없다.",
+      "successExample": "6개 소개를 모두 읽음/나중에 보기로 처리하면 주식 보유 0주여도 달성한다."
+    },
+    {
+      "id": "A12",
+      "title": "분산 기록",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "investment_account",
+      "originalEntityId": "A12",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A12",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "실전 계좌에서 선택 수집 업적으로 표시한다.",
+      "conditions": [
+        {
+          "metric": "simultaneouslyOwnedPositiveQuantitySymbols",
+          "operator": ">=",
+          "target": 3,
+          "unit": "symbols",
+          "scope": "investment_account"
+        }
+      ],
+      "progressDisplay": "실전에서 각각 1주 이상 동시 보유 / 3종목",
+      "actions": [
+        "원하면 종목별 취득원가 한도와 자유 현금을 확인한다.",
+        "서로 다른 세 symbol을 각각 1주 이상 보유한다.",
+        "투자를 원하지 않으면 소개 학습으로 돌아가 이 업적을 보류한다."
+      ],
+      "blockedHints": [
+        "예약 중인 매도 주식은 체결 전까지 보유에 포함한다.",
+        "미체결 매수 예약·연습 주식은 실제 보유에 포함하지 않는다."
+      ],
+      "completion": "한 확정 상태에서 서로 다른 실전 symbol 3개가 각각 1주 이상이면 달성한다. 이후 매도해도 달성 이력은 유지한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "포트폴리오 배지"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "자발적 투자 선택에 따른다. 3종목 보유가 수익이나 안전을 보장하지 않는다.",
+      "successExample": "LIFE·CLOUD·ROAD 각 1주를 같은 시점에 실제 보유하면 달성한다."
+    },
+    {
+      "id": "A13",
+      "title": "넓어진 회사",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A13",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A13",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "GATE04 이전 카드와 함께 표시한다.",
+      "conditions": [
+        {
+          "metric": "officeReachedStage",
+          "operator": ">=",
+          "target": 4,
+          "unit": "stage",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "OFF04 도달 0/1",
+      "actions": [
+        "GATE04의 성장 조건과 이전비를 확인한다.",
+        "현재 회사 조건이 충족되면 OFF04 이전을 승인한다."
+      ],
+      "blockedHints": [
+        "조건 충족만으로 이전 승인 사실이 생기지 않는다.",
+        "강변 배경 미리보기는 실제 이전이 아니다."
+      ],
+      "completion": "GATE04 승인으로 OFF04에 실제 도달한 사실을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "강변 액자"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "GATE04 달성과 같고 업적 자체에 별도 대기는 없다.",
+      "successExample": "OFF04 이전이 원장에 확정되면 강변 액자 수령권을 얻는다."
+    },
+    {
+      "id": "A14",
+      "title": "정리된 일",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A14",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A14",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "계약 목록에서 서로 다른 완료 ID 수를 표시한다.",
+      "conditions": [
+        {
+          "metric": "distinctCompletedCampaignContractIds",
+          "operator": ">=",
+          "target": 10,
+          "unit": "contracts",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "K01~K12 중 서로 다른 완료 계약 / 10개",
+      "actions": [
+        "남은 계약의 제품·품질 조건을 확인한다.",
+        "완료되지 않은 계약을 받아 실제 납품을 진행한다.",
+        "서로 다른 완료 K ID 수를 확인한다."
+      ],
+      "blockedHints": [
+        "같은 계약 재열기나 완료 장면 재생은 새 ID가 아니다.",
+        "지사 BCK 계약과 이벤트 과제는 K01~K12 개수에 포함하지 않는다."
+      ],
+      "completion": "서로 다른 K01~K12 완료 사실 10개 이상을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "프로젝트 벽"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "계약별 제품 배분·품질 조건·수량에 따라 달라진다.",
+      "successExample": "K ID 10개 완료는 달성이다. 같은 K08을 10번 열어도 완료 수는 1개다."
+    },
+    {
+      "id": "A15",
+      "title": "직원들의 성장",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A15",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A15",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "직원 숙련 화면에 여섯 명의 달성 수를 표시한다.",
+      "conditions": [
+        {
+          "metric": "departmentStaffWithXpAtLeast240",
+          "operator": ">=",
+          "target": 6,
+          "unit": "people",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "B00 제외 XP240 이상 직원 / 6명",
+      "actions": [
+        "운영에 배치한 직원들의 XP를 확인한다.",
+        "부서 직원 여섯 명이 숙련 3 이상으로 성장하도록 실제 운영을 이어간다."
+      ],
+      "blockedHints": [
+        "L3는 부서 레벨이 아니라 직원 숙련단계다.",
+        "저장된 XP는 미배치 상태에서도 인정되며 클릭으로 XP를 만들지 않는다."
+      ],
+      "completion": "12명 중 서로 다른 6명의 XP>=240, 즉 숙련단계>=3이면 달성한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "교육 배지"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "직원별 인정 운영시간과 실제 배치에 따라 달라진다.",
+      "successExample": "여섯 직원의 XP가 각각 240 이상이면 달성한다. 부서 세 개 L3만으로는 미달이다."
+    },
+    {
+      "id": "A16",
+      "title": "회사의 지식",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A16",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A16",
+        "rules/ch13_rewards_events.json#EVT-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "RE10의 선행 조건을 확인할 수 있을 때 표시한다.",
+      "conditions": [
+        {
+          "metric": "completedResearchIds",
+          "operator": "contains",
+          "target": "RE10",
+          "unit": "research_id",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "RE10 완료 0/1",
+      "actions": [
+        "RE10의 선행 연구를 확인한다.",
+        "비용을 지불하고 연구가 실제 완료될 때까지 운영한다."
+      ],
+      "blockedHints": [
+        "RE10 대기열 등록이나 시작은 완료가 아니다."
+      ],
+      "completion": "RE10 COMPLETE 사실을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "지식 트리 액자"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "RE10의 남은 선행과 연구기간을 기준으로 안내한다.",
+      "successExample": "RE10 완료 사건이 확정되면 지식 트리 액자 수령권을 얻는다."
+    },
+    {
+      "id": "A17",
+      "title": "여섯 번째 주소",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A17",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A17",
+        "rules/ch13_rewards_events.json#EVT-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "GATE06 이전 카드와 함께 표시한다.",
+      "conditions": [
+        {
+          "metric": "officeReachedStage",
+          "operator": ">=",
+          "target": 6,
+          "unit": "stage",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "OFF06 도달 0/1",
+      "actions": [
+        "GATE06 조건과 요금을 확인한다.",
+        "조건을 충족한 회사에서 실제 이전을 승인한다."
+      ],
+      "blockedHints": [
+        "타워 그림 열람이나 이전 견적은 실제 도달이 아니다."
+      ],
+      "completion": "GATE06 승인으로 OFF06에 도달한 사실을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "타워 모형"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "GATE06의 성장 시간에 따른다.",
+      "successExample": "OFF06에 실제 이전하면 타워 모형 수령권을 얻는다."
+    },
+    {
+      "id": "A18",
+      "title": "대표의 결정",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A18",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A18",
+        "rules/ch13_rewards_events.json#EVT-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "Q29에서 회사 정체성 선택이 열릴 때 표시한다.",
+      "conditions": [
+        {
+          "metric": "endingStyleChoice",
+          "operator": "in",
+          "target": [
+            "E01",
+            "E02",
+            "E03"
+          ],
+          "unit": "ending_id",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "최종 엔딩 정체성 명시 선택 0/1",
+      "actions": [
+        "세 엔딩 정체성 설명을 비교한다.",
+        "Q29에서 원하는 정체성을 명시 저장한다."
+      ],
+      "blockedHints": [
+        "Q14의 선호 전략이나 RE12 완료는 최종 엔딩 선택이 아니다.",
+        "추천 기본값만 떠 있으면 아직 선택을 저장하지 않은 상태다."
+      ],
+      "completion": "Q29의 endingStyleChoice가 E01/E02/E03 중 하나로 명시 저장되면 달성한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "경영 원칙 명패"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "선택에 필요한 읽기 시간만 들고 경제 대기는 없다.",
+      "successExample": "Q29에서 E02를 저장하면 달성한다. Q14에서 품질 선호만 고르면 미달이다."
+    },
+    {
+      "id": "A19",
+      "title": "대표 제품",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A19",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A19",
+        "rules/ch13_rewards_events.json#EVT-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P12 대표 장기계약 K08이 열릴 때 표시한다.",
+      "conditions": [
+        {
+          "metric": "completedContractIds",
+          "operator": "contains",
+          "target": "K08",
+          "unit": "contract_id",
+          "scope": "main_company"
+        },
+        {
+          "metric": "contractBonusSettlementIds",
+          "operator": "contains",
+          "target": "K08",
+          "unit": "settlement_id",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "K08의 P12 납품 / 100,000단위와 완료 정산",
+      "actions": [
+        "P12를 출시하고 K08을 수락한다.",
+        "K08에 배정되는 P12 실제 납품을 이어간다.",
+        "K08 완료와 기존 계약 보너스 정산을 확인한다."
+      ],
+      "blockedHints": [
+        "P12 출시만으로 대표 프로젝트가 완료되지 않는다.",
+        "K12 품질 계약 완료는 K08의 대체 조건이 아니다."
+      ],
+      "completion": "K08 COMPLETE 및 기존 계약 보너스 정산 사실을 인정한다. 업적은 같은 계약 보너스를 다시 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "대표 제품 트로피"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "K08의 남은 100,000단위 납품량과 실제 배분 속도로 안내한다.",
+      "successExample": "P12 100,000단위가 K08에 납품되어 계약과 보너스가 확정되면 달성한다."
+    },
+    {
+      "id": "A20",
+      "title": "큰 회사가 되다",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A20",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A20",
+        "rules/ch13_rewards_events.json#EVT-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "본편 완료 승인 카드와 함께 표시한다.",
+      "conditions": [
+        {
+          "metric": "campaignCompleted",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "GATE07 본편 완료 승인 0/1",
+      "actions": [
+        "Q26~Q29와 GATE07의 조건을 확인한다.",
+        "조건이 충족되면 무료 본편 완료 승인을 누른다."
+      ],
+      "blockedHints": [
+        "조건 충족 상태와 실제 최종 승인 완료를 구분한다.",
+        "주식·지사·IPO는 본편 완료 조건이 아니다."
+      ],
+      "completion": "GATE07 및 Q30의 본편 완료 확정 사실을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "엔딩 회고"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "본편 완료 시점과 같고 업적 때문에 시간이 추가되지 않는다.",
+      "successExample": "본편 완료 스냅샷과 campaignCompleted=true가 함께 확정되면 달성한다."
+    },
+    {
+      "id": "A21",
+      "title": "우리 회사의 얼굴",
+      "category": "achievement",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A21",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A21",
+        "rules/ch13_rewards_events.json#EVT-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "무료 장식 배치 화면에서 표시한다.",
+      "conditions": [
+        {
+          "metric": "distinctPlacedDecorationDefinitionCount",
+          "operator": ">=",
+          "target": 6,
+          "unit": "decoration_types",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "현재 실제 배치된 서로 다른 장식 / 6종",
+      "actions": [
+        "보유한 무료 장식 정의를 확인한다.",
+        "서로 다른 여섯 장식을 사무실에 실제 배치한다.",
+        "배치 적용을 저장한다."
+      ],
+      "blockedHints": [
+        "같은 화분 여섯 개는 1종이다.",
+        "소유·미리보기만으로는 실제 배치가 아니다. 기본 기능 가구나 전체 테마도 장식 6종으로 세지 않는다."
+      ],
+      "completion": "확정 배치에 서로 다른 장식 정의 6종 이상이 있는 최초 상태를 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "디자인 배지"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "무료 장식 해금과 배치 선택에 따른다. 결제는 필요 없다.",
+      "successExample": "실제 장식 정의 6종을 저장하면 달성한다. 장식 6종 소유만 하고 배치하지 않으면 미달이다."
+    },
+    {
+      "id": "A22",
+      "title": "이어지는 회사",
+      "category": "achievement",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": "A22",
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A22",
+        "rules/ch13_rewards_events.json#EVT-005",
+        "rules/ch12_meta.json#META-004",
+        "rules/ch12_meta.json#META-006"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P2 지사 기능과 본편 완료가 모두 지원될 때만 표시한다.",
+      "conditions": [
+        {
+          "metric": "completedBranchRunCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "runs",
+          "scope": "save_lineage"
+        }
+      ],
+      "progressDisplay": "완료 조건을 만족하고 정산한 지사 / 1회",
+      "actions": [
+        "지사의 세 부서 L10·대표 납품 3회·적격 순수익 10,000C를 달성한다.",
+        "예상 정산표를 확인하고 운영 정리를 승인한다."
+      ],
+      "blockedHints": [
+        "지원금 수령·지사 시작·운영 포기는 완료가 아니다.",
+        "조건만 충족한 RUNNING 상태와 SETTLED 완료 기록을 구분한다."
+      ],
+      "completion": "META의 완료 조건을 충족해 운영 정리까지 확정된 SETTLED run을 지사 완료 사실로 인정한다. 업적 보상은 정산액이나 노하우를 다시 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "지사 지도"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "첫 완료 2~4시간은 가설이며 실제 속도·경로에 따라 달라진다.",
+      "successExample": "L10 이상·BCK03 완료 3회·E10,000C 이상 지사를 정산해 SETTLED로 만들면 달성한다."
+    },
+    {
+      "id": "A23",
+      "title": "공개된 회사",
+      "category": "achievement",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": "A23",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A23",
+        "rules/ch13_rewards_events.json#EVT-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P2 자사 IPO 기능이 지원되면 선택 업적으로 표시한다.",
+      "conditions": [
+        {
+          "metric": "confirmedPlayerCompanyIssuanceCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "issuances",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "자사 첫 IPO 확정 0/1",
+      "actions": [
+        "준비조건과 신주·수수료·희석을 확인한다.",
+        "상장을 원하면 유효 견적의 첫 발행을 명시 승인한다."
+      ],
+      "blockedHints": [
+        "견적 생성·가격 보기·취소는 IPO 완료가 아니다.",
+        "발행대금은 기업 현금이고 업적 현금 보상이 아니다."
+      ],
+      "completion": "자사 첫 issuanceId의 신주·기업 현금·비용·지분이 함께 확정되면 달성한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "상장 기록판"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "상장 준비 및 자발적 발행 선택에 따른다.",
+      "successExample": "신주 250주×100C 발행이 확정되면 기업순유입 24,500C·창업자 80%와 함께 업적이 달성되며 업적 자체의 현금 보상은 0이다."
+    },
+    {
+      "id": "A24",
+      "title": "돌아온 대표",
+      "category": "achievement",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": "A24",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/achievement_parameters.json#A24",
+        "rules/ch13_rewards_events.json#EVT-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "실제 복귀가 있을 때 해당 보고서 기준으로 판정한다. 일부러 24시간 부재를 만들도록 요구하지 않는다.",
+      "conditions": [
+        {
+          "metric": "acknowledgedResumeReportWallGapMs",
+          "operator": ">=",
+          "target": 86400000,
+          "unit": "milliseconds",
+          "scope": "save_lineage"
+        },
+        {
+          "metric": "resumeReportSettlementSucceeded",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "save_lineage"
+        }
+      ],
+      "progressDisplay": "실제 부재 / 24시간 · 성공 보고 확인 0/1",
+      "actions": [
+        "부재 후 돌아왔을 때 적용시간과 버린시간을 확인한다.",
+        "성공한 복귀보고에서 보고 확인을 누른다."
+      ],
+      "blockedHints": [
+        "실제 벽시계 공백과 회사 시계에 인정된 24시간을 구분한다.",
+        "보고서 재열기·반복확인은 새 부재를 만들지 않는다."
+      ],
+      "completion": "실제 마지막 접속 후 공백>=86,400,000ms의 성공 복귀보고를 명시 확인한 사실을 인정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "환영 카드"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "저장 계보당 1회 달성·1회 보상 수령. 재열람·조건 재달성으로 추가 보상은 없다.",
+      "retention": "달성 사실은 영구 래치한다. 보상은 rewardId 집합으로 보존하고 같은 장식의 중복분을 재화로 바꾸지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "자연스러운 실제 부재가 발생했을 때만 달성한다. 캠페인에 기다림을 강요하지 않는다.",
+      "successExample": "실제 30시간 부재·회사 시계 24시간 정산 성공 뒤 보고 확인이면 달성한다. 실제 1시간 복귀는 미달이다."
+    },
+    {
+      "id": "IN-001",
+      "title": "연습 계좌부터 살펴보기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch09_investment.json#FIN-002"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "투자 안내 대화가 열리면 선택 학습 카드로 제공한다.",
+      "conditions": [
+        {
+          "metric": "learning.practiceAccountOpened",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "연습 계좌 열람 0/1",
+      "actions": [
+        "연습 계좌를 열고 연습 전용 1,000C와 본사 현금의 구분을 확인한다.",
+        "본편으로 이체할 수 없다는 안내를 확인한다."
+      ],
+      "blockedHints": [
+        "약 10분은 안내 목표일 뿐 대기 잠금이 아니다.",
+        "연습을 건너뛰어도 본편을 진행할 수 있다."
+      ],
+      "completion": "연습 계좌 열람 사실만 저장한다. 연습 초기 잔액은 기존 샌드박스 초기값이며 목표 현금 보상이 아니다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "읽기 시간만 필요하며 시장 변동을 기다릴 필요는 없다.",
+      "successExample": "회사 100C와 연습 1,000C를 서로 다른 장부로 확인하면 완료한다. 본사 현금은 변하지 않는다."
+    },
+    {
+      "id": "IN-002",
+      "title": "같은 가격 왕복의 수수료 이해하기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch09_investment.json#FIN-002",
+        "rules/ch09_investment.json#FIN-010"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "연습 또는 거래 설명 화면에서 언제든 제공한다.",
+      "conditions": [
+        {
+          "metric": "learning.samePriceRoundTripFeeExampleAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "10.10C 매수·9.90C 매도·손실 0.20C 예시 확인 0/1",
+      "actions": [
+        "1주·가격 10C의 매수대금과 1% 수수료를 계산한다.",
+        "같은 가격 매도 순대금과 왕복손실을 비교한다.",
+        "설명 예시 확인 또는 연습 거래 후 계산 확인을 선택한다."
+      ],
+      "blockedHints": [
+        "설명 예시만으로 완료할 수 있으며 실제 주식을 살 필요가 없다.",
+        "이 학습 완료는 실전 거래 업적 A09를 달성시키지 않는다."
+      ],
+      "completion": "예시 계산 확인을 기록한다. 실전 체결 이력이 아닌 학습 플래그이며 현금 보상은 0이다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "한 계산 예시를 확인하는 시간만 필요하다.",
+      "successExample": "10C1주를 10.10C에 사고 9.90C에 파는 예시의 손실 0.20C를 확인하면 실전 거래 0회여도 완료한다."
+    },
+    {
+      "id": "IN-003",
+      "title": "본업 준비금과 첫 예산 계산하기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch09_investment.json#FIN-003",
+        "rules/ch09_investment.json#FIN-004"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "첫 실전 예산 검토 전에 무료 설명으로 제공한다.",
+      "conditions": [
+        {
+          "metric": "learning.reserveAndInitialBudgetExampleAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "R 240C·가용 1260C·상한 378C·기본 제안 126C 확인",
+      "actions": [
+        "준비금은 기본 자동 순수익의 15분치임을 읽는다.",
+        "회사 1500C·기본 16C/분 예시에서 R과상한을 확인한다.",
+        "실제 회사 수치로 환산한 미리보기를 읽고 본업으로 돌아갈지 선택한다."
+      ],
+      "blockedHints": [
+        "예시 1500C를 현재 회사 현금처럼 지급하지 않는다.",
+        "학습 완료만으로 자동 입금하거나 약정 B를 만들지 않는다."
+      ],
+      "completion": "준비금과 예산 식을 확인한 학습 사실만 남긴다. 현재 회사 현금과 투자 계좌는 바뀌지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "계산 확인에는 대기시간이 없으며 실제 입금은 별도 승인이다.",
+      "successExample": "R=ceil(16×15)=240C, 가용 1260C, 최대 378C, 기본 126C의 설명을 확인하면 완료한다."
+    },
+    {
+      "id": "IN-004",
+      "title": "한 기업의 공개 실적 읽기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch10_market_world.json#VAL-002",
+        "rules/ch10_market_world.json#VAL-010"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P0는 LIFE·CLOUD·ROAD의 공개 소개와 초기 공시를 제공한다. P1은 6종으로 확장한다.",
+      "conditions": [
+        {
+          "metric": "learning.readPublicIssuerDisclosureCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "issuers",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "서로 다른 기업의 공개 공시 확인 / 1개",
+      "actions": [
+        "관심 있는 기업 한 곳의 사업과 공개 공시를 연다.",
+        "전체 재무와 1,000주 환산 재무의 단위 차이를 확인한다.",
+        "영업이익과 배당성향이 주가 상승 약속이 아님을 읽는다."
+      ],
+      "blockedHints": [
+        "초기 공시는 실제 24시간 정산 공시와 구분해 표시한다.",
+        "기업을 관찰하는 데 실제 매수나 투자 예산은 필요 없다."
+      ],
+      "completion": "한 기업의 공개 공시 확인 사실을 기록한다. A11의 6소개 조건과 별도이며 한 개 읽음으로 A11을 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "초기 공시도 읽을 수 있어 실제 24시간 공시를 기다릴 필요는 없다.",
+      "successExample": "LIFE의 1,000주 환산 초기 매출 4800C·이익 800C와 전체규모 차이를 확인하면 완료한다."
+    },
+    {
+      "id": "IN-005",
+      "title": "실전 예산을 맡길지 직접 결정하기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch09_investment.json#FIN-002",
+        "rules/ch09_investment.json#FIN-004",
+        "rules/ch09_investment.json#FIN-005"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "사무실>=2 및 본업 총매출>=1500C로 실전 메뉴가 열리면 표시한다.",
+      "conditions": [
+        {
+          "metric": "officeStage",
+          "operator": ">=",
+          "target": 2,
+          "unit": "stage",
+          "scope": "main_company"
+        },
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 150000,
+          "unit": "minor_C",
+          "scope": "main_company"
+        },
+        {
+          "metric": "learning.budgetChoiceDisposition",
+          "operator": "in",
+          "target": [
+            "approved",
+            "declined"
+          ],
+          "unit": "choice",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "예산 승인 또는 본업 유지 선택 0/1",
+      "actions": [
+        "최신 회사 현금·준비금·첫 약정 상한을 확인한다.",
+        "원하면 허용 범위 안의 B를 명시 승인한다.",
+        "원하지 않으면 나중에 하기/본업 유지를 명시 선택한다."
+      ],
+      "blockedHints": [
+        "회사현금<=R이면 예산을 0으로 안내하고 보조 투자금을 주지 않는다.",
+        "승인 뒤 24시간 추가 입금은 금지되고 같은 B 자동 갱신은 입금 0이다."
+      ],
+      "completion": "승인과 보류 선택을 모두 동등한 학습 완료로 기록한다. 승인한 경우 실제 입금은 기존 약정 규칙의 내부 이동이며 목표 보상이 아니다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "메뉴가 해금된 뒤 선택 시간만 필요하다. 거래를 강요하지 않는다.",
+      "successExample": "회사 1500C·R 240C에서 B 300C를 승인하거나 본업 유지를 선택해도 이 목표는 완료한다. 보류 선택이면 계좌 입금 0이다."
+    },
+    {
+      "id": "IN-006",
+      "title": "원할 때 첫 실전 매수 확정하기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "investment_account",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch09_investment.json#FIN-006",
+        "rules/ch11_orders.json#ORD-002",
+        "rules/ch11_orders.json#ORD-003"
+      ],
+      "prerequisiteGoalIds": [
+        "IN-005"
+      ],
+      "activation": "실전 투자를 선택한 이용자에게만 선택 목표로 권한다.",
+      "conditions": [
+        {
+          "metric": "confirmedRealBuyFillCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "fills",
+          "scope": "investment_account"
+        }
+      ],
+      "progressDisplay": "실전 매수 체결 / 1회",
+      "actions": [
+        "최종 시세·정수 수량·수수료 포함 총비용·40% 원가 한도를 확인한다.",
+        "투자할 의사가 있을 때만 유효 시세로 매수를 확정한다.",
+        "투자를 원하지 않으면 이 목표를 보류하고 IN-002 예시 학습으로 돌아간다."
+      ],
+      "blockedHints": [
+        "B 250C·10C10주는 원가 101C가 종목 상한 100C를 넘어 거절된다.",
+        "시세가 바뀌면 거래·수수료 0으로 다시 확인한다. 예시 읽음은 실제 매수가 아니다."
+      ],
+      "completion": "실전의 양수 수량 매수 체결만 기록한다. 이 카드의 현금·수수료 지원은 0이고, 미달성 상태로도 본편을 완주할 수 있다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "사용자가 자발적으로 거래할 때만 진행한다. 오를 종목을 맞히는 목표가 아니다.",
+      "successExample": "B 300C에서 LIFE10C1주가 실제 체결되면 완료한다. 매수 미리보기 또는 연습 매수는 미달이다."
+    },
+    {
+      "id": "IN-007",
+      "title": "매도와 평균 원가 제거 확인하기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "investment_account",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch09_investment.json#FIN-008",
+        "rules/ch11_orders.json#ORD-003"
+      ],
+      "prerequisiteGoalIds": [
+        "IN-006"
+      ],
+      "activation": "실전 매수를 선택한 경우의 후속 선택 목표다.",
+      "conditions": [
+        {
+          "metric": "confirmedRealSellFillCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "fills",
+          "scope": "investment_account"
+        }
+      ],
+      "progressDisplay": "실전 매도 체결 / 1회",
+      "actions": [
+        "자유 주식과 매도 예약 수량을 구분한다.",
+        "원하면 1주 이상을 매도하고 순대금·제거 원가·확정손익을 확인한다.",
+        "매도를 원하지 않으면 보류하고 원가 계산 예시를 읽는다."
+      ],
+      "blockedHints": [
+        "평가이익은 회사 채용비가 아니며 실제 매도 후 자유현금 출금이 필요하다.",
+        "손실 거래도 절차 완료로 인정한다. 학습 읽음만으로 실제 매도나 A09를 인정하지 않는다."
+      ],
+      "completion": "양수 수량 실전 매도 체결을 기록한다. 같은 종목 매수 이후 매도라면 원래 A09 조건도 별도로 판정하되 보상을 중복 생성하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "본인의 보유·거래 결정에 따른다. 목표 때문에 가격 상승이나 특정 수익률을 기다리지 않는다.",
+      "successExample": "LIFE1주를 실제 매수한 뒤 1주 매도하면 완료한다. 매도 예약 등록만 하면 미달이다."
+    },
+    {
+      "id": "IN-008",
+      "title": "지정가 예약·취소·만료 절차 배우기",
+      "category": "optional",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch11_orders.json#ORD-004",
+        "rules/ch11_orders.json#ORD-005",
+        "rules/ch11_orders.json#ORD-009"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P1 지정가 설명을 열면 실제 계좌 없이도 제공한다.",
+      "conditions": [
+        {
+          "metric": "learning.limitReservationCancelExpiryExampleAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "최대 8건·16/48/96tick·잔여만 취소 예시 확인",
+      "actions": [
+        "매수는 현금·매도는 주식을 예약한다는 차이를 읽는다.",
+        "부분 체결 뒤 잔여 취소와 만료 tick 우선순위를 예시로 확인한다.",
+        "설명 확인을 저장한다. 실제 주문 등록은 별도 선택이다."
+      ],
+      "blockedHints": [
+        "설명 예시는 실제 지정가를 자동 등록하지 않는다.",
+        "이미 체결한 부분은 취소해도 되돌리지 않으며 등록 자체는 A09 거래가 아니다."
+      ],
+      "completion": "지정가 절차의 학습 플래그만 기록한다. 실제 예약·주식·수수료 변화는 0이다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "예시 설명 확인 시간만 필요하며 16tick을 실제 기다리지 않는다.",
+      "successExample": "10주 중 4주 체결 뒤 취소하면 4주는 남고 6주 예약만 해제된다는 예시를 확인하면 완료한다."
+    },
+    {
+      "id": "IN-009",
+      "title": "배당과 배당락을 함께 이해하기",
+      "category": "optional",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch10_market_world.json#VAL-008",
+        "rules/ch10_market_world.json#VAL-009",
+        "rules/ch09_investment.json#FIN-010"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "P1 배당 설명에서 보유 없이도 제공한다.",
+      "conditions": [
+        {
+          "metric": "learning.dividendExDividendExampleAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "10주×0.20C와 가격 10→9.80C 예시 확인",
+      "actions": [
+        "직전 close의 보유로 권리가 정해짐을 확인한다.",
+        "현금배당 2C와 평가액 2C 감소를 함께 비교한다.",
+        "적자·여유현금 부족·하한 조건이면 실제 배당 0일 수 있음을 읽는다."
+      ],
+      "blockedHints": [
+        "배당성향은 실제 지급 약속이나 주가 수익 보장이 아니다.",
+        "이 학습은 실제 양수 배당 수령 업적 A10을 대신하지 않는다."
+      ],
+      "completion": "배당·배당락 설명 확인만 저장한다. 주식 매수나 현금 배당은 발생하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "예시 학습에는 24시간 공시 대기가 필요 없다.",
+      "successExample": "10주 배당 2C와 10→9.80C 배당락으로 현금+평가합계가 유지됨을 확인하면 완료한다."
+    },
+    {
+      "id": "IN-010",
+      "title": "투자 복귀 보고를 읽고 본업으로 돌아가기",
+      "category": "optional",
+      "release": "P0",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch10_market_world.json#VAL-011",
+        "rules/ch09_investment.json#FIN-009"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "실제 복귀 투자보고 또는 같은 항목의 설명 예시에서 제공한다.",
+      "conditions": [
+        {
+          "metric": "learning.investmentReportAcknowledgementRoute",
+          "operator": "in",
+          "target": [
+            "actual_report",
+            "worked_example"
+          ],
+          "unit": "route",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "체결·수수료·예약·성과·적용시간 확인 0/1",
+      "actions": [
+        "P0 보고서의 실제 체결·수수료·시세 원장을 확인한다. P1에서는 미체결·부분·만료도 구분한다.",
+        "내부 입출금과 수익을 구분하고 인정시간/버린시간을 읽는다.",
+        "실제보고 또는 예시보고 확인 후 본업 목표로 돌아간다."
+      ],
+      "blockedHints": [
+        "거래 0건·계좌 미사용 보고도 유효한 정보다.",
+        "예시보고 확인은 실제 부재 24시간 업적 A24나 실제 거래 A09를 달성시키지 않는다."
+      ],
+      "completion": "실제 또는 예시 보고 학습 확인을 저장한다. 과거 가격에 새 주문을 삽입하거나 보고서 확인으로 현금을 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "학습·절차 목표의 완료 표시는 저장 계보당 1회다. 다시 읽거나 절차를 반복해도 추가 보상은 없다.",
+      "retention": "학습 확인과 실제 경제 사건을 따로 저장한다. 목표 표시를 지워도 회사·계좌 원장을 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "실제 보고가 있으면 즉시 확인할 수 있고, 없으면 예시를 읽어 완료한다.",
+      "successExample": "실제 30시간 부재/24시간 적용/6시간 폐기 예시와 투자 원장 요약을 읽으면 실제 부재가 없어도 이 학습목표는 완료한다."
+    },
+    {
+      "id": "EV01",
+      "title": "골목 박람회에서 병목을 함께 해결하기",
+      "category": "event",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "event_run:EV01",
+      "originalEntityId": "EV01",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "rules/ch13_rewards_events.json#EVT-006",
+        "rules/ch13_rewards_events.json#EVT-008",
+        "rules/ch13_rewards_events.json#EVT-009"
+      ],
+      "prerequisiteGoalIds": [
+        "Q05"
+      ],
+      "activation": "Act02 이상에서 상시 아카이브에 열린다. 실제 달력 마감은 없다.",
+      "conditions": [
+        {
+          "metric": "sandbox.minimumDepartmentCapacity",
+          "operator": ">=",
+          "target": 4,
+          "unit": "work_per_minute",
+          "scope": "event_run:EV01"
+        },
+        {
+          "metric": "comparisonSeen",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "event_run:EV01"
+        },
+        {
+          "metric": "finalLayoutSaved",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "event_run:EV01"
+        }
+      ],
+      "progressDisplay": "최소처리량 / 4 · 효과 비교 확인 · 최종배치 저장",
+      "actions": [
+        "초기 9W와 [영업 4,개발 2,납품 3]을 확인한다.",
+        "개발을 2회·납품을 1회 올려 [4,4,4]로 만든다.",
+        "15분 예시 30W→60W를 비교한다.",
+        "최종 배치를 저장하고 기존 간판·장면 수령권을 받는다."
+      ],
+      "blockedHints": [
+        "1회 비용 3W·부서 증가상한+2다. 잘못 배분했으면 무료 초기화한다.",
+        "15분 예시는 실제 시간 진행이나 회사 현금이 아니다."
+      ],
+      "completion": "세 조건을 최신 상태로 검사해 COMPLETED와 결과 스냅샷을 저장한다. 보상 수령 후 ARCHIVED가 된다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "골목 박람회 간판",
+          "EV01 완료 장면1편"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "무료 재시작·반복 완료 가능. rewardId별 첫 1회만 외형/장면 권리를 지급하고 반복현금 0·중복외형 0이다.",
+      "retention": "중단·회사로 돌아가기는 PAUSED로 진행을 보존한다. 재시작은 새 run 초기값으로 돌아가되 기존 외형·최고기록은 유지한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "선택·비교·저장으로 완료하며 실제 15분 대기는 없다. 체험 소요시간은 미측정이다.",
+      "successExample": "개발+2·납품+1로 [4,4,4], 남은 0W를 만든 뒤 비교 카드 확인과 최종 저장까지 하면 완료한다."
+    },
+    {
+      "id": "EV02",
+      "title": "고객 약속 연구실에서 목적별 제품 고르기",
+      "category": "event",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "event_run:EV02",
+      "originalEntityId": "EV02",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "rules/ch13_rewards_events.json#EVT-006",
+        "rules/ch13_rewards_events.json#EVT-010",
+        "rules/ch13_rewards_events.json#EVT-011"
+      ],
+      "prerequisiteGoalIds": [
+        "Q10"
+      ],
+      "activation": "Act03 이상에서 상시 아카이브에 열린다. 세 제품은 본업 제품과 다른 체험 ID다.",
+      "conditions": [
+        {
+          "metric": "comparisonSeen",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "event_run:EV02"
+        },
+        {
+          "metric": "goalSuccessIds",
+          "operator": "contains",
+          "target": "EV02-02",
+          "unit": "event_goal_id",
+          "scope": "event_run:EV02"
+        },
+        {
+          "metric": "goalSuccessIds",
+          "operator": "contains",
+          "target": "EV02-03",
+          "unit": "event_goal_id",
+          "scope": "event_run:EV02"
+        },
+        {
+          "metric": "finalRecordSaved",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "event_run:EV02"
+        }
+      ],
+      "progressDisplay": "A/B/C 비교 · 결과우선-C 적용 · 건수우선-A 적용 · 기록저장",
+      "actions": [
+        "용량 6W/분의 A/B/C 완료량과 순결과를 비교한다.",
+        "순결과>=25점/분 목표에 C를 실제 적용한다.",
+        "완료량>=5건/분 목표에 A를 실제 적용한다.",
+        "두 성공 기록과 비교표 확인 후 연구실 기록을 저장한다."
+      ],
+      "blockedHints": [
+        "C는 25.2점/분·2건/분, A는 24점/분·6건/분이다. 같은 제품이 두 목표의 정답일 필요는 없다.",
+        "미리보기만 열면 실제 목표 적용 성공으로 세지 않는다. 잘못 선택해도 무료 재선택할 수 있다."
+      ],
+      "completion": "비교 확인·두 목표의 실제 적용 성공·최종 저장 네 사실을 검사하여 COMPLETED로 확정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "고객 메모 벽장식",
+          "EV02 완료 장면1편"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "목표 순서는 자유이며 성공 기록을 1회씩 저장한다. 반복 run의 외형/장면 권리는 추가 지급하지 않는다.",
+      "retention": "중단해도 비교와 성공 기록을 보존한다. 다른 목표 선택은 이미 성공한 목표를 취소하지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "목표별 무료 재선택과 비교시간만 필요하고 본업 생산대기는 없다.",
+      "successExample": "비교표를 보고 C로 25.2>=25, A로 6>=5를 각각 실제 적용한 뒤 기록을 저장하면 완료한다. B의 21.6점/분·3건/분은 두 목표에 모두 미달이다."
+    },
+    {
+      "id": "EV03",
+      "title": "팀의 작은 이사에서 다른 배치까지 비교하기",
+      "category": "event",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "event_run:EV03",
+      "originalEntityId": "EV03",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "rules/ch13_rewards_events.json#EVT-006",
+        "rules/ch13_rewards_events.json#EVT-012",
+        "rules/ch13_rewards_events.json#EVT-013"
+      ],
+      "prerequisiteGoalIds": [
+        "Q15"
+      ],
+      "activation": "Act04 이상에서 상시 아카이브에 열린다. 회사 직원이나 급여를 바꾸지 않는 체험이다.",
+      "conditions": [
+        {
+          "metric": "sandbox.minimumDepartmentCapacity",
+          "operator": ">=",
+          "target": 6,
+          "unit": "work_per_minute",
+          "scope": "event_run:EV03"
+        },
+        {
+          "metric": "validDifferentFullLayoutComparisonSeen",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "event_run:EV03"
+        },
+        {
+          "metric": "finalLayoutSaved",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "event_run:EV03"
+        }
+      ],
+      "progressDisplay": "최소처리량 / 6 · 다른전체 배치 비교 · 최종배치 저장",
+      "actions": [
+        "기본 [3,3,3]과 길잡이·만들기·이어주기 카드를 확인한다.",
+        "각 카드를 전문 부서인 영업·개발·납품에 하나씩 놓아 [6,6,6]을 만든다.",
+        "현재와 다른 유효한 전체 배치의 비교 미리보기를 1회 연다.",
+        "원하는 최종 배치로 돌아와 저장한다."
+      ],
+      "blockedHints": [
+        "비교 대안은 3카드가 서로 다른 3부서에 1개씩 있어야 하며, 누락·중복은 비교로 세지 않는다.",
+        "점유 부서로 이동하면 승인된 교환을 적용한다. 대안이 현재보다 더 좋을 필요는 없다."
+      ],
+      "completion": "현재 최소 처리량 6 이상·유효 대안 비교·최종 저장의 세 조건으로 COMPLETED와 결과를 저장한다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "함께자리 사진액자",
+          "EV03 완료 장면1편"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "무료 교환·재선택·재시작을 허용하며 저장 계보당 외형/장면은 1회만 지급한다.",
+      "retention": "진행 중단은 PAUSED로 보존한다. 재시작해도 획득 외형과 결과 기록은 삭제하지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "배치·비교·저장에 필요한 선택 시간만 들며 직원 XP나 현실 날짜를 기다리지 않는다.",
+      "successExample": "전문 배치 [6,6,6]을 확정하고 다른 유효한 전체 배치를 비교한 뒤, 전문 배치로 최종 저장하면 완료한다."
+    },
+    {
+      "id": "LG-001",
+      "title": "첫 회사의 완주 회고 살펴보기",
+      "category": "optional",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-001",
+        "rules/ch08_campaign.json#STG-013"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE07"
+      ],
+      "activation": "본편 완료가 확정되면 열린다. P2 확장을 하지 않아도 읽을 수 있다.",
+      "conditions": [
+        {
+          "metric": "campaignCompleted",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "main_company"
+        },
+        {
+          "metric": "learning.campaignRecollectionAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "본편 완료 · 회고 확인 0/1",
+      "actions": [
+        "완료한 회사의 첫 채용·제품·사무실·병목 기록을 연다.",
+        "회고를 읽거나 명시적으로 나중에 보기로 처리한다.",
+        "회사 계속 운영을 선택해 본사의 현재 상태로 돌아간다."
+      ],
+      "blockedHints": [
+        "엔딩 화면을 다시 열어도 완료 보상을 새로 지급하지 않는다.",
+        "투자하지 않은 회사도 본업 집중 회고를 제공한다."
+      ],
+      "completion": "완주 확정과 회고 확인을 연결해 기록한다. Q30에서 이미 받은 엔딩·기념 권리를 다시 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "완료 뒤 읽기 또는 나중에 보기 선택 시간만 필요하다.",
+      "successExample": "주식 거래 0회로 본편을 완료한 회사의 회고를 확인하면 완료한다."
+    },
+    {
+      "id": "LG-002",
+      "title": "지사에서 남는 자산과 정리되는 자산 구분하기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-002",
+        "rules/ch12_meta.json#META-005",
+        "rules/ch12_meta.json#META-006"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE07"
+      ],
+      "activation": "완주 뒤 P2 지사 안내에서 실제 지사 시작 전에 제공한다.",
+      "conditions": [
+        {
+          "metric": "learning.branchAssetBoundaryAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "본사 유지 · 지사 별도 장부 · 지원금 제외 확인 0/1",
+      "actions": [
+        "본사 현금·직원·주식·원가·주문이 유지됨을 확인한다.",
+        "지사 지원금 200C가 본사·투자 계좌로 옮겨지지 않음을 읽는다.",
+        "정산과 포기의 차이를 확인한 뒤 시작 또는 나중에 하기를 선택한다."
+      ],
+      "blockedHints": [
+        "안내를 읽는다고 지사를 자동 생성하지 않는다.",
+        "지사를 하지 않아도 본편과 본사 자유 경영은 계속된다."
+      ],
+      "completion": "지사 자산 경계의 학습 확인만 기록한다. 지원금·정산액·노하우를 생성하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "안내 확인 시간만 필요하며 지사 운영은 선택이다.",
+      "successExample": "본사 주식은 유지되고 지원금은 정산 적격 성과가 아니라는 안내를 확인하면 지사 시작 0회여도 완료한다."
+    },
+    {
+      "id": "LG-003",
+      "title": "원하는 고객 조건으로 첫 지사 시작하기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-002",
+        "rules/ch12_meta.json#META-003"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE07"
+      ],
+      "activation": "P2가 지원되고 미정산 지사 슬롯이 비어 있을 때 선택 목표로 열린다.",
+      "conditions": [
+        {
+          "metric": "createdBranchRunCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "runs",
+          "scope": "save_lineage"
+        }
+      ],
+      "progressDisplay": "첫 branchRun 생성 0/1",
+      "actions": [
+        "빠른 소액과 느린 안정 고객의 계약 조건을 비교한다.",
+        "시작을 원하면 지사 생성 범위를 확인하고 승인한다.",
+        "지사 별도 지원금 200C와 조정자 120C를 확인한다."
+      ],
+      "blockedHints": [
+        "동시에 미정산 지사는 1개다. RUNNING 지사가 있으면 새 지사를 만들지 않는다.",
+        "고객 배율은 지사 계약 목표·보너스 단가에만 작용하며 일반 생산 16C/분에 곱하지 않는다."
+      ],
+      "completion": "기존 규칙의 지사 생성 사건을 기록한다. 지원금 200C는 그 사건의 기존 외부 창업 지원금이며 목표 카드가 추가로 주는 돈이 아니다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "시작 선택 시간만 필요하고 이후 성장 시간은 별도 목표로 안내한다.",
+      "successExample": "슬롯이 비어 있는 완주 회사에서 빠른 소액 조건의 새 run이 생성되면 완료한다. 본사 자산은 그대로다."
+    },
+    {
+      "id": "LG-004",
+      "title": "지사 세 가지 완료 조건 함께 갖추기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "branch_run",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-004"
+      ],
+      "prerequisiteGoalIds": [
+        "LG-003"
+      ],
+      "activation": "첫 지사가 실제 운영 중이면 동시에 세 조건을 표시한다.",
+      "conditions": [
+        {
+          "metric": "departments.minimumLevel",
+          "operator": ">=",
+          "target": 10,
+          "unit": "level",
+          "scope": "branch_run"
+        },
+        {
+          "metric": "completedRepresentativeBck03Count",
+          "operator": ">=",
+          "target": 3,
+          "unit": "contracts",
+          "scope": "branch_run"
+        },
+        {
+          "metric": "eligibleNormalOperatingProfitMinor",
+          "operator": ">=",
+          "target": 1000000,
+          "unit": "minor_C",
+          "scope": "branch_run"
+        }
+      ],
+      "progressDisplay": "영업/개발/납품 L10 · 대표 계약 3회 · E10,000C",
+      "actions": [
+        "세 부서의 현재 레벨과 병목을 확인하며 각각 L10까지 성장시킨다.",
+        "P06을 출시하고 새 BCK03 완료 사건을 3회 만든다.",
+        "지원금·보너스를 제외한 정상 영업 순수익 E를 확인한다."
+      ],
+      "blockedHints": [
+        "한 부서만 높게 올리거나 지원금을 E에 더해 완료할 수 없다.",
+        "정산 가능 현금 T와 누적 적격 성과 E는 서로 다른 값이다."
+      ],
+      "completion": "세 조건을 모두 만족한 완료 준비 사실을 기록한다. 지사는 운영 정리 승인 전까지 계속 생산한다. 이 카드만으로 A22 정산 완료를 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "첫 완료 2~4시간은 기획 가설이며 실제 비용·배분·선택에 따라 달라진다.",
+      "successExample": "부서[10,10,10]·BCK03 완료 3회·E10,000C이면 준비 완료다. 실제 T가 0이어도 준비조건을 만족할 수 있다."
+    },
+    {
+      "id": "LG-005",
+      "title": "예상 정산표를 확인하고 지사 마무리하기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-005",
+        "rules/ch12_meta.json#META-006"
+      ],
+      "prerequisiteGoalIds": [
+        "LG-004"
+      ],
+      "activation": "완료 준비가 갖춰진 지사의 운영 정리 버튼과 함께 제공한다.",
+      "conditions": [
+        {
+          "metric": "settledBranchRunCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "runs",
+          "scope": "save_lineage"
+        }
+      ],
+      "progressDisplay": "조건 충족 run의 운영 정리 승인 0/1",
+      "actions": [
+        "E·비영업 지출 X·자유 현금으로 예상 T를 검토한다.",
+        "남은 지원금·보너스가 정리되는 범위를 확인한다.",
+        "원하면 운영 정리를 승인하고 SETTLED 기록을 확인한다."
+      ],
+      "blockedHints": [
+        "T=min(자유현금,max(0,E-X-기정산이전액))이며 정상 운영비를 X에서 두 번 빼지 않는다.",
+        "같은 run의 재정산은 현금이전 0·성과추가 0·노하우추가 0이다."
+      ],
+      "completion": "정산 ID·본사이전·E 누적·노하우 자격·run 종료를 원래 시스템 사건으로 함께 확정한다. 새 목표 현금 보상은 0이다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "준비 완료 후 검토와 승인 시간만 필요하다.",
+      "successExample": "지원금 200C·E10,000C·X9,300C이면 현금 900C 중 T 700C만 본사로 이전하고 200C는 정리한다."
+    },
+    {
+      "id": "LG-006",
+      "title": "지급된 노하우의 출처와 누적값 확인하기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-007"
+      ],
+      "prerequisiteGoalIds": [
+        "LG-005"
+      ],
+      "activation": "완료 지사 정산에서 노하우가 실제 지급되면 표시한다.",
+      "conditions": [
+        {
+          "metric": "paidKnowledgeTotal",
+          "operator": ">=",
+          "target": 1,
+          "unit": "knowledge_points",
+          "scope": "save_lineage"
+        },
+        {
+          "metric": "learning.knowledgeStatementAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "기지급 노하우 / 1점 · A/E 설명 확인",
+      "actions": [
+        "정산한 운영의 E와 평생 누적 A를 구분한다.",
+        "K_total=floor(sqrt(A/10,000C))와 기지급점을 확인한다.",
+        "지급 명세를 명시 확인한다."
+      ],
+      "blockedHints": [
+        "독립 A 10k/30k/50k는 총점 1/1/2다.",
+        "운영 E 10k·30k·50k를 순서대로 합산하면 A 10k·40k·90k로 총점 1/2/3이다. 투자 수익은 A에 넣지 않는다."
+      ],
+      "completion": "이미 확정된 노하우 지급과 명세 확인을 연결한다. 카드 완료가 원래 지급점수를 다시 더하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "정산 후 즉시 명세를 읽을 수 있다. 더 많은 지사를 강제로 반복할 필요는 없다.",
+      "successExample": "첫 완료 E10,000C가 A10,000C로 정산돼 1점이 지급된 뒤 명세를 확인하면 완료한다."
+    },
+    {
+      "id": "LG-007",
+      "title": "노하우 한 점을 원하는 트랙에 배치하기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "save_lineage",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-007",
+        "rules/ch12_meta.json#META-008"
+      ],
+      "prerequisiteGoalIds": [
+        "LG-006"
+      ],
+      "activation": "기지급 미사용 노하우가 있을 때 선택 배치 목표로 표시한다.",
+      "conditions": [
+        {
+          "metric": "allocatedKnowledgePointCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "knowledge_points",
+          "scope": "save_lineage"
+        }
+      ],
+      "progressDisplay": "현재 배치 노하우 / 1점",
+      "actions": [
+        "표준 프로세스의 1점+2% 처리량과 구매 경험의 1점-1%p를 비교한다.",
+        "원하는 트랙에 보유점수 범위 안에서 배치를 승인한다.",
+        "효과가 이후 생산 또는 다음 부서 구매에만 적용되는지 확인한다."
+      ],
+      "blockedHints": [
+        "각 트랙 최대 10점이며 처리량+20%·부서가격-10% 상한이다.",
+        "기존점수 감소를 포함한 재배치는 회사 시계 24시간 쿨다운을 적용하고 과거 지출을 환불하지 않는다."
+      ],
+      "completion": "원래 노하우 배치 사건의 실제 효과를 기록한다. 목표는 점수·현금·배율을 추가 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "첫 배치는 즉시 무료다. 이후 재배치 가능시각을 별도로 표시한다.",
+      "successExample": "보유 1점을 표준 프로세스에 배치하면 기존 규칙의 처리량+2%가 이후 구간에 적용되고 이 목표가 완료한다."
+    },
+    {
+      "id": "LG-008",
+      "title": "상장 전에 기업 공시와 준비조건 확인하기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-009"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE07"
+      ],
+      "activation": "완주 뒤 IPO 안내에서 현재 조건을 볼 수 있다. 실제 발행은 별도 선택이다.",
+      "conditions": [
+        {
+          "metric": "campaignCompleted",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "main_company"
+        },
+        {
+          "metric": "officeStage",
+          "operator": ">=",
+          "target": 6,
+          "unit": "stage",
+          "scope": "main_company"
+        },
+        {
+          "metric": "consecutiveProfitableCompanyPeriods",
+          "operator": ">=",
+          "target": 2,
+          "unit": "periods",
+          "scope": "main_company"
+        },
+        {
+          "metric": "companyCashMinor",
+          "operator": ">=",
+          "target": "reserveMinor",
+          "unit": "minor_C",
+          "scope": "main_company"
+        },
+        {
+          "metric": "ipoDisclosureTutorialComplete",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "완주 · OFF06 · 영업흑자 2주기 · 현금>=R · 튜토리얼",
+      "actions": [
+        "최근 본업 24시간 공시 두 개의 실제 영업이익을 확인한다.",
+        "회사 현금과 현재 15분 준비금을 비교한다.",
+        "신주대금은 기업에 귀속되고 창업자 지분은 희석된다는 설명을 확인한다."
+      ],
+      "blockedHints": [
+        "투자 수익·지사 완료·보유주식 평가액은 상장 준비 조건의 대체가 아니다.",
+        "준비 완료 표시 후 현금이 변하면 발행 확정 시 최신 조건을 다시 검사한다."
+      ],
+      "completion": "기존 상장 준비조건 충족 사실을 기록한다. 여기서는 신주·발행비용·기업대금을 생성하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "이전 공시가 이미 충족되면 즉시 확인한다. 아니면 96tick=24시간 회사 시계의 공시 조건에 따른다.",
+      "successExample": "완주·OFF06·최근 2기간 본업 영업이익>0·기업현금>=R·튜토리얼 완료이면 준비가 갖춰진다."
+    },
+    {
+      "id": "LG-009",
+      "title": "원할 때 첫 신주 발행을 확정하기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "main_company",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-009",
+        "rules/ch12_meta.json#META-010"
+      ],
+      "prerequisiteGoalIds": [
+        "LG-008"
+      ],
+      "activation": "상장 준비조건이 현재도 유효한 회사에 선택 목표로 표시한다.",
+      "conditions": [
+        {
+          "metric": "confirmedPlayerCompanyIssuanceCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "issuances",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "첫 IPO 발행 확정 0/1",
+      "actions": [
+        "유효 견적과 1~250주 신주 수량,2% 발행비용을 검토한다.",
+        "기존 1000주 창업자 지분이 발행 뒤 80% 이상인지 확인한다.",
+        "상장을 원할 때만 발행을 승인하고 기업현금·신주·지분 원장을 확인한다."
+      ],
+      "blockedHints": [
+        "견적 재열기로 NPC 수요계수를 다시 뽑지 않는다.",
+        "미지원 기능·만료 견적·취소는 발행이나 수수료를 발생시키지 않는다. 상장을 안 해도 본편은 완료 상태다."
+      ],
+      "completion": "발행 ID 하나의 원자 확정 사실을 기록한다. 총대금-2% 비용의 기업 순유입은 원래 IPO 자금이며 목표 보너스가 아니다. 개인 현금은 늘지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "유효 준비조건에서 자발적 승인 시간만 필요하다.",
+      "successExample": "100C 검산가격으로 250주를 발행하면 기업+24,500C·창업자 80%·개인+0C다. 이는 실제 모든 회사의 고정가격이 아니다."
+    },
+    {
+      "id": "LG-010",
+      "title": "상장 후 첫 공시와 현금 귀속 읽기",
+      "category": "optional",
+      "release": "P2",
+      "mandatoryForCampaign": false,
+      "scope": "learning",
+      "originalEntityId": null,
+      "basis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch12_meta.json#META-011",
+        "rules/ch12_meta.json#META-012"
+      ],
+      "prerequisiteGoalIds": [
+        "LG-009"
+      ],
+      "activation": "상장 뒤 처음 확정된 기업 공시가 있으면 제공한다.",
+      "conditions": [
+        {
+          "metric": "postIpoCompanyDisclosureCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "disclosures",
+          "scope": "main_company"
+        },
+        {
+          "metric": "learning.postIpoDisclosureAcknowledged",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "learning"
+        }
+      ],
+      "progressDisplay": "상장 후 확정 공시 / 1개 · 귀속 확인",
+      "actions": [
+        "기업 매출·영업이익·현금·조달 사용·총발행·창업자 지분을 확인한다.",
+        "이익유보 0%와 배당 10%의 차이를 읽는다.",
+        "기업현금과 창업자 개인현금을 별도 장부로 확인한다."
+      ],
+      "blockedHints": [
+        "실제 양수 배당을 받는 것이 이 학습목표의 조건은 아니다.",
+        "주식 평가·매매·배당·내부이체를 본업 영업이익에 넣지 않는다."
+      ],
+      "completion": "상장 후 실제 공시와 귀속 설명 확인을 기록한다. 배당 정책 선택이나 실제 지급을 자동 실행하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "이 목표의 진행 표시는 저장 계보당 1회 완료로 남긴다. 시스템 행동의 반복 가능 여부는 원래 지사·노하우·IPO 규칙을 따른다.",
+      "retention": "본사·투자 자산과 기존 완료 기록을 보존한다. 목표 완료 표시가 경제 사건을 재실행하는 지급 키가 되지 않게 한다.",
+      "nextGoalIds": [],
+      "estimatedTime": "다음 글로벌 96tick 공시 이후 확인한다. IPO 직전 이미 끝난 공시는 상장 후 공시가 아니다.",
+      "successExample": "상장 뒤 첫 공시에 총 1250주·창업자 1000주/80%와 기업 현금을 확인하면 배당 0C여도 완료한다."
+    },
+    {
+      "id": "EN-E01",
+      "title": "작은 약속을 빠르게",
+      "category": "identity",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "campaign_completion_snapshot",
+      "originalEntityId": "E01",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/ch03_campaign.json#3.12",
+        "rules/ch08_campaign.json#STG-013"
+      ],
+      "prerequisiteGoalIds": [
+        "Q29",
+        "GATE07"
+      ],
+      "activation": "Q29에서 세 정체성을 동등한 대안으로 제시한다. 한 본편 완료 스냅샷에서는 선택한 한 정체성만 실제 완료 목표다.",
+      "conditions": [
+        {
+          "metric": "completionSnapshot.endingStyleChoice",
+          "operator": "==",
+          "target": "E01",
+          "unit": "ending_id",
+          "scope": "campaign_completion_snapshot"
+        },
+        {
+          "metric": "campaignCompleted",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "연결과 속도의 회사 · 선택 엔딩 완료 0/1",
+      "actions": [
+        "세 정체성의 회고 표현을 비교한다.",
+        "Q29에서 이 정체성을 명시 선택한다.",
+        "본편 완료 후 선택 엔딩과 회고를 확인한다."
+      ],
+      "blockedHints": [
+        "속도 선호를 이전에 고르지 않아도 이 정체성을 선택할 수 있다.",
+        "세 개 모두를 한 회사에서 실제 선택·완료할 필요는 없다. 다른 결말의 기록관 열람은 선택 엔딩을 덮어쓰지 않는다."
+      ],
+      "completion": "선택 엔딩의 본편 완료 스냅샷을 기록한다. Q30에서 생성한 기존 엔딩 외형·회고 권리만 연결하고 중복 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "배송 리듬 간판",
+          "고객 일정 회고"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "선택 엔딩은 완료 스냅샷당 하나다. 다른 엔딩은 기록관에서 열람할 수 있지만 새 선택 완료나 경제 보상으로 세지 않는다.",
+      "retention": "완료 회사와 선택 정체성 기록을 보존한다. 비선택 대안은 미달성 벌점·필수 수집률에 포함하지 않는다.",
+      "nextGoalIds": [
+        "LG-001"
+      ],
+      "estimatedTime": "본편 완료 승인 뒤 연출·회고 확인 시간만 필요하다. 결제·주식·지사 대기는 없다.",
+      "successExample": "Q29에서 E01를 저장한 회사가 GATE07 본편 완료를 확정하면 이 정체성의 목표가 완료한다. 나머지 두 정체성은 선택하지 않은 대안이다."
+    },
+    {
+      "id": "EN-E02",
+      "title": "오래 써도 좋은 것",
+      "category": "identity",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "campaign_completion_snapshot",
+      "originalEntityId": "E02",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/ch03_campaign.json#3.12",
+        "rules/ch08_campaign.json#STG-013"
+      ],
+      "prerequisiteGoalIds": [
+        "Q29",
+        "GATE07"
+      ],
+      "activation": "Q29에서 세 정체성을 동등한 대안으로 제시한다. 한 본편 완료 스냅샷에서는 선택한 한 정체성만 실제 완료 목표다.",
+      "conditions": [
+        {
+          "metric": "completionSnapshot.endingStyleChoice",
+          "operator": "==",
+          "target": "E02",
+          "unit": "ending_id",
+          "scope": "campaign_completion_snapshot"
+        },
+        {
+          "metric": "campaignCompleted",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "완성도와 개선의 회사 · 선택 엔딩 완료 0/1",
+      "actions": [
+        "세 정체성의 회고 표현을 비교한다.",
+        "Q29에서 이 정체성을 명시 선택한다.",
+        "본편 완료 후 선택 엔딩과 회고를 확인한다."
+      ],
+      "blockedHints": [
+        "품질 연구를 전부 수집하거나 품질 계약 K12를 완료해야만 선택하는 엔딩이 아니다.",
+        "세 개 모두를 한 회사에서 실제 선택·완료할 필요는 없다. 다른 결말의 기록관 열람은 선택 엔딩을 덮어쓰지 않는다."
+      ],
+      "completion": "선택 엔딩의 본편 완료 스냅샷을 기록한다. Q30에서 생성한 기존 엔딩 외형·회고 권리만 연결하고 중복 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "대표작 전시 테마",
+          "제품 회고"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "선택 엔딩은 완료 스냅샷당 하나다. 다른 엔딩은 기록관에서 열람할 수 있지만 새 선택 완료나 경제 보상으로 세지 않는다.",
+      "retention": "완료 회사와 선택 정체성 기록을 보존한다. 비선택 대안은 미달성 벌점·필수 수집률에 포함하지 않는다.",
+      "nextGoalIds": [
+        "LG-001"
+      ],
+      "estimatedTime": "본편 완료 승인 뒤 연출·회고 확인 시간만 필요하다. 결제·주식·지사 대기는 없다.",
+      "successExample": "Q29에서 E02를 저장한 회사가 GATE07 본편 완료를 확정하면 이 정체성의 목표가 완료한다. 나머지 두 정체성은 선택하지 않은 대안이다."
+    },
+    {
+      "id": "EN-E03",
+      "title": "함께 커지는 자리",
+      "category": "identity",
+      "release": "P1",
+      "mandatoryForCampaign": false,
+      "scope": "campaign_completion_snapshot",
+      "originalEntityId": "E03",
+      "basis": "기존 목표 유지",
+      "sourceRefs": [
+        "design/ch03_campaign.json#3.12",
+        "rules/ch08_campaign.json#STG-013"
+      ],
+      "prerequisiteGoalIds": [
+        "Q29",
+        "GATE07"
+      ],
+      "activation": "Q29에서 세 정체성을 동등한 대안으로 제시한다. 한 본편 완료 스냅샷에서는 선택한 한 정체성만 실제 완료 목표다.",
+      "conditions": [
+        {
+          "metric": "completionSnapshot.endingStyleChoice",
+          "operator": "==",
+          "target": "E03",
+          "unit": "ending_id",
+          "scope": "campaign_completion_snapshot"
+        },
+        {
+          "metric": "campaignCompleted",
+          "operator": "==",
+          "target": true,
+          "unit": "bool",
+          "scope": "main_company"
+        }
+      ],
+      "progressDisplay": "배움과 관계의 회사 · 선택 엔딩 완료 0/1",
+      "actions": [
+        "세 정체성의 회고 표현을 비교한다.",
+        "Q29에서 이 정체성을 명시 선택한다.",
+        "본편 완료 후 선택 엔딩과 회고를 확인한다."
+      ],
+      "blockedHints": [
+        "직원 12명 전원·모든 일화·관계 업적을 수집해야만 선택하는 엔딩이 아니다.",
+        "세 개 모두를 한 회사에서 실제 선택·완료할 필요는 없다. 다른 결말의 기록관 열람은 선택 엔딩을 덮어쓰지 않는다."
+      ],
+      "completion": "선택 엔딩의 본편 완료 스냅샷을 기록한다. Q30에서 생성한 기존 엔딩 외형·회고 권리만 연결하고 중복 지급하지 않는다.",
+      "reward": {
+        "cashMinor": 0,
+        "items": [
+          "팀 사진 벽",
+          "성장 일화 회고"
+        ],
+        "economicEffect": 0
+      },
+      "repeatPolicy": "선택 엔딩은 완료 스냅샷당 하나다. 다른 엔딩은 기록관에서 열람할 수 있지만 새 선택 완료나 경제 보상으로 세지 않는다.",
+      "retention": "완료 회사와 선택 정체성 기록을 보존한다. 비선택 대안은 미달성 벌점·필수 수집률에 포함하지 않는다.",
+      "nextGoalIds": [
+        "LG-001"
+      ],
+      "estimatedTime": "본편 완료 승인 뒤 연출·회고 확인 시간만 필요하다. 결제·주식·지사 대기는 없다.",
+      "successExample": "Q29에서 E03를 저장한 회사가 GATE07 본편 완료를 확정하면 이 정체성의 목표가 완료한다. 나머지 두 정체성은 선택하지 않은 대안이다."
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "achievements": [
+    {
+      "id": "A01",
+      "name": "첫 자동 출근",
+      "condition": "B00 채용 완료",
+      "reward": "책상 명패",
+      "economic_effect": 0
+    },
+    {
+      "id": "A02",
+      "name": "회사 첫 수익",
+      "condition": "영업매출 250C",
+      "reward": "첫 매출 포스터",
+      "economic_effect": 0
+    },
+    {
+      "id": "A03",
+      "name": "균형의 시작",
+      "condition": "세 부서 L5",
+      "reward": "균형 배지",
+      "economic_effect": 0
+    },
+    {
+      "id": "A04",
+      "name": "창문이 생겼다",
+      "condition": "OFF02 확장",
+      "reward": "창가 식물",
+      "economic_effect": 0
+    },
+    {
+      "id": "A05",
+      "name": "우리 팀",
+      "condition": "부서 직원 3명 채용",
+      "reward": "팀 사진",
+      "economic_effect": 0
+    },
+    {
+      "id": "A06",
+      "name": "하나를 끝까지",
+      "condition": "한 제품 누적 1,000단위 납품",
+      "reward": "제품 전시대",
+      "economic_effect": 0
+    },
+    {
+      "id": "A07",
+      "name": "운영 연구자",
+      "condition": "연구 4개 완료",
+      "reward": "연구 노트",
+      "economic_effect": 0
+    },
+    {
+      "id": "A08",
+      "name": "회사 첫 지름길",
+      "condition": "업그레이드 예약 1회 완료",
+      "reward": "자동화 배지",
+      "economic_effect": 0
+    },
+    {
+      "id": "A09",
+      "name": "알고 한 첫 거래",
+      "condition": "실전 매수·매도 한 쌍 완료",
+      "reward": "투자 기록판",
+      "economic_effect": 0
+    },
+    {
+      "id": "A10",
+      "name": "기다린 소식",
+      "condition": "배당 1회 수령",
+      "reward": "배당 메모",
+      "economic_effect": 0
+    },
+    {
+      "id": "A11",
+      "name": "세 산업의 관찰자",
+      "condition": "6종목 소개 모두 확인",
+      "reward": "산업 지도",
+      "economic_effect": 0
+    },
+    {
+      "id": "A12",
+      "name": "분산 기록",
+      "condition": "3종목 동시 보유",
+      "reward": "포트폴리오 배지",
+      "economic_effect": 0
+    },
+    {
+      "id": "A13",
+      "name": "넓어진 회사",
+      "condition": "OFF04 확장",
+      "reward": "강변 액자",
+      "economic_effect": 0
+    },
+    {
+      "id": "A14",
+      "name": "정리된 일",
+      "condition": "계약 10개 서로 다른 ID 완료",
+      "reward": "프로젝트 벽",
+      "economic_effect": 0
+    },
+    {
+      "id": "A15",
+      "name": "직원들의 성장",
+      "condition": "12명 중 6명 L3",
+      "reward": "교육 배지",
+      "economic_effect": 0
+    },
+    {
+      "id": "A16",
+      "name": "회사의 지식",
+      "condition": "RE10 완료",
+      "reward": "지식 트리 액자",
+      "economic_effect": 0
+    },
+    {
+      "id": "A17",
+      "name": "여섯 번째 주소",
+      "condition": "OFF06 확장",
+      "reward": "타워 모형",
+      "economic_effect": 0
+    },
+    {
+      "id": "A18",
+      "name": "대표의 결정",
+      "condition": "운영 원칙 1개 선택",
+      "reward": "경영 원칙 명패",
+      "economic_effect": 0
+    },
+    {
+      "id": "A19",
+      "name": "대표 제품",
+      "condition": "P12 대표 프로젝트 완료",
+      "reward": "대표 제품 트로피",
+      "economic_effect": 0
+    },
+    {
+      "id": "A20",
+      "name": "큰 회사가 되다",
+      "condition": "GATE07 본편 완료",
+      "reward": "엔딩 회고",
+      "economic_effect": 0
+    },
+    {
+      "id": "A21",
+      "name": "우리 회사의 얼굴",
+      "condition": "장식 6종 배치",
+      "reward": "디자인 배지",
+      "economic_effect": 0
+    },
+    {
+      "id": "A22",
+      "name": "이어지는 회사",
+      "condition": "선택 지사 1회 완료",
+      "reward": "지사 지도",
+      "economic_effect": 0
+    },
+    {
+      "id": "A23",
+      "name": "공개된 회사",
+      "condition": "자사 IPO 1회 완료",
+      "reward": "상장 기록판",
+      "economic_effect": 0
+    },
+    {
+      "id": "A24",
+      "name": "돌아온 대표",
+      "condition": "24시간 이상 부재 후 보고서 확인",
+      "reward": "환영 카드",
+      "economic_effect": 0
+    }
+  ]
+}

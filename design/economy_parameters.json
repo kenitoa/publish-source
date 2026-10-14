@@ -1,0 +1,869 @@
+{
+  "schemaVersion": "company-idle-economy-plan-1",
+  "status": "proposed_not_playtested",
+  "researchBasis": [
+    "research/ch03_mechanics.json",
+    "research/ch05_company.json",
+    "research/ch08_priorities.json"
+  ],
+  "currency": {
+    "symbol": "C",
+    "minorUnitsPerC": 100,
+    "ledgerIntegerOnly": true,
+    "realMoneyConvertible": false,
+    "debtAllowed": false
+  },
+  "time": {
+    "companySettlementQuantumMs": 1000,
+    "offlineCapMs": 86400000,
+    "onlineAndOfflineRateEqual": true,
+    "personalTimelineSharedWithMarket": true,
+    "productionRemainderPersisted": true
+  },
+  "startingState": {
+    "cashMinor": 20000,
+    "onboardingGrantMinor": 4000,
+    "grantCountsTowardLifetimeGross": false,
+    "departmentLevels": {
+      "sales": 1,
+      "development": 1,
+      "delivery": 1
+    },
+    "productId": "P01",
+    "beforeCoordinatorWorkPerMinute": 1,
+    "automationCoordinator": {
+      "id": "B00",
+      "name": "서하늘",
+      "costMinor": 12000,
+      "allDepartmentsAutomated": true,
+      "capacityBonusBps": 0
+    }
+  },
+  "departments": [
+    {
+      "id": "sales",
+      "name": "영업",
+      "baseCapacityMicroWorkPerMinute": 6000000,
+      "baseUpgradeCostMinor": 3500
+    },
+    {
+      "id": "development",
+      "name": "개발",
+      "baseCapacityMicroWorkPerMinute": 4000000,
+      "baseUpgradeCostMinor": 3000
+    },
+    {
+      "id": "delivery",
+      "name": "납품",
+      "baseCapacityMicroWorkPerMinute": 5000000,
+      "baseUpgradeCostMinor": 3200
+    }
+  ],
+  "departmentUpgrade": {
+    "minLevel": 1,
+    "maxLevel": 50,
+    "costGrowthNumerator": 124,
+    "costGrowthDenominator": 100,
+    "costFormula": "ceil(baseCostMinor * 124^(currentLevel-1) / 100^(currentLevel-1))",
+    "capacityGrowthNumerator": 112,
+    "capacityGrowthDenominator": 100,
+    "capacityFormula": "floor(baseCapacityMicroWorkPerMinute * 112^(level-1) / 100^(level-1) * milestoneMultiplier)",
+    "milestones": [
+      {
+        "level": 5,
+        "numerator": 3,
+        "denominator": 2
+      },
+      {
+        "level": 10,
+        "numerator": 2,
+        "denominator": 1
+      },
+      {
+        "level": 20,
+        "numerator": 2,
+        "denominator": 1
+      },
+      {
+        "level": 30,
+        "numerator": 2,
+        "denominator": 1
+      },
+      {
+        "level": 40,
+        "numerator": 2,
+        "denominator": 1
+      },
+      {
+        "level": 50,
+        "numerator": 2,
+        "denominator": 1
+      }
+    ],
+    "milestoneMultipliersCumulative": true
+  },
+  "production": {
+    "portfolioSharesTotalBps": 10000,
+    "maxActiveProducts": 3,
+    "portfolioSlotUnlockStages": [
+      1,
+      3,
+      5
+    ],
+    "quantityFormula": "min(departmentEffectiveMicroWorkPerMinute * productShareBps / 10000 / productDepartmentWork)",
+    "operatingCostBps": 2000,
+    "baseNetMarginBps": 8000,
+    "operatingCostIncludesSalary": true,
+    "salaryChargedAgain": false,
+    "capacityStaffBonusCapBps": 6000,
+    "namedSynergyBonusCapBps": 2000,
+    "capacityResearchBonusCapBps": 3000,
+    "capacityPolicyBonusCapBps": 2000,
+    "demandNormalBps": 10000,
+    "demandFloorBps": 9000,
+    "demandCeilingBps": 11000,
+    "grossFormula": "floor(productQuantityMicro * priceMinor * demandBps / (1000000 * 10000)) with persisted remainder",
+    "netFormula": "grossMinor - operatingCostMinor",
+    "costFormula": "floor(accumulatedGrossMinor * 2000 / 10000) difference from previously charged cumulative operating cost",
+    "lifetimeGrossIncludes": [
+      "production_sale"
+    ],
+    "lifetimeGrossExcludes": [
+      "tutorial_grant",
+      "contract_completion_bonus",
+      "stock_sale_proceeds",
+      "dividend",
+      "wallet_transfer",
+      "refund"
+    ],
+    "capacityPolicyBonusType": "optional_temporary_focus",
+    "capacityBonusFormula": "levelCapacity * (1+min(staff,0.60)) * (1+min(research,0.30)) * (1+min(namedSynergy,0.20)) * (1+min(temporaryFocus,0.20))",
+    "maxPermanentMultiplier": "2.496",
+    "maxIncludingFocusMultiplier": "2.9952"
+  },
+  "gates": [
+    {
+      "id": "GATE02",
+      "nextStage": 2,
+      "name": "창문 있는 사무실",
+      "lifetimeProductionGrossMinor": 25000,
+      "minimumEveryDepartmentLevel": 2,
+      "officeFeeMinor": 8000,
+      "newDepartmentLevelCap": 10
+    },
+    {
+      "id": "GATE03",
+      "nextStage": 3,
+      "name": "골목 본사",
+      "lifetimeProductionGrossMinor": 150000,
+      "minimumEveryDepartmentLevel": 5,
+      "officeFeeMinor": 40000,
+      "newDepartmentLevelCap": 20,
+      "realExchangeEligibleByThisGate": true
+    },
+    {
+      "id": "GATE04",
+      "nextStage": 4,
+      "name": "강변 캠퍼스",
+      "lifetimeProductionGrossMinor": 6000000,
+      "minimumEveryDepartmentLevel": 10,
+      "officeFeeMinor": 600000,
+      "newDepartmentLevelCap": 30
+    },
+    {
+      "id": "GATE05",
+      "nextStage": 5,
+      "name": "도시혁신센터",
+      "lifetimeProductionGrossMinor": 300000000,
+      "minimumEveryDepartmentLevel": 20,
+      "officeFeeMinor": 10000000,
+      "newDepartmentLevelCap": 40
+    },
+    {
+      "id": "GATE06",
+      "nextStage": 6,
+      "name": "연결의 타워",
+      "lifetimeProductionGrossMinor": 9000000000,
+      "minimumEveryDepartmentLevel": 30,
+      "officeFeeMinor": 200000000,
+      "newDepartmentLevelCap": 50
+    },
+    {
+      "id": "GATE07",
+      "nextStage": null,
+      "name": "대표 회사 완주",
+      "lifetimeProductionGrossMinor": 500000000000,
+      "minimumEveryDepartmentLevel": 40,
+      "requiredCompletedContractId": "K08",
+      "requiredProductId": "P12",
+      "officeFeeMinor": 0,
+      "requiresStocksOrIPO": false
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "name": "모퉁이 공유오피스",
+      "levelCap": 5
+    },
+    {
+      "stage": 2,
+      "name": "창문 있는 사무실",
+      "levelCap": 10
+    },
+    {
+      "stage": 3,
+      "name": "골목 본사",
+      "levelCap": 20
+    },
+    {
+      "stage": 4,
+      "name": "강변 캠퍼스",
+      "levelCap": 30
+    },
+    {
+      "stage": 5,
+      "name": "도시혁신센터",
+      "levelCap": 40
+    },
+    {
+      "stage": 6,
+      "name": "연결의 타워",
+      "levelCap": 50
+    }
+  ],
+  "investingBudget": {
+    "reserveMinutes": 15,
+    "reserveFormula": "ceil(15 * netBaseAutoMinorPerMinute excluding demand/news, timed boosts, contracts and stocks)",
+    "maxNewTransferOfUnreservedCashBps": 3000,
+    "transferCycleSeconds": 86400,
+    "manualConfirmationRequired": true,
+    "withdrawUnreservedInvestmentCashAllowed": true,
+    "autoTransferEnabledByDefault": false,
+    "budgetLockedForCycle": true,
+    "additionalDepositWithinCycleAllowed": false,
+    "nextCycleRequiresApproval": false,
+    "budgetChangeRequiresApproval": true,
+    "unchangedBudgetNextCycleNoAdditionalDeposit": true,
+    "initialDepositOnlyFormula": "floor(max(companyCash-reserve,0)*0.30)",
+    "renewalBudgetFormulaSource": "design/market_parameters.json"
+  },
+  "staff": {
+    "departmentRoles": 12,
+    "coordinatorSeparate": true,
+    "totalNamedPeople": 13,
+    "activeSlotsPerDepartment": 2,
+    "mentorSlotsPerDepartment": 2,
+    "activeSlotUnlockStages": [
+      1,
+      3
+    ],
+    "mentorSlotUnlockStages": [
+      4,
+      5
+    ],
+    "mentorContributionBps": 5000,
+    "xpPerCompletedOperatingMinute": 1,
+    "rankThresholdXp": [
+      0,
+      60,
+      240,
+      720,
+      2160
+    ],
+    "rankCapacityBonusBps": [
+      0,
+      200,
+      400,
+      600,
+      800
+    ],
+    "xpForClicking": 0,
+    "offlineXpSameAsOnline": true,
+    "roles": [
+      {
+        "id": "S01",
+        "name": "민서",
+        "role": "영업담당",
+        "department": "sales",
+        "unlockStage": 1,
+        "hireCostMinor": 20000,
+        "baseCapacityBonusBps": 1000
+      },
+      {
+        "id": "S02",
+        "name": "유나",
+        "role": "시장분석가",
+        "department": "sales",
+        "unlockStage": 2,
+        "hireCostMinor": 80000,
+        "baseCapacityBonusBps": 1200
+      },
+      {
+        "id": "S03",
+        "name": "건우",
+        "role": "B2B매니저",
+        "department": "sales",
+        "unlockStage": 3,
+        "hireCostMinor": 1000000,
+        "baseCapacityBonusBps": 1400
+      },
+      {
+        "id": "S04",
+        "name": "세진",
+        "role": "파트너디렉터",
+        "department": "sales",
+        "unlockStage": 5,
+        "hireCostMinor": 25000000,
+        "baseCapacityBonusBps": 1800
+      },
+      {
+        "id": "D01",
+        "name": "도현",
+        "role": "개발담당",
+        "department": "development",
+        "unlockStage": 1,
+        "hireCostMinor": 22000,
+        "baseCapacityBonusBps": 1200
+      },
+      {
+        "id": "D02",
+        "name": "서윤",
+        "role": "서비스기획자",
+        "department": "development",
+        "unlockStage": 2,
+        "hireCostMinor": 90000,
+        "baseCapacityBonusBps": 1000
+      },
+      {
+        "id": "D03",
+        "name": "하린",
+        "role": "품질리드",
+        "department": "development",
+        "unlockStage": 3,
+        "hireCostMinor": 1200000,
+        "baseCapacityBonusBps": 1400,
+        "qualityScoreWhenActive": 5
+      },
+      {
+        "id": "D04",
+        "name": "태오",
+        "role": "플랫폼리드",
+        "department": "development",
+        "unlockStage": 5,
+        "hireCostMinor": 30000000,
+        "baseCapacityBonusBps": 1800
+      },
+      {
+        "id": "O01",
+        "name": "수빈",
+        "role": "납품담당",
+        "department": "delivery",
+        "unlockStage": 1,
+        "hireCostMinor": 18000,
+        "baseCapacityBonusBps": 1000
+      },
+      {
+        "id": "O02",
+        "name": "지수",
+        "role": "고객지원담당",
+        "department": "delivery",
+        "unlockStage": 2,
+        "hireCostMinor": 70000,
+        "baseCapacityBonusBps": 1200
+      },
+      {
+        "id": "O03",
+        "name": "은재",
+        "role": "운영매니저",
+        "department": "delivery",
+        "unlockStage": 3,
+        "hireCostMinor": 900000,
+        "baseCapacityBonusBps": 1400
+      },
+      {
+        "id": "O04",
+        "name": "우진",
+        "role": "운영실장",
+        "department": "delivery",
+        "unlockStage": 5,
+        "hireCostMinor": 20000000,
+        "baseCapacityBonusBps": 1800
+      }
+    ],
+    "synergies": [
+      {
+        "id": "SY01",
+        "name": "첫 약속",
+        "requiresActive": [
+          "S01",
+          "D01"
+        ],
+        "capacityBonusBps": {
+          "sales": 1000,
+          "development": 1000
+        }
+      },
+      {
+        "id": "SY02",
+        "name": "끝까지 책임",
+        "requiresActive": [
+          "D03",
+          "O02"
+        ],
+        "capacityBonusBps": {
+          "development": 1000,
+          "delivery": 1000
+        }
+      },
+      {
+        "id": "SY03",
+        "name": "고객의 다음 날",
+        "requiresActive": [
+          "S02",
+          "O03"
+        ],
+        "capacityBonusBps": {
+          "sales": 1000,
+          "delivery": 1000
+        }
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "P01",
+      "name": "상점 자료 정리",
+      "unlockStage": 1,
+      "developmentFeeMinor": 0,
+      "priceMinor": 500,
+      "work": {
+        "sales": 1,
+        "development": 1,
+        "delivery": 1
+      },
+      "specialty": "balanced",
+      "developmentDurationSeconds": 0,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P02",
+      "name": "동네 홍보 배너",
+      "unlockStage": 2,
+      "developmentFeeMinor": 15000,
+      "priceMinor": 1400,
+      "work": {
+        "sales": 2,
+        "development": 3,
+        "delivery": 1
+      },
+      "specialty": "development",
+      "developmentDurationSeconds": 90,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P03",
+      "name": "예약 안내 서비스",
+      "unlockStage": 2,
+      "developmentFeeMinor": 18000,
+      "priceMinor": 1100,
+      "work": {
+        "sales": 3,
+        "development": 2,
+        "delivery": 2
+      },
+      "specialty": "sales",
+      "developmentDurationSeconds": 120,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P04",
+      "name": "작은 매장 운영 앱",
+      "unlockStage": 3,
+      "developmentFeeMinor": 150000,
+      "priceMinor": 5400,
+      "work": {
+        "sales": 7,
+        "development": 12,
+        "delivery": 4
+      },
+      "specialty": "development",
+      "developmentDurationSeconds": 300,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P05",
+      "name": "고객 교육 패키지",
+      "unlockStage": 3,
+      "developmentFeeMinor": 120000,
+      "priceMinor": 5200,
+      "work": {
+        "sales": 8,
+        "development": 4,
+        "delivery": 12
+      },
+      "specialty": "delivery",
+      "developmentDurationSeconds": 300,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P06",
+      "name": "지역 브랜드 사이트",
+      "unlockStage": 3,
+      "developmentFeeMinor": 160000,
+      "priceMinor": 4500,
+      "work": {
+        "sales": 9,
+        "development": 9,
+        "delivery": 9
+      },
+      "specialty": "balanced",
+      "developmentDurationSeconds": 360,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P07",
+      "name": "지역 예약 플랫폼",
+      "unlockStage": 4,
+      "developmentFeeMinor": 1200000,
+      "priceMinor": 11600,
+      "work": {
+        "sales": 18,
+        "development": 25,
+        "delivery": 12
+      },
+      "specialty": "development",
+      "developmentDurationSeconds": 900,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P08",
+      "name": "배송 관리 솔루션",
+      "unlockStage": 4,
+      "developmentFeeMinor": 1000000,
+      "priceMinor": 14200,
+      "work": {
+        "sales": 24,
+        "development": 16,
+        "delivery": 32
+      },
+      "specialty": "delivery",
+      "developmentDurationSeconds": 900,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P09",
+      "name": "지역 데이터 보고서",
+      "unlockStage": 4,
+      "developmentFeeMinor": 1400000,
+      "priceMinor": 22400,
+      "work": {
+        "sales": 36,
+        "development": 48,
+        "delivery": 18
+      },
+      "specialty": "development",
+      "developmentDurationSeconds": 1200,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P10",
+      "name": "도시 에너지 최적화",
+      "unlockStage": 5,
+      "developmentFeeMinor": 25000000,
+      "priceMinor": 35600,
+      "work": {
+        "sales": 60,
+        "development": 40,
+        "delivery": 80
+      },
+      "specialty": "delivery",
+      "developmentDurationSeconds": 1800,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P11",
+      "name": "기업 연결 API",
+      "unlockStage": 5,
+      "developmentFeeMinor": 30000000,
+      "priceMinor": 46000,
+      "work": {
+        "sales": 80,
+        "development": 96,
+        "delivery": 64
+      },
+      "specialty": "development",
+      "developmentDurationSeconds": 2400,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": []
+    },
+    {
+      "id": "P12",
+      "name": "모두의 업무 플랫폼",
+      "unlockStage": 6,
+      "developmentFeeMinor": 500000000,
+      "priceMinor": 100000,
+      "work": {
+        "sales": 200,
+        "development": 200,
+        "delivery": 200
+      },
+      "specialty": "balanced",
+      "flagship": true,
+      "developmentDurationSeconds": 3600,
+      "developmentDoesNotDivertSellingCapacity": true,
+      "baseNetMarginBps": 8000,
+      "prerequisiteResearchIds": [
+        "RE12"
+      ]
+    }
+  ],
+  "contracts": {
+    "totalCampaignContracts": 12,
+    "maxActiveContracts": 3,
+    "onePerMode": true,
+    "completionBonusShareOfTargetGrossBps": 2000,
+    "deadlineRealSeconds": null,
+    "oneTimePerSaveLineage": true,
+    "progressPreservedOnCancel": true,
+    "sameProductUnitCanCreditOnlyOneContract": true,
+    "completionClaimAutomatic": true,
+    "offlineProgressAllowed": true,
+    "definitions": [
+      {
+        "id": "K01",
+        "mode": "short",
+        "unlockStage": 1,
+        "productId": "P01",
+        "targetQuantityMicro": 50000000,
+        "completionBonusMinor": 5000,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K02",
+        "mode": "short",
+        "unlockStage": 2,
+        "productId": "P02",
+        "targetQuantityMicro": 80000000,
+        "completionBonusMinor": 22400,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K03",
+        "mode": "short",
+        "unlockStage": 3,
+        "productId": "P05",
+        "targetQuantityMicro": 60000000,
+        "completionBonusMinor": 62400,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K04",
+        "mode": "short",
+        "unlockStage": 4,
+        "productId": "P08",
+        "targetQuantityMicro": 200000000,
+        "completionBonusMinor": 568000,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K05",
+        "mode": "long",
+        "unlockStage": 4,
+        "productId": "P07",
+        "targetQuantityMicro": 300000000,
+        "completionBonusMinor": 696000,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K06",
+        "mode": "long",
+        "unlockStage": 5,
+        "productId": "P11",
+        "targetQuantityMicro": 1000000000,
+        "completionBonusMinor": 9200000,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K07",
+        "mode": "long",
+        "unlockStage": 5,
+        "productId": "P10",
+        "targetQuantityMicro": 2000000000,
+        "completionBonusMinor": 14240000,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K08",
+        "mode": "long",
+        "unlockStage": 6,
+        "productId": "P12",
+        "targetQuantityMicro": 100000000000,
+        "completionBonusMinor": 2000000000,
+        "minimumQualityScore": null
+      },
+      {
+        "id": "K09",
+        "mode": "quality",
+        "unlockStage": 2,
+        "productId": "P03",
+        "targetQuantityMicro": 100000000,
+        "completionBonusMinor": 22000,
+        "minimumQualityScore": 60
+      },
+      {
+        "id": "K10",
+        "mode": "quality",
+        "unlockStage": 3,
+        "productId": "P04",
+        "targetQuantityMicro": 200000000,
+        "completionBonusMinor": 216000,
+        "minimumQualityScore": 70
+      },
+      {
+        "id": "K11",
+        "mode": "quality",
+        "unlockStage": 5,
+        "productId": "P09",
+        "targetQuantityMicro": 1000000000,
+        "completionBonusMinor": 4480000,
+        "minimumQualityScore": 80
+      },
+      {
+        "id": "K12",
+        "mode": "quality",
+        "unlockStage": 6,
+        "productId": "P12",
+        "targetQuantityMicro": 100000000000,
+        "completionBonusMinor": 2000000000,
+        "minimumQualityScore": 85
+      }
+    ],
+    "qualityScore": {
+      "base": 50,
+      "researchAdditions": {
+        "RE03": 10,
+        "RE06": 10,
+        "RE10": 10,
+        "RE12": 10
+      },
+      "activeStaffAdditions": {
+        "D03": 5
+      },
+      "max": 95,
+      "affectsPriceOrMargin": false
+    },
+    "mainCampaignRequiredIds": [
+      "K08"
+    ]
+  },
+  "baselineSimulation": {
+    "method": "Continuous-rate floating-point exploratory model; not the integer-ledger implementation or a playtest",
+    "excludedEffects": [
+      "staff",
+      "research",
+      "contracts",
+      "news",
+      "product changes",
+      "portfolio",
+      "manual actions",
+      "offline absences longer than 24h"
+    ],
+    "startingCashAfterCoordinatorMinor": 12000,
+    "buyPolicy": "Buy the available department with lowest absolute capacity, buy up to stage cap before waiting, apply affordable office gate when its conditions are met",
+    "gateMinutes": {
+      "GATE02": 18.7,
+      "GATE03": 52.3,
+      "GATE04": 149.1,
+      "GATE05": 651.9,
+      "GATE06": 2833.5,
+      "GATE07": 22654.5
+    },
+    "finishEquivalentContinuousDays": 15.73,
+    "finishLevels": [
+      50,
+      50,
+      50
+    ],
+    "GATE07ContractRequirementNotSimulated": true,
+    "alternativeFirstOffice": {
+      "policy": "Stop at every department L2 and save the 80C office fee",
+      "grossPerMinuteC": 22.4,
+      "gross250EquivalentMinutes": 11.16
+    },
+    "calendarPromise": false
+  },
+  "marketAccess": {
+    "practiceTutorialAroundMinutes": 10,
+    "realExchangeMinimumStage": 2,
+    "realExchangeLifetimeProductionGrossMinor": 150000,
+    "minimumApprovedBudgetMinor": "1",
+    "budgetMinimumSource": "design/ch08_market.json",
+    "tradeAffordabilityAlsoRequires": "freeInvestmentCash, fee-inclusive 40% issuer cost cap and total B cap"
+  },
+  "productDevelopment": {
+    "activeJobs": 1,
+    "queuedJobs": 2,
+    "queueFundsReserved": false,
+    "costChargedAtJobStart": true,
+    "startedJobCancelable": false,
+    "queuedJobCancelable": true,
+    "queueRetriesOnSettledCashSufficient": true
+  },
+  "researchCapacityBonusesBps": {
+    "RE02": {
+      "sales": 500
+    },
+    "RE03": {
+      "development": 500
+    },
+    "RE04": {
+      "delivery": 500
+    },
+    "RE06": {
+      "sales": 500,
+      "development": 500,
+      "delivery": 500
+    },
+    "RE07": {
+      "sales": 500
+    },
+    "RE08": {
+      "development": 500
+    },
+    "RE09": {
+      "delivery": 500
+    },
+    "RE10": {
+      "sales": 1000,
+      "development": 1000,
+      "delivery": 1000
+    },
+    "RE12": {
+      "sales": 500,
+      "development": 500,
+      "delivery": 500
+    }
+  }
+}

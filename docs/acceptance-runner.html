@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회사키우기 수용 평가 기록</title>
+<style>
+  body{margin:0;background:#f5f7fb;color:#152334;font:16px/1.6 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px}h1{font-size:26px}section{padding:20px;background:white;border:1px solid #ccd6e3;border-radius:12px;margin:20px 0}label{display:block;margin:10px 0}input,select,textarea,button{font:inherit;padding:9px;border:1px solid #657386;border-radius:6px;max-width:100%;box-sizing:border-box}input,select,textarea{display:block;width:100%}button{background:#14395e;color:white;cursor:pointer;margin:5px 8px 5px 0}button:focus-visible,input:focus-visible{outline:3px solid #d57b00;outline-offset:3px}table{width:100%;border-collapse:collapse}th,td{padding:8px;text-align:left;border-bottom:1px solid #ccd6e3}.scroll{overflow:auto}.notice{font-weight:600;color:#7f3719}.row{display:flex;gap:16px;flex-wrap:wrap}.row>label{flex:1;min-width:220px}#status{min-height:30px}
+</style>
+<main>
+  <h1>회사키우기 수용 평가 기록</h1>
+  <p>실제 기기·초보 관찰·7일 자연 플레이의 기록을 만드는 로컬 도구입니다. 네트워크 전송과 자동 분석을 하지 않습니다. 기록은 JSON 파일로 직접 내려받습니다.</p>
+  <p class="notice">회사 이름, 이메일, 전화번호, 기기 일련번호는 기록하지 마세요. 이 양식을 만든 것만으로 실기기 검증이 완료되지는 않습니다.</p>
+  <form id="session">
+    <section>
+      <h2>검증 환경</h2>
+      <div class="row">
+        <label>익명 세션 ID<input name="sessionId" required maxlength="60" placeholder="participant-01"></label>
+        <label>빌드 ID<input name="build" required pattern="[a-f0-9]{16}" placeholder="16자리 빌드 ID"></label>
+      </div>
+      <div class="row">
+        <label>검증 종류<select name="kind"><option value="physical-device">실제 물리 기기</option><option value="beginner-observation">초보 관찰</option><option value="natural-play">자연 시간 플레이</option><option value="browser-emulation">브라우저 에뮬레이션</option></select></label>
+        <label>기기 종류<input name="device" required maxlength="100" placeholder="Android 보급형 / iPhone / Windows PC"></label>
+      </div>
+      <div class="row"><label>OS와 버전<input name="os" required maxlength="100"></label><label>브라우저와 버전<input name="browser" required maxlength="100"></label></div>
+      <label>사이트 주소·로컬 포트 (선택)<input name="origin" maxlength="250" placeholder="로그인·개인 정보가 있는 URL을 넣지 마세요."></label>
+      <label>네트워크·설치 조건<textarea name="conditions" rows="2" maxlength="500" placeholder="Wi-Fi, 실제 오프라인, 설치 PWA, 확대 200% 등"></textarea></label>
+      <label><input id="consent" type="checkbox" style="display:inline;width:auto" required> 참가자가 관찰과 익명 로컬 기록에 동의했습니다.</label>
+    </section>
+    <section>
+      <h2>과제 관찰</h2>
+      <p>설명을 먼저 하지 않고 과제를 시작합니다. 완료·중단을 선택하면 실제 경과 시간을 기록합니다. 결과나 사람의 평가를 자동으로 추측하지 않습니다.</p>
+      <label>과제<select id="task"><option>첫 수입 행동 발견</option><option>첫 지원금과 코디 고용</option><option>제품 생산과 목표 보상 수령</option><option>투자 계좌 이체와 주문</option><option>예약·확정·취소 설명</option><option>JSON 백업과 다른 주소 복원</option><option>두 탭과 소유권 이전</option><option>5분 백그라운드 복귀</option><option>30분 잠자기 복귀</option><option>실제 24시간 복귀</option><option>오프라인 준비와 새 실행</option><option>업데이트와 기존 회사 보존</option><option>키보드·스크린리더·음향</option></select></label>
+      <div class="row"><label>도움 요청 횟수<input id="help" type="number" min="0" max="100" value="0"></label><label>설명 조회 횟수<input id="explanations" type="number" min="0" max="100" value="0"></label></div>
+      <label>관찰·막힌 이유<textarea id="taskNotes" rows="3" maxlength="1500"></textarea></label>
+      <button type="button" id="start">과제 시작</button><button type="button" id="complete" disabled>완료 기록</button><button type="button" id="blocked" disabled>중단 기록</button>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div class="scroll"><table><thead><tr><th>과제</th><th>결과</th><th>경과 초</th><th>도움 / 설명</th></tr></thead><tbody id="events"></tbody></table></div>
+    </section>
+    <section>
+      <h2>성능·자연 플레이·평가</h2>
+      <p>실제로 측정한 값만 입력합니다. 빈 값은 미측정으로 남습니다. 시간 가속으로 진행한 7일은 자연 플레이로 기입하지 마세요.</p>
+      <div class="row"><label>초기 상호작용까지 초<input name="firstInteractiveSeconds" type="number" min="0" step="0.001"></label><label>명령 응답 p95 (ms)<input name="commandP95Ms" type="number" min="0" step="0.1"></label></div>
+      <div class="row"><label>24시간 복귀 처리 초<input name="offlineReturnSeconds" type="number" min="0" step="0.001"></label><label>50ms 초과 작업 수<input name="longTasks" type="number" min="0"></label></div>
+      <label>측정 방법과 최대 장시간 작업<textarea name="performanceNotes" maxlength="1000" rows="2" placeholder="실제 기기·개발자 도구·반복 횟수를 포함하세요."></textarea></label>
+      <div class="scroll"><table><thead><tr><th>자연 일차</th><th>접속</th><th>분</th><th>대기 피로 1~5</th><th>재접속 의도 1~5</th></tr></thead><tbody id="days"></tbody></table></div>
+      <label>마지막 의미 있는 선택·다음 목표·이탈 이유<textarea name="feedback" maxlength="2000" rows="4"></textarea></label>
+      <label>판정<select name="decision"><option value="unreviewed">아직 판정하지 않음</option><option value="pass">해당 환경 수용</option><option value="blocked">결함으로 해당 환경 보류</option><option value="needs-improvement">기능 동작, 수용 개선 필요</option></select></label>
+      <button type="submit">익명 기록 JSON 다운로드</button>
+      <p>페이지를 닫으면 입력 기록이 사라집니다. 참가자 원본 회사 백업은 별도로 보관하세요.</p>
+    </section>
+  </form>
+</main>
+<script>
+  const form=document.getElementById('session'),events=[],status=document.getElementById('status');let active=null;
+  const numeric=id=>Number(document.getElementById(id).value);
+  for(let day=1;day<=7;day++){
+    const row=document.createElement('tr'),cell=document.createElement('th');cell.textContent=day;row.append(cell);
+    for(const key of ['visited','minutes','fatigue','returnIntent']){
+      const td=document.createElement('td'),input=document.createElement('input');input.name=`day${day}-${key}`;input.type=key==='visited'?'checkbox':'number';input.min=key==='minutes'?'0':'1';if(key!=='visited'&&key!=='minutes')input.max='5';input.setAttribute('aria-label',`${day}일 ${key}`);td.append(input);row.append(td);
+    }document.getElementById('days').append(row);
+  }
+  document.getElementById('start').onclick=()=>{active={task:document.getElementById('task').value,startedAt:new Date().toISOString(),clock:performance.now()};document.getElementById('complete').disabled=false;document.getElementById('blocked').disabled=false;document.getElementById('start').disabled=true;status.textContent=active.task+' 관찰을 시작했습니다.';};
+  function finish(result){if(!active)return;const event={task:active.task,startedAt:active.startedAt,finishedAt:new Date().toISOString(),elapsedSeconds:Math.round((performance.now()-active.clock)/10)/100,result,helpRequests:numeric('help'),explanationViews:numeric('explanations'),notes:document.getElementById('taskNotes').value};events.push(event);const tr=document.createElement('tr');for(const value of [event.task,result,event.elapsedSeconds,`${event.helpRequests} / ${event.explanationViews}`]){const td=document.createElement('td');td.textContent=value;tr.append(td);}document.getElementById('events').append(tr);active=null;document.getElementById('complete').disabled=true;document.getElementById('blocked').disabled=true;document.getElementById('start').disabled=false;status.textContent='과제 결과를 기록했습니다.';}
+  document.getElementById('complete').onclick=()=>finish('completed');document.getElementById('blocked').onclick=()=>finish('blocked');
+  form.onsubmit=event=>{event.preventDefault();if(active){status.textContent='진행 중인 과제를 완료하거나 중단한 다음 내보내세요.';return;}if(!form.reportValidity())return;const data={};for(const [key,value]of new FormData(form)){if(!key.startsWith('day'))data[key]=value;}const days=[];for(let day=1;day<=7;day++){const value={day,visited:form.elements[`day${day}-visited`].checked};for(const key of ['minutes','fatigue','returnIntent']){const input=form.elements[`day${day}-${key}`];value[key]=input.value===''?null:Number(input.value);}days.push(value);}const report={schema:1,createdAt:new Date().toISOString(),evidence:'human-entered-observation',consentConfirmed:true,environment:data,tasks:events,naturalDays:days};const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='company-idle-acceptance-'+data.sessionId.replace(/[^a-z0-9_-]/gi,'_')+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='로컬 기록을 내려받았습니다. 개인정보가 없는지 확인해 주세요.';};
+</script>
+</html>

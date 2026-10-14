@@ -1,0 +1,7 @@
+# Preserve exact catalog, asset and Windows launcher bytes across checkouts.
+*.json -text
+*.webp -text
+*.png -text
+*.pdf -text
+*.ps1 -text
+*.cmd -text

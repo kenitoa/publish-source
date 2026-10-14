@@ -1,0 +1,65 @@
+{
+  "status": "planning_content_and_arithmetic_checked_not_gameplay_tested",
+  "chapters": [
+    3,
+    10,
+    11,
+    12
+  ],
+  "campaign": {
+    "acts": 6,
+    "mainQuests": 30,
+    "stockRequiredMainQuests": 0,
+    "introGrantC": 40,
+    "otherMainQuestCashC": 0
+  },
+  "screens": 10,
+  "narrative": {
+    "keyScenes": 6,
+    "endingFlavors": 3,
+    "defaultFounder": "지안",
+    "coordinator": "B00 서하늘"
+  },
+  "projects": {
+    "count": 3,
+    "firstBalance": [
+      4,
+      4,
+      4
+    ],
+    "comparisonNetPerMinute": [
+      "24.0",
+      "21.6",
+      "25.2"
+    ],
+    "thirdBalance": [
+      6,
+      6,
+      6
+    ],
+    "mainCurrencyAndMarketTransfers": 0
+  },
+  "tutorial": {
+    "nominalCashAfterCoordinatorC": 120,
+    "nominalCashAfterFirstThreeDepartmentPurchasesC": 23,
+    "initialNetPerMinuteC": 16,
+    "firstDevelopmentUpgradeCostC": 30,
+    "netAfterFirstDevelopmentUpgradeC": "17.92",
+    "elapsedProductionIncomeExtra": true
+  },
+  "validation": [
+    "All authored tables at most 4 columns and 6 rows",
+    "Quest IDs Q01-Q30 present exactly once in quest tables",
+    "No stock objective in main quest predicate",
+    "Tutorial nominal cash remains nonnegative",
+    "Three project arithmetic examples checked with Decimal"
+  ],
+  "unverified": [
+    "Actual game implementation",
+    "Device and keyboard accessibility",
+    "Campaign timing and enjoyment",
+    "Game economy integer-ledger behavior",
+    "Cosmetic demand and prices",
+    "Launch policy and commerce integration"
+  ]
+}

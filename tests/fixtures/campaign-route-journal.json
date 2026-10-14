@@ -1,0 +1,2413 @@
+[
+  {
+    "sequence": 1,
+    "atSeconds": 1,
+    "intent": {
+      "type": "read_story",
+      "payload": {
+        "sceneId": "STORY01",
+        "disposition": "read"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 2,
+    "atSeconds": 2,
+    "intent": {
+      "type": "confirm_name",
+      "payload": {
+        "name": "함께 남긴 약속"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 3,
+    "atSeconds": 3,
+    "intent": {
+      "type": "hire_coordinator"
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 4,
+    "atSeconds": 4,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 2
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 5,
+    "atSeconds": 5,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 2
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 6,
+    "atSeconds": 6,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 2
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 7,
+    "atSeconds": 717,
+    "intent": {
+      "type": "approve_gate",
+      "payload": {
+        "gateId": "GATE02"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 8,
+    "atSeconds": 718,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 3
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 9,
+    "atSeconds": 719,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 4
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 10,
+    "atSeconds": 720,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 3
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 11,
+    "atSeconds": 824,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 5
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 12,
+    "atSeconds": 949,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 4
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 13,
+    "atSeconds": 1052,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 3
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 14,
+    "atSeconds": 1191,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 5
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 15,
+    "atSeconds": 1305,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 4
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 16,
+    "atSeconds": 1432,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 5
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 17,
+    "atSeconds": 1552,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 6
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 18,
+    "atSeconds": 1685,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 7
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 19,
+    "atSeconds": 1788,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 6
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 20,
+    "atSeconds": 1935,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 8
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 21,
+    "atSeconds": 2048,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 7
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 22,
+    "atSeconds": 2211,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 9
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 23,
+    "atSeconds": 2304,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 6
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 24,
+    "atSeconds": 2430,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 8
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 25,
+    "atSeconds": 2610,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 10
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 26,
+    "atSeconds": 2713,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 7
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 27,
+    "atSeconds": 2852,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 9
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 28,
+    "atSeconds": 2967,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 8
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 29,
+    "atSeconds": 3121,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 10
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 30,
+    "atSeconds": 3247,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 9
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 31,
+    "atSeconds": 3388,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 10
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 32,
+    "atSeconds": 3484,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "S01"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 33,
+    "atSeconds": 3590,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "D01"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 34,
+    "atSeconds": 3676,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "O01"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 35,
+    "atSeconds": 4060,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "S02"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 36,
+    "atSeconds": 4491,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "D02"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 37,
+    "atSeconds": 4827,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "O02"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 38,
+    "atSeconds": 4828,
+    "intent": {
+      "type": "set_staff_placements",
+      "payload": {
+        "placements": [
+          {
+            "staffId": "S01",
+            "placement": "bench",
+            "slot": null
+          },
+          {
+            "staffId": "D01",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "O01",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "S02",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "D02",
+            "placement": "bench",
+            "slot": null
+          },
+          {
+            "staffId": "O02",
+            "placement": "bench",
+            "slot": null
+          }
+        ]
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 39,
+    "atSeconds": 4879,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE01"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 40,
+    "atSeconds": 5007,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE02"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 41,
+    "atSeconds": 5188,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE03"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 42,
+    "atSeconds": 5369,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE04"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 43,
+    "atSeconds": 5550,
+    "intent": {
+      "type": "start_product",
+      "payload": {
+        "productId": "P02"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 44,
+    "atSeconds": 5641,
+    "intent": {
+      "type": "pin_goal",
+      "payload": {
+        "goalId": "department:development:20"
+      }
+    },
+    "resultCode": "GOAL_PINNED"
+  },
+  {
+    "sequence": 45,
+    "atSeconds": 5642,
+    "intent": {
+      "type": "approve_gate",
+      "payload": {
+        "gateId": "GATE03"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 46,
+    "atSeconds": 5643,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 11
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 47,
+    "atSeconds": 5728,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 12
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 48,
+    "atSeconds": 5800,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 11
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 49,
+    "atSeconds": 5901,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 13
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 50,
+    "atSeconds": 5980,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 12
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 51,
+    "atSeconds": 6092,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 14
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 52,
+    "atSeconds": 6156,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 11
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 53,
+    "atSeconds": 6244,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 13
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 54,
+    "atSeconds": 6367,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 15
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 55,
+    "atSeconds": 6438,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 12
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 56,
+    "atSeconds": 6536,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 14
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 57,
+    "atSeconds": 6673,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 16
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 58,
+    "atSeconds": 6751,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 13
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 59,
+    "atSeconds": 6859,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 15
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 60,
+    "atSeconds": 7010,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 17
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 61,
+    "atSeconds": 7097,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 14
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 62,
+    "atSeconds": 7216,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 16
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 63,
+    "atSeconds": 7384,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 18
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 64,
+    "atSeconds": 7481,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 15
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 65,
+    "atSeconds": 7613,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 17
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 66,
+    "atSeconds": 7798,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 19
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 67,
+    "atSeconds": 7905,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 16
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 68,
+    "atSeconds": 8051,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 18
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 69,
+    "atSeconds": 8257,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 20
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 70,
+    "atSeconds": 8375,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 17
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 71,
+    "atSeconds": 8536,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 19
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 72,
+    "atSeconds": 8663,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 18
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 73,
+    "atSeconds": 8839,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 20
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 74,
+    "atSeconds": 8981,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 19
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 75,
+    "atSeconds": 9138,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 20
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 76,
+    "atSeconds": 9765,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "S03"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 77,
+    "atSeconds": 10329,
+    "intent": {
+      "type": "hire_staff",
+      "payload": {
+        "staffId": "O03"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 78,
+    "atSeconds": 10330,
+    "intent": {
+      "type": "set_staff_placements",
+      "payload": {
+        "placements": [
+          {
+            "staffId": "S01",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "D01",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "O01",
+            "placement": "bench",
+            "slot": null
+          },
+          {
+            "staffId": "S02",
+            "placement": "active",
+            "slot": 1
+          },
+          {
+            "staffId": "D02",
+            "placement": "active",
+            "slot": 1
+          },
+          {
+            "staffId": "O02",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "S03",
+            "placement": "bench",
+            "slot": null
+          },
+          {
+            "staffId": "O03",
+            "placement": "active",
+            "slot": 1
+          }
+        ]
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 79,
+    "atSeconds": 10497,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE06"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 80,
+    "atSeconds": 11398,
+    "intent": {
+      "type": "start_product",
+      "payload": {
+        "productId": "P04"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 81,
+    "atSeconds": 11699,
+    "intent": {
+      "type": "start_product",
+      "payload": {
+        "productId": "P05"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 82,
+    "atSeconds": 12000,
+    "intent": {
+      "type": "read_story",
+      "payload": {
+        "sceneId": "N01",
+        "disposition": "read"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 83,
+    "atSeconds": 12001,
+    "intent": {
+      "type": "read_story",
+      "payload": {
+        "sceneId": "N02",
+        "disposition": "read"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 84,
+    "atSeconds": 12002,
+    "intent": {
+      "type": "read_story",
+      "payload": {
+        "sceneId": "N03",
+        "disposition": "read"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 85,
+    "atSeconds": 12003,
+    "intent": {
+      "type": "set_strategy",
+      "payload": {
+        "strategy": "together"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 86,
+    "atSeconds": 12004,
+    "intent": {
+      "type": "approve_gate",
+      "payload": {
+        "gateId": "GATE04"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 87,
+    "atSeconds": 12005,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 21
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 88,
+    "atSeconds": 12006,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 22
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 89,
+    "atSeconds": 12007,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 23
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 90,
+    "atSeconds": 12008,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 21
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 91,
+    "atSeconds": 12009,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 24
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 92,
+    "atSeconds": 12010,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 22
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 93,
+    "atSeconds": 12011,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 25
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 94,
+    "atSeconds": 12024,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 23
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 95,
+    "atSeconds": 12086,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 21
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 96,
+    "atSeconds": 12230,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 26
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 97,
+    "atSeconds": 12329,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 24
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 98,
+    "atSeconds": 12398,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 22
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 99,
+    "atSeconds": 12558,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 27
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 100,
+    "atSeconds": 12667,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 25
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 101,
+    "atSeconds": 12743,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 23
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 102,
+    "atSeconds": 12920,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 28
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 103,
+    "atSeconds": 13041,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 26
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 104,
+    "atSeconds": 13125,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 24
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 105,
+    "atSeconds": 13321,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 29
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 106,
+    "atSeconds": 13455,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 27
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 107,
+    "atSeconds": 13548,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 25
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 108,
+    "atSeconds": 13765,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 30
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 109,
+    "atSeconds": 13914,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 28
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 110,
+    "atSeconds": 14017,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 26
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 111,
+    "atSeconds": 14175,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 29
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 112,
+    "atSeconds": 14287,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 27
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 113,
+    "atSeconds": 14464,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 30
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 114,
+    "atSeconds": 14588,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 28
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 115,
+    "atSeconds": 14726,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 29
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 116,
+    "atSeconds": 14878,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 30
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 117,
+    "atSeconds": 14879,
+    "intent": {
+      "type": "set_staff_placements",
+      "payload": {
+        "placements": [
+          {
+            "staffId": "S01",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "D01",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "O01",
+            "placement": "mentor",
+            "slot": 0
+          },
+          {
+            "staffId": "S02",
+            "placement": "active",
+            "slot": 1
+          },
+          {
+            "staffId": "D02",
+            "placement": "active",
+            "slot": 1
+          },
+          {
+            "staffId": "O02",
+            "placement": "active",
+            "slot": 0
+          },
+          {
+            "staffId": "S03",
+            "placement": "mentor",
+            "slot": 0
+          },
+          {
+            "staffId": "O03",
+            "placement": "active",
+            "slot": 1
+          }
+        ]
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 118,
+    "atSeconds": 15071,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE07"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 119,
+    "atSeconds": 16872,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE08"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 120,
+    "atSeconds": 18673,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE09"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 121,
+    "atSeconds": 20474,
+    "intent": {
+      "type": "start_product",
+      "payload": {
+        "productId": "P07"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 122,
+    "atSeconds": 21375,
+    "intent": {
+      "type": "start_product",
+      "payload": {
+        "productId": "P08"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 123,
+    "atSeconds": 22276,
+    "intent": {
+      "type": "read_report",
+      "payload": {
+        "reportId": "business-current"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 124,
+    "atSeconds": 30734,
+    "intent": {
+      "type": "approve_gate",
+      "payload": {
+        "gateId": "GATE05"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 125,
+    "atSeconds": 30735,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 31
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 126,
+    "atSeconds": 30736,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 32
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 127,
+    "atSeconds": 30737,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 33
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 128,
+    "atSeconds": 30738,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 31
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 129,
+    "atSeconds": 30739,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 34
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 130,
+    "atSeconds": 30740,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 32
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 131,
+    "atSeconds": 30741,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 35
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 132,
+    "atSeconds": 30742,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 33
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 133,
+    "atSeconds": 30743,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 31
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 134,
+    "atSeconds": 30744,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 36
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 135,
+    "atSeconds": 30745,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 34
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 136,
+    "atSeconds": 30746,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 32
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 137,
+    "atSeconds": 30747,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 37
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 138,
+    "atSeconds": 30748,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 35
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 139,
+    "atSeconds": 30749,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 33
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 140,
+    "atSeconds": 30750,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 38
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 141,
+    "atSeconds": 30751,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 36
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 142,
+    "atSeconds": 30752,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 34
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 143,
+    "atSeconds": 30753,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 39
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 144,
+    "atSeconds": 30754,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 37
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 145,
+    "atSeconds": 30755,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 35
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 146,
+    "atSeconds": 30756,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 40
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 147,
+    "atSeconds": 30757,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 38
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 148,
+    "atSeconds": 30758,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 36
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 149,
+    "atSeconds": 30759,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 39
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 150,
+    "atSeconds": 30760,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 37
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 151,
+    "atSeconds": 30761,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 40
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 152,
+    "atSeconds": 30762,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 38
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 153,
+    "atSeconds": 30763,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 39
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 154,
+    "atSeconds": 30764,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 40
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 155,
+    "atSeconds": 31450,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE10"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 156,
+    "atSeconds": 35051,
+    "intent": {
+      "type": "start_product",
+      "payload": {
+        "productId": "P10"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 157,
+    "atSeconds": 36852,
+    "intent": {
+      "type": "read_explainer",
+      "payload": {
+        "id": "offline"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 158,
+    "atSeconds": 36853,
+    "intent": {
+      "type": "pin_goal",
+      "payload": {
+        "goalId": "GR-RE12"
+      }
+    },
+    "resultCode": "GOAL_PINNED"
+  },
+  {
+    "sequence": 159,
+    "atSeconds": 102664,
+    "intent": {
+      "type": "approve_gate",
+      "payload": {
+        "gateId": "GATE06"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 160,
+    "atSeconds": 102665,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 41
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 161,
+    "atSeconds": 102666,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 42
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 162,
+    "atSeconds": 102667,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 43
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 163,
+    "atSeconds": 102668,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 41
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 164,
+    "atSeconds": 102669,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 44
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 165,
+    "atSeconds": 102670,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 42
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 166,
+    "atSeconds": 102671,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 45
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 167,
+    "atSeconds": 102672,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 43
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 168,
+    "atSeconds": 102673,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 41
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 169,
+    "atSeconds": 102674,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 46
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 170,
+    "atSeconds": 102675,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 44
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 171,
+    "atSeconds": 102676,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 42
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 172,
+    "atSeconds": 102677,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 47
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 173,
+    "atSeconds": 102678,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 45
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 174,
+    "atSeconds": 102679,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 43
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 175,
+    "atSeconds": 102680,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 48
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 176,
+    "atSeconds": 102681,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 46
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 177,
+    "atSeconds": 102682,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 44
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 178,
+    "atSeconds": 102683,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 49
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 179,
+    "atSeconds": 102684,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 47
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 180,
+    "atSeconds": 102685,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 45
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 181,
+    "atSeconds": 102686,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "development",
+        "targetLevel": 50
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 182,
+    "atSeconds": 102687,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 48
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 183,
+    "atSeconds": 102688,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 46
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 184,
+    "atSeconds": 102689,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 49
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 185,
+    "atSeconds": 102690,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 47
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 186,
+    "atSeconds": 102691,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "delivery",
+        "targetLevel": 50
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 187,
+    "atSeconds": 102692,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 48
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 188,
+    "atSeconds": 102693,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 49
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 189,
+    "atSeconds": 102694,
+    "intent": {
+      "type": "upgrade_department",
+      "payload": {
+        "department": "sales",
+        "targetLevel": 50
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 190,
+    "atSeconds": 102695,
+    "intent": {
+      "type": "start_research",
+      "payload": {
+        "researchId": "RE12"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 191,
+    "atSeconds": 109896,
+    "intent": {
+      "type": "start_product",
+      "payload": {
+        "productId": "P12"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 192,
+    "atSeconds": 113497,
+    "intent": {
+      "type": "set_ending",
+      "payload": {
+        "endingId": "E03"
+      }
+    },
+    "resultCode": "APPLIED"
+  },
+  {
+    "sequence": 193,
+    "atSeconds": 113498,
+    "intent": {
+      "type": "set_portfolio",
+      "payload": {
+        "portfolio": [
+          {
+            "productId": "P12",
+            "shareBps": 10000
+          }
+        ]
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 194,
+    "atSeconds": 113499,
+    "intent": {
+      "type": "accept_contract",
+      "payload": {
+        "contractId": "K08"
+      }
+    },
+    "resultCode": "OK"
+  },
+  {
+    "sequence": 195,
+    "atSeconds": 377915,
+    "intent": {
+      "type": "approve_gate",
+      "payload": {
+        "gateId": "GATE07"
+      }
+    },
+    "resultCode": "OK"
+  }
+]

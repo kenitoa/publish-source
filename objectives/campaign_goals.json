@@ -1,0 +1,2892 @@
+{
+  "schemaVersion": "company-idle-campaign-goals-v1",
+  "status": "specified_not_implemented",
+  "catalogRole": "기존 본편30개 메인 과제와6개 게이트의 목표 표시 명세다. 새로운 성장조건·추가 현금보상을 만들지 않는다.",
+  "currency": {
+    "symbol": "C",
+    "minorUnitsPerC": 100
+  },
+  "sourceRulebookSha256": "af087362e3e34aa2ef8514b401ab191ded5304076722c51017256020450ea865",
+  "approvalPolicy": "각 Act의 마지막 Q와 GATE는 같은 approvalGroupId의 한 승인 사건으로 함께 완료되며 비용은 한 번만 적용한다.",
+  "releasePolicy": "Q01~Q05·GATE02는P0. Q06~Q30·GATE03~GATE07는P1 전체 캠페인 목표다. P0의 이전 사실을 P1에서 소급 인정한다.",
+  "goals": [
+    {
+      "id": "Q01",
+      "title": "계약서는 한 장부터",
+      "category": "main",
+      "act": 1,
+      "release": "P0",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-006",
+        "rules/ch08_campaign.json#STG-007",
+        "rules/ch08_campaign.json#STG-008",
+        "design/ch03_campaign.json#3.3"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "officeStage >= 1; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "introContractDispositionRecorded",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "tutorialGrantQ01Recorded",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "도입 확인 0/1 · 지원금 40 C 정산 0/1",
+      "actions": [
+        "회사 홈에서 첫 고객 계약 소개를 연다.",
+        "내용을 확인하거나 '설명 건너뛰고 시작'을 선택한다.",
+        "지원금 내역에 40 C가 한 번 기록됐는지 확인한다."
+      ],
+      "blockedHints": [
+        "소개를 다시 여는 것만으로는 새 지원금을 받지 않는다.",
+        "첫 계약 소개와 K01의 제품50개 납품은 서로 다른 목표다."
+      ],
+      "completion": "도입 소개를 확인 또는 스킵하는 명령에서 지원금 지급과 Q01 CLAIMED를 함께 확정한다. 지급 키 saveLineageId+Q01은 한 번만 사용한다.",
+      "reward": {
+        "cashMinor": 4000,
+        "economicEffect": "기존 도입 지원금 40 C만 지급한다. 본업 누적 매출·계약 진도에는 포함하지 않는다.",
+        "items": [
+          "첫 고객 메모"
+        ],
+        "source": "design/ch03_campaign.json#3.3"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE02",
+        "Q05"
+      ],
+      "estimatedTime": "소개 확인 한 번. 0~30초는 기획의 학습 목표 구간이며 완료 타이머가 아니다.",
+      "successExample": "초기 200 C에 지원금40 C를 받아 명목240 C. 실제 경과 생산수익은 별도이며 누적 본업매출에는 지원금0 C."
+    },
+    {
+      "id": "Q02",
+      "title": "회사도 알아서 일한다",
+      "category": "main",
+      "act": 1,
+      "release": "P0",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-006",
+        "rules/ch08_campaign.json#STG-008",
+        "design/economy_parameters.json#startingState.automationCoordinator"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "officeStage >= 1; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "staff.B00.hired",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "코디네이터 채용 0/1 · 자동 운영 상태",
+      "actions": [
+        "운영 코디네이터 서하늘(B00)의 역할과 확정 채용비120 C를 확인한다.",
+        "회사 현금이120 C 이상일 때 '확정 채용'을 선택한다.",
+        "자동 운영ON과 영업6·개발4·납품5 work/분을 확인한다."
+      ],
+      "blockedHints": [
+        "현금이 부족하면 부족액을 고정 목표로 두고 기본1 work/분 생산을 이어간다.",
+        "B00는 부서 직원12명과 별개이며 활동·멘토 슬롯을 차지하지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "자동 운영 기능",
+          "이름표 장식"
+        ],
+        "source": "design/ch03_campaign.json#3.3"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE02",
+        "Q05"
+      ],
+      "estimatedTime": "한 번의 확정 채용으로 완료한다. 0:30~1:30은 안내 목표 구간이다.",
+      "successExample": "지원금까지 받은 명목240 C에서 B00 비용120 C를 내면120 C가 남는다. P01은4개/분·순이익16 C/분으로 자동 운영된다.",
+      "costMinor": 12000
+    },
+    {
+      "id": "Q03",
+      "title": "목이 좁은 곳을 찾자",
+      "category": "main",
+      "act": 1,
+      "release": "P0",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-008",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.3"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "officeStage >= 1; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "departments.development.level",
+          "operator": ">=",
+          "target": 2,
+          "unit": "level",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "개발 L{현재}/2 · 첫 구매비30 C",
+      "actions": [
+        "세 부서 용량을 비교하고 현재 최솟값인 부서를 확인한다.",
+        "개발 부서의 L1→L2 비용30 C와 전후 효과를 연다.",
+        "개발 업그레이드를 확정하고 실제 레벨L2를 확인한다."
+      ],
+      "blockedHints": [
+        "미리보기L2는 완료로 세지 않는다.",
+        "영업·납품만 올렸다면 개발 부서 레벨을 별도로 확인한다.",
+        "부족액이 있으면 목표를 고정하고 자동 생산을 기다린다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "병목 안내 카드",
+          "메모판 장식"
+        ],
+        "source": "design/ch03_campaign.json#3.3"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE02",
+        "Q05"
+      ],
+      "estimatedTime": "첫30 C가 있으면 구매 한 번. 1:30~3:00은 튜토리얼 목표 구간이며 마감이 아니다.",
+      "successExample": "B00 채용 후 개발만L2이면 용량4.48 work/분·P01 순이익17.92 C/분. 명목120-30=90 C이며 자연 경과수익은 별도.",
+      "costMinor": 3000
+    },
+    {
+      "id": "Q04",
+      "title": "우리 이름을 달다",
+      "category": "main",
+      "act": 1,
+      "release": "P0",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-007",
+        "rules/ch08_campaign.json#STG-008",
+        "rules/ch14_player_experience.json#UXR-013"
+      ],
+      "prerequisiteGoalIds": [],
+      "activation": "officeStage >= 1; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "companyNameExplicitlyConfirmed",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "회사 이름 승인 0/1",
+      "actions": [
+        "회사 이름 화면을 연다.",
+        "기본 이름을 승인하거나 원하는 이름을 입력한다.",
+        "'이름 적용'으로 표시값을 저장한다."
+      ],
+      "blockedHints": [
+        "직접 이름을 만들 필요는 없다. 기본 이름 승인도 같은 완료다.",
+        "빈 이름·허용 길이 밖 입력은 이유를 보여주고 기존 이름을 유지한다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "기본 간판 장식"
+        ],
+        "source": "design/ch03_campaign.json#3.3"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE02",
+        "Q05"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "기본 회사명을 그대로 승인하면 완료. 회사 계보ID·직원ID·경제 수치는 바뀌지 않는다."
+    },
+    {
+      "id": "Q05",
+      "title": "처음 생긴 창문",
+      "category": "main",
+      "act": 1,
+      "release": "P0",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-008",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.3"
+      ],
+      "prerequisiteGoalIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04",
+        "GATE02"
+      ],
+      "activation": "officeStage >= 1; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "gates.GATE02.approved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "앞 과제 {완료}/4 · GATE02 승인 0/1",
+      "actions": [
+        "Act01 앞 네 과제의 완료 상태를 확인한다.",
+        "이전 카드에서 세 부서L2·총매출250 C·이전비80 C를 확인한다.",
+        "'새 사무실로 이전'을 확정하고 보존되는 자산을 확인한다."
+      ],
+      "blockedHints": [
+        "앞 네 과제는 COMPLETE여도 된다. 외형보상을 먼저 누를 필요는 없다.",
+        "투자 평가액·지원금·계약 보너스를 본업 총매출로 더하지 않는다.",
+        "이전비가 모자라면 현재 사무실에서 자동 운영을 계속한다."
+      ],
+      "completion": "GATE02 승인 사건에서 Q05 COMPLETE를 함께 저장한다. 외형·회고는 '보상 받기'로 계보당 한 번 수령한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "Act02 접근",
+          "첫 회고 페이지"
+        ],
+        "source": "design/ch03_campaign.json#3.3"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "Q01~04가 완료되고 승인시점세 부서L2·총매출250 C·현금80 C면 OFF02로 이전한다. 비용차감 후 현금0 C이며 Q05도 함께 완료된다.",
+      "approvalGroupId": "APPROVAL_GATE02",
+      "completionEventId": "APPROVAL_GATE02",
+      "approvalActionGoalId": "GATE02",
+      "approvalAliases": [
+        "Q05",
+        "GATE02"
+      ],
+      "prerequisiteMeaning": "선행 목록은 완료 사실의 연결이다. 승인 버튼은 연결된 게이트의 READY 상태에서 사용하며 게이트 완료 후 별도 승인하지 않는다.",
+      "chargePolicy": "연결된 게이트 승인에서 기존 비용을 한 번만 차감한다. 이 메인 과제에 별도 비용·별도 승인은 없다."
+    },
+    {
+      "id": "Q06",
+      "title": "진열대의 첫 얼굴",
+      "category": "main",
+      "act": 2,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-009",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.4"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE02"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 2; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "releasedProductCountAmong.P02_P03",
+          "operator": ">=",
+          "target": 1,
+          "unit": "distinct_product",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "P02/P03 출시 {완료}/1 · 선택 개발비/남은 회사시간",
+      "actions": [
+        "P02 동네 홍보 배너와 P03 예약 안내 서비스를 비교한다.",
+        "P02는150 C·90초, P03는180 C·120초 중 원하는 개발을 시작한다.",
+        "회사시간으로 개발이 끝나 '출시 완료' 상태가 된 것을 확인한다."
+      ],
+      "blockedHints": [
+        "개발 대기열 등록이나 진행중 상태는 출시가 아니다.",
+        "출시는 기존 운영 제품을 자동 교체하지 않는다. P01 운영을 유지해도 완료다.",
+        "개발비 부족이면 먼저 회사 현금 목표를 고정한다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "제품 전시대 장식"
+        ],
+        "source": "design/ch03_campaign.json#3.4"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE03",
+        "Q10"
+      ],
+      "estimatedTime": "P02 개발90초 또는 P03 120초의 인정 회사시간. 비용 마련·대기열 대기는 별도다.",
+      "successExample": "P02만 RELEASED이고 P03 는미출시여도 완료. 개발비150 C가 시작 때 차감되고90초 회사시간 뒤 출시된다.",
+      "choiceIds": [
+        "P02",
+        "P03"
+      ],
+      "costOptionsMinor": {
+        "P02": 15000,
+        "P03": 18000
+      }
+    },
+    {
+      "id": "Q07",
+      "title": "빈 의자에 이름을",
+      "category": "main",
+      "act": 2,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-009",
+        "design/economy_parameters.json#staff.roles"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE02"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 2; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "everAssignedStage2DepartmentStaffCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "distinct_staff",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "단계2 직원 실제 배치 {완료}/1 · 후보 비용과 현재 슬롯",
+      "actions": [
+        "유나(S02)800 C·서윤(D02)900 C·지수(O02)700 C 중 한 명을 비교한다.",
+        "해금된 후보 한 명을 확정 채용한다.",
+        "해당 직원의 자기 부서 활동 슬롯에 배치를 적용한다.",
+        "일화 권리와 실제 부서 효과가 열렸는지 확인한다."
+      ],
+      "blockedHints": [
+        "B00나 단계1 직원만 배치한 상태는 이 목표에 포함하지 않는다.",
+        "슬롯이 차 있으면 기존 직원과 무료로 교체한다. 기존 직원은 채용·XP를 보존한다.",
+        "채용만 하고 미배치면 아직 완료가 아니다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "직원 일화1편 접근"
+        ],
+        "source": "design/ch03_campaign.json#3.4"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE03",
+        "Q10"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "O02 지수를700 C로 채용한 뒤 납품 활동 슬롯에 실제 배치하면 완료. 미리보기만 열었으면 미완료.",
+      "eligibleStaffIds": [
+        "S02",
+        "D02",
+        "O02"
+      ]
+    },
+    {
+      "id": "Q08",
+      "title": "세 팀이 한 계약을",
+      "category": "main",
+      "act": 2,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-009",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.4"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE02"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 2; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "confirmedDepartmentCapacityMaxToMinRatio",
+          "operator": "<=",
+          "target": 1.5,
+          "unit": "ratio",
+          "scope": "confirmed_company_state_once"
+        }
+      ],
+      "progressDisplay": "최대/최소 용량 {현재비율} · 목표1.5 이하 · 달성 사실 0/1",
+      "actions": [
+        "영업·개발·납품의 실제 유효 용량을 비교한다.",
+        "비율이1.5를 넘으면 병목 부서의 구매·직원 배치를 비교한다.",
+        "변경을 실제 적용한 뒤 균형 달성 표시를 확인한다."
+      ],
+      "blockedHints": [
+        "이미 같은 계보에서 균형을 달성했다면 다시 맞출 필요가 없다.",
+        "제품당 작업량이나 배분별 생산개수와 부서 자체 용량비를 혼동하지 않는다.",
+        "미리보기 균형은 완료 사실이 아니다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "팀 사진 카드"
+        ],
+        "source": "design/ch03_campaign.json#3.4"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE03",
+        "Q10"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "실제 용량[6.72,4.48,5.60]이면 최대/최소=1.5로 완료. 이후직원을 바꿔비율1.8이 돼도 완료 사실을 유지한다.",
+      "exactComparison": "2×maxEffectiveDepartmentCapacity <= 3×minEffectiveDepartmentCapacity",
+      "latch": true
+    },
+    {
+      "id": "Q09",
+      "title": "한 번 적어둔 계획",
+      "category": "main",
+      "act": 2,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-009",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.4"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE02"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 2; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "everPinnedResearchOrDepartmentTarget",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "연구 또는 부서 목표 저장 0/1",
+      "actions": [
+        "다음 연구나 부서의 목표 카드를 연다.",
+        "비용과 현재 상태를 확인한다.",
+        "'목표 고정'으로 한 개를 저장한다."
+      ],
+      "blockedHints": [
+        "목표 고정은 연구 시작이나 자동 구매 허가가 아니다.",
+        "구매비가 없어도 계획은 저장할 수 있다.",
+        "단순 카드보기는 목표 저장으로 세지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "목표 카드 색상1종"
+        ],
+        "source": "design/ch03_campaign.json#3.4"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE03",
+        "Q10"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "개발L5를 고정 목표로 저장하면 완료. 현금 차감0 C·예약 규칙 실행0건."
+    },
+    {
+      "id": "Q10",
+      "title": "골목에서 찾아오는 고객",
+      "category": "main",
+      "act": 2,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-009",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.4"
+      ],
+      "prerequisiteGoalIds": [
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09",
+        "GATE03"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 2; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "gates.GATE03.approved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "Q06~09 {완료}/4 · GATE03 승인 0/1",
+      "actions": [
+        "Q06~Q09의 완료 사실과 골목 본사 이전 조건을 확인한다.",
+        "세 부서를각L5까지 키우고 본업 총매출1,500 C·이전비400 C를 마련한다.",
+        "'새 사무실로 이전'을 확정해 OFF03에 진입한다."
+      ],
+      "blockedHints": [
+        "실전 거래소는 사무실2 이상·본업매출1,500 C로 따로 열린다. 주식거래는 이전 조건이 아니다.",
+        "단계2 제품 출시와 단계2 직원 배치 사실을 확인한다.",
+        "이전비 소비 전에 열려 있는 다른 구매창도 최신 현금으로 다시 검증한다."
+      ],
+      "completion": "GATE03 승인 사건에서 Q10 COMPLETE를 함께 저장한다. 외형·회고는 '보상 받기'로 계보당 한 번 수령한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "Act03 접근",
+          "골목 고객 일화"
+        ],
+        "source": "design/ch03_campaign.json#3.4"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "Q06~09 완료·세 부서L5·생산 총매출1,500 C·회사 현금400 C면 OFF03이 된다. 주식 보유0이어도 가능.",
+      "approvalGroupId": "APPROVAL_GATE03",
+      "completionEventId": "APPROVAL_GATE03",
+      "approvalActionGoalId": "GATE03",
+      "approvalAliases": [
+        "Q10",
+        "GATE03"
+      ],
+      "prerequisiteMeaning": "선행 목록은 완료 사실의 연결이다. 승인 버튼은 연결된 게이트의 READY 상태에서 사용하며 게이트 완료 후 별도 승인하지 않는다.",
+      "chargePolicy": "연결된 게이트 승인에서 기존 비용을 한 번만 차감한다. 이 메인 과제에 별도 비용·별도 승인은 없다."
+    },
+    {
+      "id": "Q11",
+      "title": "우리 회사의 대표작",
+      "category": "main",
+      "act": 3,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-010",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.5"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE03"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 3; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "releasedDistinctProductCount",
+          "operator": ">=",
+          "target": 2,
+          "unit": "distinct_product",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "출시 제품 {서로 다른 수}/2",
+      "actions": [
+        "제품 도감에서 출시 완료한 제품 수를 확인한다.",
+        "부족하면 해금된 제품 한 개를 개발·출시한다.",
+        "P01을 포함한 서로 다른 제품2종의 출시 사실을 확인한다."
+      ],
+      "blockedHints": [
+        "같은 제품을 다시 운영하거나 설명을 재열람해도 개수는 늘지 않는다.",
+        "P01이 초기 출시제품으로 포함되므로 P02/P03 한 개만 출시해도2종이다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "대표 제품 회고 슬롯"
+        ],
+        "source": "design/ch03_campaign.json#3.5"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE04",
+        "Q15"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "P01과P02가 RELEASED이면 완료. 활성운영은P01 하나여도 된다."
+    },
+    {
+      "id": "Q12",
+      "title": "먼저 고칠 한 가지",
+      "category": "main",
+      "act": 3,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-010",
+        "design/research_parameters.json#research"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE03"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 3; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "completedDistinctResearchCount",
+          "operator": ">=",
+          "target": 1,
+          "unit": "distinct_research",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "완료 연구 {서로 다른 수}/1",
+      "actions": [
+        "연구 목록에서 조건을 만족한 카드를 연다.",
+        "비용과 남은 회사시간을 확인하고 연구를 시작한다.",
+        "연구가 완료되어 효과가 적용된 것을 확인한다."
+      ],
+      "blockedHints": [
+        "가장 이른 예시는 RE01:120 C·60초다. 이미 완료했다면 소급 인정한다.",
+        "대기열이나 진행중 연구는 완료 개수에 포함하지 않는다.",
+        "모의주식 학습·뉴스 읽기는 본업 연구가 아니다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "연구 노트 외형"
+        ],
+        "source": "design/ch03_campaign.json#3.5"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE04",
+        "Q15"
+      ],
+      "estimatedTime": "연구별 고정 인정시간을 사용한다. RE01 예시는60초이며 자금 마련은 별도.",
+      "successExample": "RE01 하나가 COMPLETE이면 완료. 예약 규칙을 실제 실행할 필요는 없다."
+    },
+    {
+      "id": "Q13",
+      "title": "라이벌의 좋은 질문",
+      "category": "main",
+      "act": 3,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-010",
+        "rules/ch14_player_experience.json#UXR-004"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE03"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 3; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "rivalIntroDispositionCountAmong.N01_N02_N03",
+          "operator": ">=",
+          "target": 3,
+          "unit": "distinct_scene",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "라이벌 소개 처리 {완료}/3",
+      "actions": [
+        "윤해솔·장도윤·배온유의 소개 카드를 연다.",
+        "각 소개를 읽거나 '나중에 보기/건너뛰기'로 처리한다.",
+        "기록관에 세 소개가 남아 있는지 확인한다."
+      ],
+      "blockedHints": [
+        "대사를 마지막까지 기다릴 필요는 없다.",
+        "장면을 자동 렌더링한 것만으로 읽음 사실을 만들지 않는다.",
+        "라이벌에게서 미공개 주가나 성능 보너스를 받는 목표가 아니다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "라이벌 관계 카드3장"
+        ],
+        "source": "design/ch03_campaign.json#3.5"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE04",
+        "Q15"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "N01과N02를 읽고 N03를 스킵 처리해도3/3으로 완료. 모든 소개는 나중에 다시 읽을 수 있다.",
+      "eligibleSceneIds": [
+        "N01",
+        "N02",
+        "N03"
+      ]
+    },
+    {
+      "id": "Q14",
+      "title": "우리 방식의 첫 문장",
+      "category": "main",
+      "act": 3,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-010",
+        "rules/ch14_player_experience.json#UXR-006"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE03"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 3; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "strategyPreferenceExplicitlySaved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "선호 전략 저장 0/1 · 현재 선택",
+      "actions": [
+        "속도·품질·관계 전략의 설명을 비교한다.",
+        "지금 회사에서 먼저 생각하고 싶은 방향 한 개를 고른다.",
+        "'전략 저장'으로 선호를 명시 적용한다."
+      ],
+      "blockedHints": [
+        "기본 선택 표시만 보인 상태는 미완료다.",
+        "이 선택은 추천과 회고용이며 연구·직원·종목을 잠그지 않는다.",
+        "Q29의 최종 엔딩 정체성은 나중에 별도로 고른다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "전략 카드1장"
+        ],
+        "source": "design/ch03_campaign.json#3.5"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE04",
+        "Q15"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "속도 선호를 명시 저장하면 완료. 이후무료로 관계로 변경해도 완료 사실과 연구 접근을 유지한다.",
+      "allowedValues": [
+        "speed",
+        "quality",
+        "relationship"
+      ]
+    },
+    {
+      "id": "Q15",
+      "title": "강변에서 다음 계획",
+      "category": "main",
+      "act": 3,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-010",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.5"
+      ],
+      "prerequisiteGoalIds": [
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "GATE04"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 3; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "gates.GATE04.approved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "Q11~14 {완료}/4 · GATE04 승인 0/1",
+      "actions": [
+        "Q11~Q14의 완료 사실을 확인한다.",
+        "본업 총매출60,000 C·세 부서L10·이전비6,000 C를 준비한다.",
+        "강변 캠퍼스로 이전을 확정하고 새 멘토 슬롯을 확인한다."
+      ],
+      "blockedHints": [
+        "전략 선택은 생산배수가 아니므로 고른 방향으로 특정 수익을 낼 필요가 없다.",
+        "누적 매출 목표와 현재 현금 목표를 별도 확인한다."
+      ],
+      "completion": "GATE04 승인 사건에서 Q15 COMPLETE를 함께 저장한다. 외형·회고는 '보상 받기'로 계보당 한 번 수령한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "Act04 접근",
+          "전략별 회고1편"
+        ],
+        "source": "design/ch03_campaign.json#3.5"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "생산 총매출60,000 C·각L10·현금6,000 C와 앞4Q 완료면 OFF04. 제품·직원·주식은 그대로 남는다.",
+      "approvalGroupId": "APPROVAL_GATE04",
+      "completionEventId": "APPROVAL_GATE04",
+      "approvalActionGoalId": "GATE04",
+      "approvalAliases": [
+        "Q15",
+        "GATE04"
+      ],
+      "prerequisiteMeaning": "선행 목록은 완료 사실의 연결이다. 승인 버튼은 연결된 게이트의 READY 상태에서 사용하며 게이트 완료 후 별도 승인하지 않는다.",
+      "chargePolicy": "연결된 게이트 승인에서 기존 비용을 한 번만 차감한다. 이 메인 과제에 별도 비용·별도 승인은 없다."
+    },
+    {
+      "id": "Q16",
+      "title": "보고서는 숫자 한 줄이 아니다",
+      "category": "main",
+      "act": 4,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-011",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.6"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE04"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 4; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "businessReportCalculationExpanded",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "본업 계산 설명 펼침 0/1",
+      "actions": [
+        "회사 홈의 본업 보고서를 연다.",
+        "'매출·비용·처리량 설명'을 펼친다.",
+        "총매출과20% 운영비·순이익의 관계를 확인한다."
+      ],
+      "blockedHints": [
+        "전체 원문읽기나 퀴즈 정답은 요구하지 않는다.",
+        "보고 확인은 이미 정산된 돈을 다시 지급하지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "경영 보고 표지 외형"
+        ],
+        "source": "design/ch03_campaign.json#3.6"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE05",
+        "Q20"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "계산 설명을 한 번 명시 펼치면 완료. 현금·누적매출은 조회 전후 동일하다."
+    },
+    {
+      "id": "Q17",
+      "title": "배우는 책상",
+      "category": "main",
+      "act": 4,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-011",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.6"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE04"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 4; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "completedDistinctResearchCount",
+          "operator": ">=",
+          "target": 3,
+          "unit": "distinct_research",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "완료 연구 {서로 다른 수}/3",
+      "actions": [
+        "연구 완료 목록에서 서로 다른ID 수를 확인한다.",
+        "선행을 갖춘 연구를 부족한 개수만큼 선택한다.",
+        "실제 완료 후3개 이상이 기록됐는지 확인한다."
+      ],
+      "blockedHints": [
+        "RE01+RE02+RE03는 달성 가능한 예시이며 유일한 정답이 아니다.",
+        "연구 예약·모의주식 학습은 개수에 포함하지 않는다.",
+        "이미3개를 완료했다면 새 연구비를 쓰지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "연구실 서가 장식"
+        ],
+        "source": "design/ch03_campaign.json#3.6"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE05",
+        "Q20"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "RE01·RE02·RE03가 COMPLETE이면3/3. RE04를 대신 선택해도 선행을 충족하고총3개면 가능."
+    },
+    {
+      "id": "Q18",
+      "title": "손이 닿는 약속",
+      "category": "main",
+      "act": 4,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-011",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.6"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE04"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 4; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "everSimultaneouslyAssignedDistinctDepartmentStaffCount",
+          "operator": ">=",
+          "target": 3,
+          "unit": "distinct_staff",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "실제 활동/멘토 배치 {서로 다른 수}/3 · 달성 기록",
+      "actions": [
+        "채용한 부서 직원과 현재 활동·멘토 슬롯을 확인한다.",
+        "서로 다른 직원3명을 자기 부서의 열린 슬롯에 배치한다.",
+        "배치를 적용하고 세 인물의 실제 소속을 확인한다."
+      ],
+      "blockedHints": [
+        "B00는3명 집계에서 제외한다.",
+        "채용만 하고 미배치면 이 목표의3명에 들어가지 않는다.",
+        "한 직원의 중복 배치나 미해금 슬롯은 허용하지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "팀 게시판 회고"
+        ],
+        "source": "design/ch03_campaign.json#3.6"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE05",
+        "Q20"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "S01 영업·D01 개발·O01 납품에 실제 배치하면 완료. 이후한명을미배치해도 달성 이력을 유지한다.",
+      "latch": true
+    },
+    {
+      "id": "Q19",
+      "title": "한 고객의 다음 부탁",
+      "category": "main",
+      "act": 4,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-011",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.6"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE04"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 4; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "releasedDistinctProductCount",
+          "operator": ">=",
+          "target": 4,
+          "unit": "distinct_product",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "출시 제품 {서로 다른 수}/4",
+      "actions": [
+        "P01을 포함한 출시 제품 수를 확인한다.",
+        "해금된 미출시 제품 중 비용·부하를 비교한다.",
+        "부족한 제품을 개발하고 출시 완료4종을 기록한다."
+      ],
+      "blockedHints": [
+        "예시는P01~P04 이며 다른4종도 가능하다.",
+        "높은 단가 제품으로 자동 교체할 필요는 없다.",
+        "개발 대기·진행중 상태는 출시 수가 아니다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "고객 감사 메모 장식"
+        ],
+        "source": "design/ch03_campaign.json#3.6"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE05",
+        "Q20"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "P01·P02·P03·P05가 출시돼 있으면4/4. 현재 운영P01 하나여도 조건을 만족한다."
+    },
+    {
+      "id": "Q20",
+      "title": "도시로 이어진 통로",
+      "category": "main",
+      "act": 4,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-011",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.6"
+      ],
+      "prerequisiteGoalIds": [
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "GATE05"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 4; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "gates.GATE05.approved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "Q16~19 {완료}/4 · GATE05 승인 0/1",
+      "actions": [
+        "Q16~Q19가 모두 COMPLETE 또는CLAIMED인지 확인한다.",
+        "세 부서각L20·본업총매출3,000,000 C·이전비100,000 C를 준비한다.",
+        "도시혁신센터로 이전을 확정하고 세 번째 제품 슬롯을 확인한다."
+      ],
+      "blockedHints": [
+        "현금100,000 C가 있어도 누적 본업매출3,000,000 C 미달이면 이전하지 못한다.",
+        "보고서 설명·배치3명·연구3개·제품4종 사실도 별도 확인한다."
+      ],
+      "completion": "GATE05 승인 사건에서 Q20 COMPLETE를 함께 저장한다. 외형·회고는 '보상 받기'로 계보당 한 번 수령한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "Act05 접근",
+          "고객 방문석 외형"
+        ],
+        "source": "design/ch03_campaign.json#3.6"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "앞4Q·각L20·매출3,000,000 C·회사 현금100,000 C이면 OFF05로 이전. 현재 배분은 유지된다.",
+      "approvalGroupId": "APPROVAL_GATE05",
+      "completionEventId": "APPROVAL_GATE05",
+      "approvalActionGoalId": "GATE05",
+      "approvalAliases": [
+        "Q20",
+        "GATE05"
+      ],
+      "prerequisiteMeaning": "선행 목록은 완료 사실의 연결이다. 승인 버튼은 연결된 게이트의 READY 상태에서 사용하며 게이트 완료 후 별도 승인하지 않는다.",
+      "chargePolicy": "연결된 게이트 승인에서 기존 비용을 한 번만 차감한다. 이 메인 과제에 별도 비용·별도 승인은 없다."
+    },
+    {
+      "id": "Q21",
+      "title": "전시대마다 다른 이유",
+      "category": "main",
+      "act": 5,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-012",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.7"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE05"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 5; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "releasedDistinctProductCount",
+          "operator": ">=",
+          "target": 6,
+          "unit": "distinct_product",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "출시 제품 {서로 다른 수}/6",
+      "actions": [
+        "도감에서 출시 완료한 제품을 종류별로 본다.",
+        "부족한 종류를 개발비·회사시간과 함께 비교한다.",
+        "서로 다른6개 제품이 출시 완료될 때까지 계획한다."
+      ],
+      "blockedHints": [
+        "P01~P06는6종을 채우는 한 예시다.",
+        "3개운영슬롯을 모두 채우는 것은 추가조건이 아니다.",
+        "이벤트A/B/C 제품과 주식 평가액은 출시수에 포함하지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "제품 소개 카드 묶음"
+        ],
+        "source": "design/ch03_campaign.json#3.7"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE06",
+        "Q25"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "P01~P06가 모두 출시돼 있으면6/6. 세 제품을 동시에운영하지 않아도 완료다."
+    },
+    {
+      "id": "Q22",
+      "title": "팀에는 여러 답이",
+      "category": "main",
+      "act": 5,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-012",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.7"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE05"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 5; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "hiredDistinctDepartmentStaffCount",
+          "operator": ">=",
+          "target": 6,
+          "unit": "distinct_staff",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "부서 직원 채용 {서로 다른 수}/6",
+      "actions": [
+        "부서 직원12명 중 채용 완료한 사람 수를 확인한다.",
+        "빈 역할과 채용비를 비교하여 부족한 인원을 고른다.",
+        "확정 채용 후 서로 다른6명이 도감에 남았는지 확인한다."
+      ],
+      "blockedHints": [
+        "B00를 더해6명으로 계산하지 않는다.",
+        "채용한 인물은 미배치여도 이 목표에 포함한다.",
+        "가챠·중복직원·유료채용은 없다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "단체 사진 포즈1종"
+        ],
+        "source": "design/ch03_campaign.json#3.7"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE06",
+        "Q25"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "S01·S02·D01·D02·O01·O02를 채용한 상태면6명. B00는 별도 자동화 인물이다."
+    },
+    {
+      "id": "Q23",
+      "title": "다음 단계는 내가 고른다",
+      "category": "main",
+      "act": 5,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-012",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.7"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE05"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 5; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "completedDistinctResearchCount",
+          "operator": ">=",
+          "target": 6,
+          "unit": "distinct_research",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "완료 연구 {서로 다른 수}/6",
+      "actions": [
+        "완료된 연구ID와 다음 선행망을 확인한다.",
+        "현재 병목에 맞는 미완료 연구를 선택한다.",
+        "여섯번째 연구까지 실제 완료한 기록을 확인한다."
+      ],
+      "blockedHints": [
+        "RE01·RE02·RE03·RE04·RE06·RE07는 선행이 맞는6개 예시다.",
+        "RE05 투자 분석을 반드시 고를 필요는 없다.",
+        "목표 고정과 대기열은 완료 개수를 늘리지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "미래 계획 노트"
+        ],
+        "source": "design/ch03_campaign.json#3.7"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE06",
+        "Q25"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "위6개가 COMPLETE이면 완료. 모든 연구12개나 주식 학습을 끝낼 필요는 없다."
+    },
+    {
+      "id": "Q24",
+      "title": "멈춰도 이어지는 하루",
+      "category": "main",
+      "act": 5,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-012",
+        "rules/ch14_player_experience.json#UXR-010"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE05"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 5; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "offlineRulesExplanationConfirmed",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "everSavedTarget",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "부재 규칙 확인 0/1 · 목표 저장 0/1",
+      "actions": [
+        "비접속 운영 설명에서 실제 부재와 최대24시간 인정의 차이를 확인한다.",
+        "다음에 이어갈 목표 한 개를 저장한다.",
+        "두 사실이 체크됐는지 확인하고 원하면 세션을 종료한다."
+      ],
+      "blockedHints": [
+        "실제로24시간 쉬거나 앱을 강제로 종료할 필요는 없다.",
+        "이전에 저장한 목표 사실이 있으면 설명 확인만으로 두 조건을 채울 수 있다.",
+        "복귀 보고를 읽는다고 수익이 반복 지급되지 않는다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "24시간 보고서 테두리"
+        ],
+        "source": "design/ch03_campaign.json#3.7"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE06",
+        "Q25"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "Q09에서 목표를 저장한 이력이 있고 지금부재 규칙을 확인하면 완료. 부재시간0이어도 된다."
+    },
+    {
+      "id": "Q25",
+      "title": "이어진 회사, 이어진 사람",
+      "category": "main",
+      "act": 5,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-012",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.7"
+      ],
+      "prerequisiteGoalIds": [
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24",
+        "GATE06"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 5; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "gates.GATE06.approved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "Q21~24 {완료}/4 · GATE06 승인 0/1",
+      "actions": [
+        "제품6종·직원6명·연구6개·부재설명/목표저장을 확인한다.",
+        "본업총매출90,000,000 C·각L30·이전비2,000,000 C를 준비한다.",
+        "연결의 타워 이전을 확정한다."
+      ],
+      "blockedHints": [
+        "이전은 강제 리셋이 아니며 연구·직원XP·투자계좌가 보존된다.",
+        "주식과IPO를 해야 타워로 갈 수 있는 것은 아니다."
+      ],
+      "completion": "GATE06 승인 사건에서 Q25 COMPLETE를 함께 저장한다. 외형·회고는 '보상 받기'로 계보당 한 번 수령한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "Act06 접근",
+          "연결 통로 장식"
+        ],
+        "source": "design/ch03_campaign.json#3.7"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "앞4Q 완료·세 부서L30·매출90,000,000 C·현금2,000,000 C이면 OFF06. 부서상한은L50으로 열린다.",
+      "approvalGroupId": "APPROVAL_GATE06",
+      "completionEventId": "APPROVAL_GATE06",
+      "approvalActionGoalId": "GATE06",
+      "approvalAliases": [
+        "Q25",
+        "GATE06"
+      ],
+      "prerequisiteMeaning": "선행 목록은 완료 사실의 연결이다. 승인 버튼은 연결된 게이트의 READY 상태에서 사용하며 게이트 완료 후 별도 승인하지 않는다.",
+      "chargePolicy": "연결된 게이트 승인에서 기존 비용을 한 번만 차감한다. 이 메인 과제에 별도 비용·별도 승인은 없다."
+    },
+    {
+      "id": "Q26",
+      "title": "올해의 대표작",
+      "category": "main",
+      "act": 6,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-013",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.8"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE06"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 6; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "products.P12.status",
+          "operator": "=",
+          "target": "launched",
+          "unit": "product_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "releasedDistinctProductCount",
+          "operator": ">=",
+          "target": 8,
+          "unit": "distinct_product",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "P12 출시 0/1 · 전체 출시 {서로 다른 수}/8 · 개발비5,000,000 C",
+      "actions": [
+        "RE12 완료와 P12 개발 조건을 확인한다.",
+        "회사 현금5,000,000 C로 P12 개발을 시작한다.",
+        "3,600초 회사시간 뒤 P12 출시를 확인한다.",
+        "P01을 포함한 서로 다른 출시 제품이8개인지 확인하고 부족한 종류를 개발한다."
+      ],
+      "blockedHints": [
+        "개발 진행중이나 K08 수락은 P12 출시가 아니다.",
+        "P12는 RE12를 완료해야 개발할 수 있다.",
+        "모든12종 출시가 아니라 P12를 포함한8종 출시를 요구한다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "대표작 전시 패널"
+        ],
+        "source": "design/ch03_campaign.json#3.8"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE07",
+        "Q30"
+      ],
+      "estimatedTime": "P12 개발3,600초(60분) 인정회사시간. RE12 선행·자금·추가출시 소요는 별도.",
+      "successExample": "P01·P02·P03·P04·P05·P06·P08·P12가 RELEASED이면8종으로 완료된다. K08 완료는 최종 게이트의 별도 조건이다.",
+      "costMinor": 500000000
+    },
+    {
+      "id": "Q27",
+      "title": "배운 만큼 이어지는 회사",
+      "category": "main",
+      "act": 6,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-013",
+        "design/research_parameters.json#research"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE06"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 6; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "research.RE12.status",
+          "operator": "=",
+          "target": "completed",
+          "unit": "research_state",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "RE10 완료 0/1 · RE12 완료 0/1 · 현재 연구 남은회사시간",
+      "actions": [
+        "RE10을 중심으로 RE12의 선행 연구망을 확인한다.",
+        "부족한 선행 연구를 실제 완료한다.",
+        "OFF06 에서20,000,000 C·7,200초의 RE12를 시작한다.",
+        "완료효과와 대표 프로젝트 접근을 확인한다."
+      ],
+      "blockedHints": [
+        "필수 선행망은 RE01·02·03·04·06·07·08·09·10·12의10개다.",
+        "RE05·RE11는 선택 연구이며 본편 완주에 강제하지 않는다.",
+        "대기열에 RE12를 넣은 상태는 완료가 아니다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "졸업 연구 노트 외형"
+        ],
+        "source": "design/ch03_campaign.json#3.8"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE07",
+        "Q30"
+      ],
+      "estimatedTime": "RE12 자체7,200초(120분). 필수10개 연구의 고정 시간 합17,700초(295분)는 자금·해금 대기를 제외한 계산이며 달력시간 보장이 아니다.",
+      "successExample": "RE10 완료 후 RE12를20,000,000 C로 시작하여7,200초 회사시간을 진행하면 완료된다. 이후 P12 개발을 시작할 수 있다.",
+      "requiredResearchIds": [
+        "RE01",
+        "RE02",
+        "RE03",
+        "RE04",
+        "RE06",
+        "RE07",
+        "RE08",
+        "RE09",
+        "RE10",
+        "RE12"
+      ],
+      "optionalResearchIds": [
+        "RE05",
+        "RE11"
+      ],
+      "costMinor": 2000000000
+    },
+    {
+      "id": "Q28",
+      "title": "같은 편의 얼굴",
+      "category": "main",
+      "act": 6,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-013",
+        "rules/ch08_campaign.json#STG-002",
+        "rules/ch08_campaign.json#STG-014",
+        "design/ch03_campaign.json#3.8"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE06"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 6; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "hiredDistinctDepartmentStaffCount",
+          "operator": ">=",
+          "target": 8,
+          "unit": "distinct_staff",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "부서 직원 채용 {서로 다른 수}/8",
+      "actions": [
+        "채용한 부서 직원ID를 세고 미채용 역할과 비용을 확인한다.",
+        "부족한 인물을 확정 채용한다.",
+        "B00를 제외한 서로 다른 직원8명이 보유목록에 있는지 확인한다."
+      ],
+      "blockedHints": [
+        "8명 모두 동시에 활동 배치할 필요는 없다.",
+        "이미8명 채용했으면 과제를 열기 전 사실도 소급 인정한다.",
+        "직원12명 전원·희귀도·숙련단계는 추가조건이 아니다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "엔딩 팀 사진"
+        ],
+        "source": "design/ch03_campaign.json#3.8"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE07",
+        "Q30"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "S01·S02·S03·D01·D02·O01·O02·O03가 채용돼 있으면8명이다. 일부를 미배치해도 완료된다."
+    },
+    {
+      "id": "Q29",
+      "title": "대표가 적는 한 문장",
+      "category": "main",
+      "act": 6,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-013",
+        "rules/ch14_player_experience.json#UXR-006",
+        "rules/ch14_player_experience.json#UXR-007"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE06"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 6; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "endingStyleChoiceExplicitlySaved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "엔딩 정체성 저장 0/1 · 현재E01/E02/E03",
+      "actions": [
+        "E01 속도·E02 품질·E03 관계의 결말 미리보기를 연다.",
+        "회사에 남기고 싶은 정체성 한 개를 선택한다.",
+        "'이 결말로 보기'로 명시 저장한다."
+      ],
+      "blockedHints": [
+        "Q14 선호전략과는 별도 선택이다.",
+        "결말마다 대사·무료외형만 다르며 기본효율과 후속접근은 같다.",
+        "최초 완주 승인 전 무료 재선택이 가능하다. 미리보기만 열면 미완료다."
+      ],
+      "completion": "확정 상태가 조건을 만족하면 COMPLETE로 자동 판정한다. '보상 받기'는 외형·기록만 한 번 수령하며 지급 키는 saveLineageId+questId다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "엔딩 선택 기록"
+        ],
+        "source": "design/ch03_campaign.json#3.8"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [
+        "GATE07",
+        "Q30"
+      ],
+      "estimatedTime": "강제 마감이나 출석 대기는 없다. 비용·회사 상태·이미 수행한 사실에 따라 달라지며 예상은 가설이다.",
+      "successExample": "Q14에서 속도를 선호했어도 Q29에서 E03를 명시 저장하면 Q29 완료와 A18 자격을 얻는다.",
+      "allowedValues": [
+        "E01",
+        "E02",
+        "E03"
+      ]
+    },
+    {
+      "id": "Q30",
+      "title": "내일도 열리는 회사",
+      "category": "main",
+      "act": 6,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-013",
+        "rules/ch08_campaign.json#STG-016",
+        "rules/ch14_player_experience.json#UXR-007",
+        "design/economy_parameters.json#gates",
+        "design/economy_parameters.json#contracts"
+      ],
+      "prerequisiteGoalIds": [
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29",
+        "GATE07"
+      ],
+      "activation": "P1 전체 캠페인이 제공되는 빌드에서 officeStage >= 6; 해당 Act 진입 시 ACTIVE. 이미 달성한 저장 사실은 소급 판정한다. 마지막 과제는 게이트 진행 카드로 보이며 앞 네 과제를 병렬로 수행한다.",
+      "conditions": [
+        {
+          "metric": "gates.GATE07.approved",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "Q26~29 {완료}/4 · GATE07승인0/1 · 본편완료",
+      "actions": [
+        "Q26~Q29의 제품·연구·채용·엔딩선택 사실을 확인한다.",
+        "세 부서L40·본업 총매출5,000,000,000 C·P12 출시·K08 완료를 확인한다.",
+        "GATE07이 READY이면 같은 승인 그룹의 무료 본편완료 버튼을 누른다.",
+        "선택 엔딩 후 '내일의 회사로'를 선택해 원래 회사를 이어간다."
+      ],
+      "blockedHints": [
+        "K08은 P12 100,000개 납품이다. K12와 같은 생산량을 중복 배정하지 않는다.",
+        "계약 보너스·주식 수익을 누적 본업 총매출에 더하지 않는다.",
+        "GATE07과 Q30은 한 번의 무료 승인으로 함께 완료된다.",
+        "주식·IPO·지사·이벤트·결제는 필수 완주조건이 아니다."
+      ],
+      "completion": "GATE07의 무료 본편완료 승인 사건에서 campaignCompleted·회고스냅샷·Q30 COMPLETE를 함께 저장한다. Q30기록/외형은 지급키 saveLineageId+Q30으로 한 번 수령한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "퀘스트 보상 자체의 추가 경제효과는 0이다. 구매·연구·출시 등 기존 시스템 효과만 적용한다.",
+        "items": [
+          "선택 엔딩",
+          "자유 경영 접근",
+          "도전 아카이브"
+        ],
+        "source": "design/ch03_campaign.json#3.8"
+      },
+      "repeatPolicy": "저장 계보당 한 번. 재열람·재접속·백업 복원으로 다시 지급하지 않는다.",
+      "retention": "COMPLETE/CLAIMED 사실과 지급 이력을 보존한다. 이후 배치·제품·이름·선호를 바꿔도 완료를 되돌리지 않는다.",
+      "nextGoalIds": [],
+      "estimatedTime": "전체2~4주는 초기 기획가설이다. 성장·선택·접속·K08 생산에 따라 달라지며 실제 완주 검증결과가 아니다.",
+      "successExample": "OFF06·P12 포함8제품·8직원·RE12·E03 선택·각L40·총매출5,000,000,000 C·K08 완료에서 무료 승인하면 GATE07과 Q30이 함께 완료된다. 기존 현금·주식·주문은 보존된다.",
+      "costMinor": 0,
+      "approvalGroupId": "APPROVAL_GATE07",
+      "completionEventId": "APPROVAL_GATE07",
+      "approvalActionGoalId": "GATE07",
+      "approvalAliases": [
+        "Q30",
+        "GATE07"
+      ],
+      "prerequisiteMeaning": "선행 목록은 완료 사실의 연결이다. 승인 버튼은 연결된 게이트의 READY 상태에서 사용하며 게이트 완료 후 별도 승인하지 않는다.",
+      "chargePolicy": "연결된 게이트 승인에서 기존 비용을 한 번만 차감한다. 이 메인 과제에 별도 비용·별도 승인은 없다."
+    },
+    {
+      "id": "GATE02",
+      "title": "창문 있는 사무실로 이전",
+      "category": "gate",
+      "act": 1,
+      "release": "P0",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-003",
+        "rules/ch08_campaign.json#STG-004",
+        "rules/ch08_campaign.json#STG-005",
+        "design/economy_parameters.json#gates"
+      ],
+      "prerequisiteGoalIds": [
+        "Q01",
+        "Q02",
+        "Q03",
+        "Q04"
+      ],
+      "activation": "현재 officeStage = 1. Q01·Q02·Q03·Q04는 병렬 완료를 확인하며, Q05를 게이트의 선행으로 요구하지 않는다. P0부터 제공한다.",
+      "conditions": [
+        {
+          "metric": "officeStage",
+          "operator": "=",
+          "target": 1,
+          "unit": "stage",
+          "scope": "current_company_state"
+        },
+        {
+          "metric": "quest.Q01.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q02.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q03.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q04.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 25000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 2,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 8000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "economicConditions": [
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 25000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 2,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 8000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "앞 네 과제 {완료}/4 · 본업 총매출 {현재}/250 C · 각 부서 L2 · 이전비 80 C / 회사 현금 {현재}",
+      "actions": [
+        "Q01·Q02·Q03·Q04가 COMPLETE 또는CLAIMED인지 확인한다.",
+        "영업·개발·납품을 각각 L2 이상으로 키운다.",
+        "본업 생산 총매출 250 C와 회사 현금 80 C를 따로 준비한다.",
+        "이전 검토에서 자산 보존과 비용을 읽고 '새 사무실로 이전'을 확정한다."
+      ],
+      "blockedHints": [
+        "경제 조건만 충족해도 앞 네 메인 과제가 미완료라면 승인되지 않는다.",
+        "누적 총매출은 production_sale만 세며 지원금·계약 완료금·배당·주식 매도·이체·환불은 제외한다.",
+        "회사 현금 부족분은 자동 생산으로 마련하거나 자유 투자현금을 명시 출금한다. 평가액·예약금은 자동 결제에 쓰지 않는다.",
+        "Q05와 GATE02는 같은 승인 사건의 결과다. 비용을 두 번 지불하거나 Q05를 먼저 완료할 필요가 없다."
+      ],
+      "completion": "승인 명령에서 이전비 8,000 minor 차감·OFF02 진입·새 상한·GATE02 완료·Q05 COMPLETE를 한 번 확정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "추가 현금이나 무료 레벨상승은0. 기존 단계상한 L10와 다음 사무실 콘텐츠 접근만 연다.",
+        "items": [
+          "OFF02 접근",
+          "부서 상한 L10"
+        ],
+        "source": "design/economy_parameters.json#gates"
+      },
+      "costMinor": 8000,
+      "repeatPolicy": "저장 계보당 한 번 승인. 같은 gateId/requestId 재전송은 원결과를 반환한다.",
+      "retention": "이전·완주 사실을 보존한다. 현금·부서·직원·제품·연구·주식·주문·기록을 강제로 초기화하지 않는다.",
+      "nextGoalIds": [
+        "Q05",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "estimatedTime": "강제 마감은 없다. 현금·누적매출·앞 과제의 진행에 따라 달라지며 표시 대기시간은 현재속도 기준 참고값이다.",
+      "successExample": "현재 OFF01·Q01·Q02·Q03·Q04 완료·본업총매출 25,000 minor·각L2·정산 후 승인시점 회사 현금 8,000 minor면 OFF02로 이전하고 현금0·Q05완료가 기록된다.",
+      "approvalGroupId": "APPROVAL_GATE02",
+      "completionEventId": "APPROVAL_GATE02",
+      "approvalActionGoalId": "GATE02",
+      "approvalAliases": [
+        "Q05",
+        "GATE02"
+      ],
+      "readyExpression": "미승인 상태에서 현재 단계·앞 네 과제·모든 경제조건이 충족되면 READY다. READY는 완료나 비용 차감이 아니다.",
+      "chargePolicy": "승인 그룹 전체에서 기존 이전비 또는 무료 완주비용을 한 번만 적용한다."
+    },
+    {
+      "id": "GATE03",
+      "title": "골목 본사로 이전",
+      "category": "gate",
+      "act": 2,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-003",
+        "rules/ch08_campaign.json#STG-004",
+        "rules/ch08_campaign.json#STG-005",
+        "design/economy_parameters.json#gates"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE02",
+        "Q06",
+        "Q07",
+        "Q08",
+        "Q09"
+      ],
+      "activation": "현재 officeStage = 2. Q06·Q07·Q08·Q09는 병렬 완료를 확인하며, Q10를 게이트의 선행으로 요구하지 않는다. P1 전체 캠페인 빌드에서 제공한다.",
+      "conditions": [
+        {
+          "metric": "officeStage",
+          "operator": "=",
+          "target": 2,
+          "unit": "stage",
+          "scope": "current_company_state"
+        },
+        {
+          "metric": "quest.Q06.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q07.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q08.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q09.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 150000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 5,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 40000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "economicConditions": [
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 150000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 5,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 40000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "앞 네 과제 {완료}/4 · 본업 총매출 {현재}/1,500 C · 각 부서 L5 · 이전비 400 C / 회사 현금 {현재}",
+      "actions": [
+        "Q06·Q07·Q08·Q09가 COMPLETE 또는CLAIMED인지 확인한다.",
+        "영업·개발·납품을 각각 L5 이상으로 키운다.",
+        "본업 생산 총매출 1,500 C와 회사 현금 400 C를 따로 준비한다.",
+        "이전 검토에서 자산 보존과 비용을 읽고 '새 사무실로 이전'을 확정한다."
+      ],
+      "blockedHints": [
+        "경제 조건만 충족해도 앞 네 메인 과제가 미완료라면 승인되지 않는다.",
+        "누적 총매출은 production_sale만 세며 지원금·계약 완료금·배당·주식 매도·이체·환불은 제외한다.",
+        "회사 현금 부족분은 자동 생산으로 마련하거나 자유 투자현금을 명시 출금한다. 평가액·예약금은 자동 결제에 쓰지 않는다.",
+        "Q10와 GATE03는 같은 승인 사건의 결과다. 비용을 두 번 지불하거나 Q10를 먼저 완료할 필요가 없다."
+      ],
+      "completion": "승인 명령에서 이전비 40,000 minor 차감·OFF03 진입·새 상한·GATE03 완료·Q10 COMPLETE를 한 번 확정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "추가 현금이나 무료 레벨상승은0. 기존 단계상한 L20와 다음 사무실 콘텐츠 접근만 연다.",
+        "items": [
+          "OFF03 접근",
+          "부서 상한 L20"
+        ],
+        "source": "design/economy_parameters.json#gates"
+      },
+      "costMinor": 40000,
+      "repeatPolicy": "저장 계보당 한 번 승인. 같은 gateId/requestId 재전송은 원결과를 반환한다.",
+      "retention": "이전·완주 사실을 보존한다. 현금·부서·직원·제품·연구·주식·주문·기록을 강제로 초기화하지 않는다.",
+      "nextGoalIds": [
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14"
+      ],
+      "estimatedTime": "강제 마감은 없다. 현금·누적매출·앞 과제의 진행에 따라 달라지며 표시 대기시간은 현재속도 기준 참고값이다.",
+      "successExample": "현재 OFF02·Q06·Q07·Q08·Q09 완료·본업총매출 150,000 minor·각L5·정산 후 승인시점 회사 현금 40,000 minor면 OFF03로 이전하고 현금0·Q10완료가 기록된다.",
+      "approvalGroupId": "APPROVAL_GATE03",
+      "completionEventId": "APPROVAL_GATE03",
+      "approvalActionGoalId": "GATE03",
+      "approvalAliases": [
+        "Q10",
+        "GATE03"
+      ],
+      "readyExpression": "미승인 상태에서 현재 단계·앞 네 과제·모든 경제조건이 충족되면 READY다. READY는 완료나 비용 차감이 아니다.",
+      "chargePolicy": "승인 그룹 전체에서 기존 이전비 또는 무료 완주비용을 한 번만 적용한다."
+    },
+    {
+      "id": "GATE04",
+      "title": "강변 캠퍼스로 이전",
+      "category": "gate",
+      "act": 3,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-003",
+        "rules/ch08_campaign.json#STG-004",
+        "rules/ch08_campaign.json#STG-005",
+        "design/economy_parameters.json#gates"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE03",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14"
+      ],
+      "activation": "현재 officeStage = 3. Q11·Q12·Q13·Q14는 병렬 완료를 확인하며, Q15를 게이트의 선행으로 요구하지 않는다. P1 전체 캠페인 빌드에서 제공한다.",
+      "conditions": [
+        {
+          "metric": "officeStage",
+          "operator": "=",
+          "target": 3,
+          "unit": "stage",
+          "scope": "current_company_state"
+        },
+        {
+          "metric": "quest.Q11.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q12.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q13.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q14.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 6000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 10,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 600000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "economicConditions": [
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 6000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 10,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 600000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "앞 네 과제 {완료}/4 · 본업 총매출 {현재}/60,000 C · 각 부서 L10 · 이전비 6,000 C / 회사 현금 {현재}",
+      "actions": [
+        "Q11·Q12·Q13·Q14가 COMPLETE 또는CLAIMED인지 확인한다.",
+        "영업·개발·납품을 각각 L10 이상으로 키운다.",
+        "본업 생산 총매출 60,000 C와 회사 현금 6,000 C를 따로 준비한다.",
+        "이전 검토에서 자산 보존과 비용을 읽고 '새 사무실로 이전'을 확정한다."
+      ],
+      "blockedHints": [
+        "경제 조건만 충족해도 앞 네 메인 과제가 미완료라면 승인되지 않는다.",
+        "누적 총매출은 production_sale만 세며 지원금·계약 완료금·배당·주식 매도·이체·환불은 제외한다.",
+        "회사 현금 부족분은 자동 생산으로 마련하거나 자유 투자현금을 명시 출금한다. 평가액·예약금은 자동 결제에 쓰지 않는다.",
+        "Q15와 GATE04는 같은 승인 사건의 결과다. 비용을 두 번 지불하거나 Q15를 먼저 완료할 필요가 없다."
+      ],
+      "completion": "승인 명령에서 이전비 600,000 minor 차감·OFF04 진입·새 상한·GATE04 완료·Q15 COMPLETE를 한 번 확정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "추가 현금이나 무료 레벨상승은0. 기존 단계상한 L30와 다음 사무실 콘텐츠 접근만 연다.",
+        "items": [
+          "OFF04 접근",
+          "부서 상한 L30"
+        ],
+        "source": "design/economy_parameters.json#gates"
+      },
+      "costMinor": 600000,
+      "repeatPolicy": "저장 계보당 한 번 승인. 같은 gateId/requestId 재전송은 원결과를 반환한다.",
+      "retention": "이전·완주 사실을 보존한다. 현금·부서·직원·제품·연구·주식·주문·기록을 강제로 초기화하지 않는다.",
+      "nextGoalIds": [
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19"
+      ],
+      "estimatedTime": "강제 마감은 없다. 현금·누적매출·앞 과제의 진행에 따라 달라지며 표시 대기시간은 현재속도 기준 참고값이다.",
+      "successExample": "현재 OFF03·Q11·Q12·Q13·Q14 완료·본업총매출 6,000,000 minor·각L10·정산 후 승인시점 회사 현금 600,000 minor면 OFF04로 이전하고 현금0·Q15완료가 기록된다.",
+      "approvalGroupId": "APPROVAL_GATE04",
+      "completionEventId": "APPROVAL_GATE04",
+      "approvalActionGoalId": "GATE04",
+      "approvalAliases": [
+        "Q15",
+        "GATE04"
+      ],
+      "readyExpression": "미승인 상태에서 현재 단계·앞 네 과제·모든 경제조건이 충족되면 READY다. READY는 완료나 비용 차감이 아니다.",
+      "chargePolicy": "승인 그룹 전체에서 기존 이전비 또는 무료 완주비용을 한 번만 적용한다."
+    },
+    {
+      "id": "GATE05",
+      "title": "도시혁신센터로 이전",
+      "category": "gate",
+      "act": 4,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-003",
+        "rules/ch08_campaign.json#STG-004",
+        "rules/ch08_campaign.json#STG-005",
+        "design/economy_parameters.json#gates"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE04",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19"
+      ],
+      "activation": "현재 officeStage = 4. Q16·Q17·Q18·Q19는 병렬 완료를 확인하며, Q20를 게이트의 선행으로 요구하지 않는다. P1 전체 캠페인 빌드에서 제공한다.",
+      "conditions": [
+        {
+          "metric": "officeStage",
+          "operator": "=",
+          "target": 4,
+          "unit": "stage",
+          "scope": "current_company_state"
+        },
+        {
+          "metric": "quest.Q16.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q17.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q18.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q19.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 300000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 20,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 10000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "economicConditions": [
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 300000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 20,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 10000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "앞 네 과제 {완료}/4 · 본업 총매출 {현재}/3,000,000 C · 각 부서 L20 · 이전비 100,000 C / 회사 현금 {현재}",
+      "actions": [
+        "Q16·Q17·Q18·Q19가 COMPLETE 또는CLAIMED인지 확인한다.",
+        "영업·개발·납품을 각각 L20 이상으로 키운다.",
+        "본업 생산 총매출 3,000,000 C와 회사 현금 100,000 C를 따로 준비한다.",
+        "이전 검토에서 자산 보존과 비용을 읽고 '새 사무실로 이전'을 확정한다."
+      ],
+      "blockedHints": [
+        "경제 조건만 충족해도 앞 네 메인 과제가 미완료라면 승인되지 않는다.",
+        "누적 총매출은 production_sale만 세며 지원금·계약 완료금·배당·주식 매도·이체·환불은 제외한다.",
+        "회사 현금 부족분은 자동 생산으로 마련하거나 자유 투자현금을 명시 출금한다. 평가액·예약금은 자동 결제에 쓰지 않는다.",
+        "Q20와 GATE05는 같은 승인 사건의 결과다. 비용을 두 번 지불하거나 Q20를 먼저 완료할 필요가 없다."
+      ],
+      "completion": "승인 명령에서 이전비 10,000,000 minor 차감·OFF05 진입·새 상한·GATE05 완료·Q20 COMPLETE를 한 번 확정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "추가 현금이나 무료 레벨상승은0. 기존 단계상한 L40와 다음 사무실 콘텐츠 접근만 연다.",
+        "items": [
+          "OFF05 접근",
+          "부서 상한 L40"
+        ],
+        "source": "design/economy_parameters.json#gates"
+      },
+      "costMinor": 10000000,
+      "repeatPolicy": "저장 계보당 한 번 승인. 같은 gateId/requestId 재전송은 원결과를 반환한다.",
+      "retention": "이전·완주 사실을 보존한다. 현금·부서·직원·제품·연구·주식·주문·기록을 강제로 초기화하지 않는다.",
+      "nextGoalIds": [
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "estimatedTime": "강제 마감은 없다. 현금·누적매출·앞 과제의 진행에 따라 달라지며 표시 대기시간은 현재속도 기준 참고값이다.",
+      "successExample": "현재 OFF04·Q16·Q17·Q18·Q19 완료·본업총매출 300,000,000 minor·각L20·정산 후 승인시점 회사 현금 10,000,000 minor면 OFF05로 이전하고 현금0·Q20완료가 기록된다.",
+      "approvalGroupId": "APPROVAL_GATE05",
+      "completionEventId": "APPROVAL_GATE05",
+      "approvalActionGoalId": "GATE05",
+      "approvalAliases": [
+        "Q20",
+        "GATE05"
+      ],
+      "readyExpression": "미승인 상태에서 현재 단계·앞 네 과제·모든 경제조건이 충족되면 READY다. READY는 완료나 비용 차감이 아니다.",
+      "chargePolicy": "승인 그룹 전체에서 기존 이전비 또는 무료 완주비용을 한 번만 적용한다."
+    },
+    {
+      "id": "GATE06",
+      "title": "연결의 타워로 이전",
+      "category": "gate",
+      "act": 5,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-003",
+        "rules/ch08_campaign.json#STG-004",
+        "rules/ch08_campaign.json#STG-005",
+        "design/economy_parameters.json#gates"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE05",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "activation": "현재 officeStage = 5. Q21·Q22·Q23·Q24는 병렬 완료를 확인하며, Q25를 게이트의 선행으로 요구하지 않는다. P1 전체 캠페인 빌드에서 제공한다.",
+      "conditions": [
+        {
+          "metric": "officeStage",
+          "operator": "=",
+          "target": 5,
+          "unit": "stage",
+          "scope": "current_company_state"
+        },
+        {
+          "metric": "quest.Q21.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q22.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q23.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q24.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 9000000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 30,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 200000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "economicConditions": [
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 9000000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 30,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 200000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "앞 네 과제 {완료}/4 · 본업 총매출 {현재}/90,000,000 C · 각 부서 L30 · 이전비 2,000,000 C / 회사 현금 {현재}",
+      "actions": [
+        "Q21·Q22·Q23·Q24가 COMPLETE 또는CLAIMED인지 확인한다.",
+        "영업·개발·납품을 각각 L30 이상으로 키운다.",
+        "본업 생산 총매출 90,000,000 C와 회사 현금 2,000,000 C를 따로 준비한다.",
+        "이전 검토에서 자산 보존과 비용을 읽고 '새 사무실로 이전'을 확정한다."
+      ],
+      "blockedHints": [
+        "경제 조건만 충족해도 앞 네 메인 과제가 미완료라면 승인되지 않는다.",
+        "누적 총매출은 production_sale만 세며 지원금·계약 완료금·배당·주식 매도·이체·환불은 제외한다.",
+        "회사 현금 부족분은 자동 생산으로 마련하거나 자유 투자현금을 명시 출금한다. 평가액·예약금은 자동 결제에 쓰지 않는다.",
+        "Q25와 GATE06는 같은 승인 사건의 결과다. 비용을 두 번 지불하거나 Q25를 먼저 완료할 필요가 없다."
+      ],
+      "completion": "승인 명령에서 이전비 200,000,000 minor 차감·OFF06 진입·새 상한·GATE06 완료·Q25 COMPLETE를 한 번 확정한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "추가 현금이나 무료 레벨상승은0. 기존 단계상한 L50와 다음 사무실 콘텐츠 접근만 연다.",
+        "items": [
+          "OFF06 접근",
+          "부서 상한 L50"
+        ],
+        "source": "design/economy_parameters.json#gates"
+      },
+      "costMinor": 200000000,
+      "repeatPolicy": "저장 계보당 한 번 승인. 같은 gateId/requestId 재전송은 원결과를 반환한다.",
+      "retention": "이전·완주 사실을 보존한다. 현금·부서·직원·제품·연구·주식·주문·기록을 강제로 초기화하지 않는다.",
+      "nextGoalIds": [
+        "Q25",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29"
+      ],
+      "estimatedTime": "강제 마감은 없다. 현금·누적매출·앞 과제의 진행에 따라 달라지며 표시 대기시간은 현재속도 기준 참고값이다.",
+      "successExample": "현재 OFF05·Q21·Q22·Q23·Q24 완료·본업총매출 9,000,000,000 minor·각L30·정산 후 승인시점 회사 현금 200,000,000 minor면 OFF06로 이전하고 현금0·Q25완료가 기록된다.",
+      "approvalGroupId": "APPROVAL_GATE06",
+      "completionEventId": "APPROVAL_GATE06",
+      "approvalActionGoalId": "GATE06",
+      "approvalAliases": [
+        "Q25",
+        "GATE06"
+      ],
+      "readyExpression": "미승인 상태에서 현재 단계·앞 네 과제·모든 경제조건이 충족되면 READY다. READY는 완료나 비용 차감이 아니다.",
+      "chargePolicy": "승인 그룹 전체에서 기존 이전비 또는 무료 완주비용을 한 번만 적용한다."
+    },
+    {
+      "id": "GATE07",
+      "title": "대표 회사 완주 승인",
+      "category": "gate",
+      "act": 6,
+      "release": "P1",
+      "mandatoryForCampaign": true,
+      "scope": "company_lineage",
+      "basis": "기존 목표 유지",
+      "displayBasis": "목표 표시 세부 확정",
+      "sourceRefs": [
+        "rules/ch08_campaign.json#STG-003",
+        "rules/ch08_campaign.json#STG-004",
+        "rules/ch08_campaign.json#STG-013",
+        "design/economy_parameters.json#gates"
+      ],
+      "prerequisiteGoalIds": [
+        "GATE06",
+        "Q26",
+        "Q27",
+        "Q28",
+        "Q29"
+      ],
+      "activation": "현재 officeStage = 6. Q26·Q27·Q28·Q29는 병렬 완료를 확인하며, Q30를 게이트의 선행으로 요구하지 않는다. P1 전체 캠페인 빌드에서 제공한다.",
+      "conditions": [
+        {
+          "metric": "officeStage",
+          "operator": "=",
+          "target": 6,
+          "unit": "stage",
+          "scope": "current_company_state"
+        },
+        {
+          "metric": "quest.Q26.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q27.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q28.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "quest.Q29.state",
+          "operator": "in",
+          "target": [
+            "COMPLETE",
+            "CLAIMED"
+          ],
+          "unit": "quest_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 500000000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 40,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 0,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "products.P12.status",
+          "operator": "=",
+          "target": "launched",
+          "unit": "product_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "contracts.K08.completed",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "economicConditions": [
+        {
+          "metric": "lifetimeProductionGrossMinor",
+          "operator": ">=",
+          "target": 500000000000,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "minimumOfAllDepartmentLevels",
+          "operator": ">=",
+          "target": 40,
+          "unit": "level",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "companyCashMinorAtApproval",
+          "operator": ">=",
+          "target": 0,
+          "unit": "minor",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "products.P12.status",
+          "operator": "=",
+          "target": "launched",
+          "unit": "product_state",
+          "scope": "company_lineage"
+        },
+        {
+          "metric": "contracts.K08.completed",
+          "operator": "=",
+          "target": true,
+          "unit": "fact",
+          "scope": "company_lineage"
+        }
+      ],
+      "progressDisplay": "앞 네 과제 {완료}/4 · 본업 총매출 {현재}/5,000,000,000 C · 각 부서 L40 · P12 출시·K08 완료 · 승인비0 C",
+      "actions": [
+        "Q26~Q29의 제품8종·RE12·직원8명·엔딩 정체성 조건을 확인한다.",
+        "OFF06 에서 본업 총매출5,000,000,000 C와 세 부서각L40을 확인한다.",
+        "P12 출시와 K08의100,000개 납품 완료를 확인한다.",
+        "무료 본편완료 승인을 선택하고 회고·엔딩을 연다."
+      ],
+      "blockedHints": [
+        "경제 조건만 충족해도 앞 네 메인 과제가 미완료라면 승인되지 않는다.",
+        "누적 총매출은 production_sale만 세며 지원금·계약 완료금·배당·주식 매도·이체·환불은 제외한다.",
+        "K08이 필수 대표계약이다. K12·주식·IPO·지사·결제를 대신 조건으로 넣지 않는다.",
+        "Q30와 GATE07는 같은 승인 사건의 결과다. 비용을 두 번 지불하거나 Q30를 먼저 완료할 필요가 없다."
+      ],
+      "completion": "무료 승인에서 campaignCompleted·완료시각·회고스냅샷·GATE07·Q30 COMPLETE를 함께 확정한다. 엔딩 연출을 닫아도 완료 사실을 보존한다.",
+      "reward": {
+        "cashMinor": 0,
+        "economicEffect": "추가 현금이나 생산배수는0. 기존 자유경영·도전 아카이브·엔딩 접근만 연다.",
+        "items": [
+          "본편 완료 사실",
+          "선택 엔딩 읽기 권리",
+          "자유 경영 접근"
+        ],
+        "source": "design/economy_parameters.json#gates"
+      },
+      "costMinor": 0,
+      "repeatPolicy": "저장 계보당 한 번 승인. 같은 gateId/requestId 재전송은 원결과를 반환한다.",
+      "retention": "이전·완주 사실을 보존한다. 현금·부서·직원·제품·연구·주식·주문·기록을 강제로 초기화하지 않는다.",
+      "nextGoalIds": [
+        "Q30"
+      ],
+      "estimatedTime": "강제 마감은 없다. 현금·누적매출·앞 과제의 진행에 따라 달라지며 표시 대기시간은 현재속도 기준 참고값이다.",
+      "successExample": "OFF06·Q26~29완료·본업총매출500,000,000,000 minor·각L40·P12 RELEASED·K08 완료에서 무료승인하면 본편완료와 Q30이 함께 기록된다. 회사 현금은 승인비로 줄지 않는다.",
+      "approvalGroupId": "APPROVAL_GATE07",
+      "completionEventId": "APPROVAL_GATE07",
+      "approvalActionGoalId": "GATE07",
+      "approvalAliases": [
+        "Q30",
+        "GATE07"
+      ],
+      "readyExpression": "미승인 상태에서 OFF06·Q26~Q29의 COMPLETE/CLAIMED·본업 총매출 조건·각 부서L40·products.P12.status='launched'·K08 완료가 충족되면 READY다. Q27은 research.RE12.status='completed'를 사용한다. READY는 본편 완료나 비용 차감이 아니다.",
+      "chargePolicy": "승인 그룹 전체에서 기존 이전비 또는 무료 완주비용을 한 번만 적용한다."
+    }
+  ]
+}
