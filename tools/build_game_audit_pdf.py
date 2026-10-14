@@ -60,7 +60,10 @@ def heading(value,level=0):
     item=para(value,'audit_chapter' if level==0 else 'audit_heading');item.bookmark=f'audit-heading-{heading_count}';return item
 
 def table(rows):
-    count=len(rows[0]);weights=([.19,.81] if count==2 else [.13,.17,.70] if count==3 else [.12,.13,.35,.40] if count==4 else [1/count]*count)
+    count=len(rows[0]);weights=([.22,.78] if count==2 else [.22,.30,.48] if count==3 else [.15,.35,.30,.20] if count==4 else [1/count]*count)
+    if count==3 and ('감사' in rows[0][0] or rows[0][0]=='ID'):weights=[.15,.49,.36]
+    if count==3 and rows[0][0]=='검증':weights=[.31,.25,.44]
+    if count==4 and rows[0][-1]=='현재 판정':weights=[.13,.43,.28,.16]
     result=Table([[para(cell,'cellhead' if index==0 else 'cell') for cell in row] for index,row in enumerate(rows)],colWidths=[CW*w for w in weights],repeatRows=1,hAlign='LEFT')
     commands=[('BACKGROUND',(0,0),(-1,0),NAVY),('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),7),('RIGHTPADDING',(0,0),(-1,-1),7),('TOPPADDING',(0,0),(-1,-1),7),('BOTTOMPADDING',(0,0),(-1,-1),8)]
     for index in range(1,len(rows)):commands.extend([('BACKGROUND',(0,index),(-1,index),colors.white if index%2 else LIGHT),('LINEBELOW',(0,index),(-1,index),.4,LINE)])
@@ -119,7 +122,12 @@ content.append(para('확인된 결함과 개선 가설을 구분합니다. P0은
 toc=TableOfContents();toc.levelStyles=[ParagraphStyle('audit_toc',fontName='Korean',fontSize=10.2,leading=20,textColor=INK,wordWrap='CJK')];content.extend([toc,PageBreak()])
 for index,(title,name) in enumerate(inputs):
     if index:content.append(Spacer(1,22))
-    content.extend([heading(title),para(f'검토 원고: {name}','small'),*markdown(root/name)])
+    content.extend([heading(title),para(f'검토 원고: {name}','small')])
+    if resolved and name=='docs/improvements-visual-review.md':
+        proof=root/'output/game/office-review/1117def79fccedc6/pc-stage-6-max-staff-six-decor-default-canvas.png'
+        picture=PILImage.open(proof)
+        content.extend([Spacer(1,10),Image(str(proof),width=CW,height=CW*picture.height/picture.width),para('실제 최종 화면 · ACT 6 · 정상 고용한 직원 12명과 실제 소유 장식 6개. 그림·현금·경제 값을 주입하지 않고 공개 UI로 배치했습니다.','small'),Spacer(1,12)])
+    content.extend(markdown(root/name))
 AuditDoc().multiBuild(content)
 reader=PdfReader(pdf);text='\n'.join(page.extract_text() or '' for page in reader.pages)
 if not text.strip() or '\ufffd' in text:raise SystemExit('PDF 한글 추출 검증 실패')
