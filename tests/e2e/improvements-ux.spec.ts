@@ -73,10 +73,10 @@ test('an existing reservation pauses and resumes without changing its stored par
   await page.clock.runFor(610000);await page.getByRole('button',{name:'지사 연구',exact:true}).click();
   await page.locator('.item-card').filter({has:page.getByRole('heading',{name:'업그레이드 예약',exact:true})}).click();
   await page.getByRole('dialog').getByRole('button',{name:/^연구 ·/}).click();await confirmTick();await page.clock.runFor(61000);
-  await page.getByLabel('부서',{exact:true}).selectOption('sales');await page.getByLabel('목표 레벨',{exact:true}).fill('5');await page.getByLabel('총지출 한도 (C)',{exact:true}).fill('300');await page.getByLabel('남길 현금 (C)',{exact:true}).fill('7');
+  await page.getByRole('combobox',{name:'부서',exact:true}).selectOption('sales');await page.getByLabel('목표 레벨',{exact:true}).fill('5');await page.getByLabel('총지출 한도 (C)',{exact:true}).fill('300');await page.getByLabel('남길 현금 (C)',{exact:true}).fill('7');
   await page.getByRole('button',{name:'예약 저장',exact:true}).click();await confirmTick();const reservation=page.getByTestId('reservation-status');await expect(reservation).toContainText('현금 하한 7 C');
-  await reservation.getByRole('button',{name:'일시 중지',exact:true}).click();await page.clock.runFor(1100);await expect(reservation).toContainText('일시 중지');
-  await reservation.getByRole('button',{name:'재개',exact:true}).click();await page.clock.runFor(1100);await expect(reservation).not.toContainText('일시 중지');await expect(reservation).toContainText('총한도 300 C');await expect(reservation).toContainText('현금 하한 7 C');
+  await reservation.getByRole('button',{name:'일시 중지',exact:true}).click();await page.clock.runFor(1100);await expect(reservation.locator('.badge')).toHaveText('일시 중지');
+  await reservation.getByRole('button',{name:'재개',exact:true}).click();await page.clock.runFor(1100);await expect(reservation.locator('.badge')).not.toHaveText('일시 중지');await expect(reservation).toContainText('총한도 300 C');await expect(reservation).toContainText('현금 하한 7 C');
 });
 
 test('EV03 restart resets the unsaved arrangement while retaining earned records',async({page})=>{
@@ -93,7 +93,7 @@ test('EV03 restart resets the unsaved arrangement while retaining earned records
 test('purchase previews explain the unchanged bottleneck and recent changes persist',async({page})=>{
   await enter(page);await page.getByRole('button',{name:'지원금 수령',exact:true}).click();await page.getByRole('button',{name:/^매니저 채용/}).click();await page.getByRole('dialog').getByRole('button',{name:'확인',exact:true}).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
-  await screen(page,'departments');await page.locator('.department-card').first().getByRole('button',{name:/^강화/}).click();
+  await screen(page,'departments');await page.locator('.department-card').first().getByRole('button',{name:/^강화 ·/}).click();
   await expect(page.getByRole('dialog').getByLabel('변경 전후 비교')).toBeVisible();await expect(page.getByRole('dialog').locator('.economic-comparison')).toContainText('개발 → 개발');
   await page.getByRole('dialog').getByRole('button',{name:'확인',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);
   await page.getByRole('button',{name:/최근 알림/}).click();await expect(page.getByRole('dialog')).toContainText('달성');await page.getByRole('button',{name:'모두 읽음',exact:true}).click();await expect(page.getByRole('dialog').getByText('새 기록',{exact:true})).toHaveCount(0);
@@ -128,7 +128,7 @@ test('branch confirmations compare the branch economy and hide main growth contr
   await campaign(page);await screen(page,'group');
   const confirm=async()=>{await page.getByRole('dialog').getByRole('button',{name:'확인',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);};
   await page.getByRole('button',{name:'지사 설립',exact:true}).click();await confirm();await page.getByRole('button',{name:/^지사 매니저 채용/}).click();await confirm();
-  const branch=page.locator('.branch-management');const actualBefore=await branch.locator('.stat-grid .stat').nth(1).locator('strong').innerText();await branch.locator('.department-card').nth(1).getByRole('button',{name:/^강화/}).click();
+  const branch=page.locator('.branch-management');const actualBefore=await branch.locator('.stat-grid .stat').nth(1).locator('strong').innerText();await branch.locator('.department-card').nth(1).getByRole('button',{name:/^강화 ·/}).click();
   const comparison=page.getByRole('dialog').locator('.economic-comparison dd').first();await expect(comparison).toContainText(`${actualBefore} → `);const expectedAfter=(await comparison.innerText()).split(' → ')[1]!;await expect(page.getByRole('dialog').locator('.cost-review')).toContainText('지사 현금');
   await confirm();await expect(branch.locator('.stat-grid .stat').nth(1).locator('strong')).toHaveText(expectedAfter);
   await branch.getByRole('button',{name:'지사 계약',exact:true}).click();await expect(branch.getByRole('heading',{name:'고객군·성장 사업',exact:true})).toHaveCount(0);await expect(branch.getByRole('button',{name:'균형',exact:true})).toHaveCount(0);

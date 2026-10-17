@@ -77,7 +77,7 @@ test('정상 완주 백업에서 세 결말·무료 테마·독립 지사·상�
   await navigate(page,'꾸미기');
   const themes=page.locator('.panel').filter({has:page.getByRole('heading',{name:'사무실 테마',exact:true})});
   for(const name of ['유통 테마','제품 테마','직원 테마'])await expect(themes.getByRole('button',{name,exact:true})).toBeEnabled();
-  await themes.getByRole('button',{name:'유통 테마',exact:true}).click();await expect(page.locator('.toast')).toContainText(/기록|처리/);
+  await themes.getByRole('button',{name:'유통 테마',exact:true}).click();await expect(page.locator('.toast')).toContainText('적용 완료');
   await navigate(page,'지사');await page.getByRole('button',{name:'지사 설립',exact:true}).click();await confirm(page);
   await expect(page.locator('.branch-management')).toBeVisible();
   await page.getByRole('button',{name:/^지사 매니저 채용/}).click();
@@ -108,7 +108,7 @@ test('실제 IPO 250주 발행·기업 순유입·80% 지분·공시 창의 10% 
   await restoreCampaign(page);const before=await exportedState(page);
   await navigate(page,'지사');await page.getByRole('button',{name:'상장 안내',exact:true}).click();
   await page.getByRole('dialog').getByRole('button',{name:'상장 안내 확인',exact:true}).click();
-  await expect(page.locator('.toast')).toContainText('설명을 확인했습니다.');
+  await expect(page.locator('.toast')).toContainText('상장 안내 확인 완료. 발행 대금은 회사 자금으로 입금됩니다.');
   await page.getByRole('dialog').getByRole('button',{name:'창 닫기',exact:true}).click();
   await page.getByRole('button',{name:'상장 안내',exact:true}).click();
   await expect(page.getByRole('dialog').getByRole('button',{name:'✓ 설명 확인함',exact:true})).toBeVisible();await page.getByRole('dialog').getByRole('button',{name:'창 닫기',exact:true}).click();
@@ -126,7 +126,7 @@ test('실제 IPO 250주 발행·기업 순유입·80% 지분·공시 창의 10% 
   await expect(page.locator('.desktop-footer')).toContainText(`${nextPeriod*24}시간`,{timeout:120000});
   await expect(page.locator('.save-state')).not.toContainText('정산 중',{timeout:120000});
   await navigate(page,'지사');await page.getByRole('combobox',{name:'다음 공시 기간의 배당 정책',exact:true}).selectOption('1000');
-  await expect(page.locator('.toast')).toContainText('다음 공시 기간의 배당 정책');
+  await expect(page.locator('.toast')).toContainText('배당 정책 저장 완료. 다음 공시 기간부터 적용.');
   await screenshot(page,info,'endgame-ipo-issued');
   const publicCompany=await exportedState(page);expect(publicCompany.meta.ipo.payoutBps).toBe(1000);expect(publicCompany.meta.ipo.disclosures).toHaveLength(1);
   expect(publicCompany.meta.ipo.disclosures[0]!.payoutBps).toBe(0);expect(publicCompany.meta.ipo.disclosures[0]!.totalDividendMinor).toBe(0n);
