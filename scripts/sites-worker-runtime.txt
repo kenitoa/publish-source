@@ -12,6 +12,17 @@ function headersFor(pathname){
   }
   return headers;
 }
+// Cloudflare copies this response nonce to its JavaScript Detection injection.
+// Original HTML bytes stay unchanged; every HTML response gets fresh entropy.
+function addHtmlNonce(headers){
+  const policy=headers.get('Content-Security-Policy');
+  const scriptDirective=/(^|;)(\s*script-src)(?=\s|;|$)/;
+  if(!policy||!scriptDirective.test(policy))throw new Error('HTML script policy missing');
+  const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);
+  let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);
+  const nonce=btoa(binary);
+  headers.set('Content-Security-Policy',policy.replace(scriptDirective,match=>match+" 'nonce-"+nonce+"'"));
+}
 function failure(request,status){
   const headers=headersFor('/');headers.set('Cache-Control','no-store');
   headers.set('Content-Type','text/plain; charset=utf-8');
@@ -51,6 +62,9 @@ export default {
     const entry=Object.hasOwn(FILES,key)?FILES[key]:undefined;
     if(!entry)return failure(request,404);
     const headers=headersFor(key);headers.set('Content-Type',entry[0]);headers.set('Content-Length',String(entry[1]));
+    if(/^text\/html(?:;|$)/i.test(entry[0])){
+      try{addHtmlNonce(headers);}catch{return failure(request,500);}
+    }
     return new Response(request.method==='HEAD'?null:decode(key,entry),{status:200,headers});
   }
 };

@@ -6,10 +6,21 @@ import path from 'node:path';
 import os from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {Buffer} from 'node:buffer';
-import {buildSitesWorker} from './build-sites-worker.mjs';
+import {buildSitesWorker,DELIVERY_POLICY} from './build-sites-worker.mjs';
 
 const version='0123456789abcdef';
-const headers="/*\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: default-src 'self'; object-src 'none'\n  Cache-Control: no-cache\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n";
+const canonicalPolicy="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+const headers="/*\n  X-Content-Type-Options: nosniff\n  Content-Security-Policy: "+canonicalPolicy+"\n  Cache-Control: no-cache\n\n/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n";
+function htmlNonce(response){
+  const policy=response.headers.get('content-security-policy');
+  const matches=[...policy.matchAll(/ 'nonce-([A-Za-z0-9+/]{22}==)'/g)];
+  assert.equal(matches.length,1);const nonce=matches[0][1];
+  assert.equal(Buffer.from(nonce,'base64').length,16);assert.equal(Buffer.from(nonce,'base64').toString('base64'),nonce);
+  assert.equal(policy.replace(matches[0][0],''),canonicalPolicy);
+  assert.match(policy,/; script-src 'nonce-[A-Za-z0-9+/]{22}==' 'self';/);
+  assert.doesNotMatch(policy.split(';').find(directive=>directive.trim().startsWith('script-src ')),/unsafe-inline|unsafe-eval/);
+  return nonce;
+}
 async function fixture(t,{staticSite=false,large=false}={}){
   const directory=await mkdtemp(path.join(os.tmpdir(),'company-idle-worker-tests-'));
   t.after(async()=>{assert.ok(path.resolve(directory).startsWith(path.join(os.tmpdir(),'company-idle-worker-tests-')));await rm(directory,{recursive:true,force:true});});
@@ -31,7 +42,8 @@ test('static hosting skips without changing its existing dist or manifest',async
 });
 test('worker build preserves original bytes, emits only the supported two-file artifact, and serves all MIME and header rules',async t=>{
   const {directory,files}=await fixture(t);const config=await readFile(path.join(directory,'.openai/hosting.json'));
-  const built=await buildSitesWorker({projectDirectory:directory});assert.equal(built.status,'BUILT_WORKER');assert.notEqual(built.deliveryBuild,version);
+  const built=await buildSitesWorker({projectDirectory:directory});assert.equal(built.status,'BUILT_WORKER');assert.notEqual(built.deliveryBuild,version);assert.equal(built.policyVersion,DELIVERY_POLICY);assert.equal(DELIVERY_POLICY,'company-idle-worker-headers-v2-nonce');
+  const report=JSON.parse(await readFile(built.reportPath,'utf8'));assert.deepEqual(report.headerRules,[['/*',{'X-Content-Type-Options':'nosniff','Content-Security-Policy':canonicalPolicy,'Cache-Control':'no-cache'}],['/assets/*',{'Cache-Control':'public, max-age=31536000, immutable'}]]);
   assert.deepEqual((await readdir(path.join(directory,'dist'))).sort(),['.openai','server']);assert.deepEqual(await readFile(path.join(directory,'dist/.openai/hosting.json')),Buffer.concat([config,Buffer.from('\n')]));
   const worker=await artifact(directory);assert.equal(worker.assetCacheState().decodeCount,0);
   const expectedTypes={'index.html':'text/html; charset=utf-8','assets/game.js':'text/javascript; charset=utf-8','assets/game.css':'text/css; charset=utf-8','assets/image.webp':'image/webp'};
@@ -40,9 +52,39 @@ test('worker build preserves original bytes, emits only the supported two-file a
     const head=worker.default.fetch(new Request('https://fixture.example/'+name,{method:'HEAD'}));assert.equal(head.status,200);assert.equal((await head.arrayBuffer()).byteLength,0);assert.equal(head.headers.get('content-length'),String(bytes.length));assert.equal(worker.assetCacheState().decodeCount,0);
   }
   for(const [name,bytes] of Object.entries(files)){
-    const response=worker.default.fetch(new Request('https://fixture.example/'+name));assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);assert.equal(response.headers.get('content-type'),expectedTypes[name]);assert.equal(response.headers.get('x-content-type-options'),'nosniff');assert.equal(response.headers.get('content-security-policy'),"default-src 'self'; object-src 'none'");assert.equal(response.headers.get('cache-control'),name.startsWith('assets/')?'public, max-age=31536000, immutable':'no-cache');
+    const response=worker.default.fetch(new Request('https://fixture.example/'+name));assert.deepEqual(Buffer.from(await response.arrayBuffer()),bytes);assert.equal(response.headers.get('content-type'),expectedTypes[name]);assert.equal(response.headers.get('x-content-type-options'),'nosniff');if(name==='index.html')htmlNonce(response);else assert.equal(response.headers.get('content-security-policy'),canonicalPolicy);assert.equal(response.headers.get('cache-control'),name.startsWith('assets/')?'public, max-age=31536000, immutable':'no-cache');
   }
   const manifest=await worker.default.fetch(new Request('https://fixture.example/offline-manifest.json')).json();assert.deepEqual(manifest,{version:built.deliveryBuild,files:Object.keys(files)});assert.equal(await worker.default.fetch(new Request('https://fixture.example/sw.js')).text(),`const versionCache='company-idle-runtime-${built.deliveryBuild}';`);
+});
+
+test('HTML GET and HEAD use fresh independent 128-bit nonces without modifying bytes or decoding HEAD',async t=>{
+  const {directory,files}=await fixture(t);await buildSitesWorker({projectDirectory:directory});const worker=await artifact(directory);const nonces=new Set();
+  for(let index=0;index<12;index++){
+    const response=worker.default.fetch(new Request('https://fixture.example/'+(index%2?'index.html':''),{method:'HEAD'}));assert.equal(response.status,200);assert.equal((await response.arrayBuffer()).byteLength,0);nonces.add(htmlNonce(response));assert.equal(worker.assetCacheState().decodeCount,0);
+  }
+  for(let index=0;index<12;index++){
+    const response=worker.default.fetch(new Request('https://fixture.example/'+(index%2?'index.html':'')));assert.equal(response.status,200);nonces.add(htmlNonce(response));assert.deepEqual(Buffer.from(await response.arrayBuffer()),files['index.html']);
+  }
+  assert.equal(nonces.size,24);assert.equal(worker.assetCacheState().decodeCount,1);
+  for(const name of ['assets/game.js','assets/game.css','offline-manifest.json','sw.js'])for(const method of ['GET','HEAD']){const response=worker.default.fetch(new Request('https://fixture.example/'+name,{method}));assert.equal(response.headers.get('content-security-policy'),canonicalPolicy);}
+});
+
+test('nonce generation failures fail closed for HTML while errors and other assets preserve canonical policy',async t=>{
+  const {directory}=await fixture(t);await buildSitesWorker({projectDirectory:directory});const worker=await artifact(directory);const descriptor=Object.getOwnPropertyDescriptor(globalThis,'crypto');let entropyCalls=0;
+  Object.defineProperty(globalThis,'crypto',{configurable:true,value:{getRandomValues(bytes){entropyCalls++;assert.ok(bytes instanceof Uint8Array);assert.equal(bytes.byteLength,16);throw new Error('Entropy unavailable');}}});
+  try{
+    for(const method of ['GET','HEAD']){const response=worker.default.fetch(new Request('https://fixture.example/',{method}));assert.equal(response.status,500);assert.equal(response.headers.get('cache-control'),'no-store');assert.equal(response.headers.get('content-type'),'text/plain; charset=utf-8');assert.equal(response.headers.get('content-security-policy'),canonicalPolicy);assert.equal(await response.text(),method==='HEAD'?'':'Request unavailable');}
+    assert.equal(worker.assetCacheState().decodeCount,0);assert.equal(entropyCalls,2);
+    for(const [name,method,status] of [['assets/game.js','GET',200],['missing.html','GET',404],['index.html','POST',405],['%00','HEAD',403]]){const response=worker.default.fetch(new Request('https://fixture.example/'+name,{method}));assert.equal(response.status,status);assert.equal(response.headers.get('content-security-policy'),canonicalPolicy);}
+    assert.equal(entropyCalls,2);
+  }finally{if(descriptor)Object.defineProperty(globalThis,'crypto',descriptor);else Reflect.deleteProperty(globalThis,'crypto');}
+  assert.equal(worker.default.fetch(new Request('https://fixture.example/')).status,200);
+});
+
+test('HTML without an explicit script-src fails closed instead of broadening another directive',async t=>{
+  const {directory}=await fixture(t);const policy="default-src 'self'; object-src 'none'";await writeFile(path.join(directory,'public/_headers'),headers.replace(canonicalPolicy,policy));await buildSitesWorker({projectDirectory:directory});const worker=await artifact(directory);
+  for(const method of ['GET','HEAD']){const response=worker.default.fetch(new Request('https://fixture.example/',{method}));assert.equal(response.status,500);assert.equal(response.headers.get('content-security-policy'),policy);assert.equal(response.headers.get('cache-control'),'no-store');}
+  assert.equal(worker.assetCacheState().decodeCount,0);assert.equal(worker.default.fetch(new Request('https://fixture.example/assets/game.js')).status,200);
 });
 test('unsupported methods and encoded traversal cannot expose project files',async t=>{
   const {directory}=await fixture(t);await buildSitesWorker({projectDirectory:directory});const worker=(await artifact(directory)).default;

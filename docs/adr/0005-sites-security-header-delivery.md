@@ -1,6 +1,6 @@
 # ADR 0005: Sites 응답 보안 정책의 배포 계층 적용
 
-상태: 검증 중, 2026-10-14.
+상태: 최종 원격 검증 중. 최초 검토 2026-10-14, 중단 후 재개 2026-10-17.
 
 ## 문제와 범위
 
@@ -28,3 +28,9 @@
 게임의 저장 데이터는 삭제하지 않는다. 새 버전이 배포 또는 검증에 실패하면 이미 성공한 private 버전 `appgprj_6acf0d32ed14819193a2e3e637a43cca~appgver_d135858a4b348191aa84844dedd48b34`를 같은 프로젝트에 재배포한다. 기존 Windows ZIP과 로컬 게임 빌드는 그대로 보존한다. 접근 권한을 넓히지 않는다.
 
 근거: Sites `templates/worker-esm-starter/README.md`, `references/troubleshooting.md`, [Cloudflare Workers 공식 한도](https://developers.cloudflare.com/workers/platform/limits/).
+
+## 재개 후 교정
+
+기존 Worker의 실제 응답 109개에서 보안 헤더가 확인됐으나, 호스트가 삽입한 인라인 스크립트는 요청마다 내용이 달랐다. 고정 hash나 모든 인라인 실행 허용 대신 HTML 응답의 script-src에 암호학적 난수 16바이트의 nonce 하나를 추가한다. 원본 HTML은 수정하지 않으며 비 HTML 응답의 정책은 유지한다. 이는 [Cloudflare 공식 CSP nonce 지원 방식](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/)을 따른다. 캐시 갱신을 위해 배포 정책 버전도 바꾼다.
+
+다른 원인은 자동 검증 도구의 인증 전달이었다. Playwright의 최초 서비스 워커 스크립트 요청에 소유자 서비스 접근 헤더가 없어 private guard가 401을 반환했다. 검증 도구에서 선택한 Site의 정확한 /sw.js 요청에만 기존 인증 헤더를 전달한다. 토큰을 게임 코드·쿠키·쿼리·저장 파일에 넣지 않으며 비공개 권한을 변경하지 않는다. 이 검증은 일반 방문자의 대화형 로그인과 구분한다.

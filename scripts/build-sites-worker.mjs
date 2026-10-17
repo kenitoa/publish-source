@@ -4,7 +4,7 @@ import {fileURLToPath,URL} from 'node:url';
 import {createHash} from 'node:crypto';
 import {Buffer} from 'node:buffer';
 
-export const DELIVERY_POLICY='company-idle-worker-headers-v1';
+export const DELIVERY_POLICY='company-idle-worker-headers-v2-nonce';
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.webmanifest':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.ico':'image/x-icon'};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 function inside(root,candidate){const relative=path.relative(root,candidate);if(relative==='..'||relative.startsWith('..'+path.sep)||path.isAbsolute(relative))throw new Error('WORKER_PATH_OUTSIDE_PROJECT');}
@@ -49,7 +49,7 @@ export async function buildSitesWorker({projectDirectory=process.cwd()}={}){
   const backup=path.join(builds,`${manifest.version}-${deliveryBuild}-${path.basename(stage)}-static`);inside(project,input);inside(project,backup);inside(project,stagedDist);
   await rename(input,backup);
   try{await rename(stagedDist,input);}catch(error){await rename(backup,input);throw error;}
-  const report={status:'BUILT_WORKER',...deliveryInfo,projectDirectory:project,workerBytes:Buffer.byteLength(worker),workerSha256:hash(worker),sourceBytes:inventory.reduce((sum,item)=>sum+item.bytes,0),headerSha256:hash(headerBytes),unchangedFiles:inventory.filter(item=>!item.changed).length,intentionalDeliveryFiles:inventory.filter(item=>item.changed).map(item=>item.name),sourceArchive:backup,inventory};
+  const report={status:'BUILT_WORKER',...deliveryInfo,projectDirectory:project,workerBytes:Buffer.byteLength(worker),workerSha256:hash(worker),sourceBytes:inventory.reduce((sum,item)=>sum+item.bytes,0),headerSha256:hash(headerBytes),headerRules:rules,unchangedFiles:inventory.filter(item=>!item.changed).length,intentionalDeliveryFiles:inventory.filter(item=>item.changed).map(item=>item.name),sourceArchive:backup,inventory};
   const reportPath=path.join(stage,'report.json');await writeFile(reportPath,JSON.stringify(report,null,2));
   return {...report,inventory:undefined,reportPath};
 }
