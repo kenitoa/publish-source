@@ -33,19 +33,19 @@ test('two real runtime shells update only after confirmed save and the new contr
     await writeFile(path.join(second, 'sw.js'), (await readFile(path.join(second, 'sw.js'), 'utf8')).replaceAll(original.version, nextVersion));
     await new Promise<void>(resolve => server.listen(0, '127.0.0.1', resolve));
     const address = server.address(); if (!address || typeof address === 'string') throw new Error('UPDATE_TEST_ADDRESS_MISSING');
-    await page.goto(`http://127.0.0.1:${address.port}/`); await page.getByRole('button', { name: '새 회사 시작', exact: true }).click();
+    await page.goto(`http://127.0.0.1:${address.port}/`); await page.getByRole('button', { name: '회사 설립', exact: true }).click();
     await expect(page.locator('.game-app')).toBeVisible(); await page.evaluate(() => { location.hash = '#/settings'; });
-    await expect(page.getByText(/모든 파일 준비 완료/)).toBeVisible({ timeout: 120000 });
-    await page.getByRole('textbox', { name: /^회사 이름/ }).fill('버전 이전 확인'); await page.getByRole('button', { name: '회사 이름 확인하고 저장', exact: true }).click();
+    await expect(page.getByText(/파일 준비 완료/)).toBeVisible({ timeout: 120000 });
+    await page.getByRole('textbox', { name: /^회사 이름/ }).fill('버전 이전 확인'); await page.getByRole('button', { name: '회사명 저장', exact: true }).click();
     await expect(page.locator('.company-heading h1')).toHaveText('버전 이전 확인');
     active = second; await page.getByRole('button', { name: '새 버전 확인', exact: true }).click();
-    const update = page.getByRole('button', { name: '지금 저장하고 업데이트 적용', exact: true }); await expect(update).toBeVisible({ timeout: 60000 });
+    const update = page.getByRole('button', { name: '저장 후 업데이트', exact: true }); await expect(update).toBeVisible({ timeout: 60000 });
     expect(await page.locator('meta[name="company-update-test"]').count()).toBe(0);
     const download = page.waitForEvent('download'); await update.click(); await download;
     await expect(page.locator('meta[name="company-update-test"]')).toHaveAttribute('content', 'second-runtime', { timeout: 30000 });
     await expect(page.locator('.company-heading h1')).toHaveText('버전 이전 확인');
     await expect(page.locator('.runtime-facts')).toContainText(nextVersion);
-    await expect(page.getByText(/모든 파일 준비 완료/)).toBeVisible();
+    await expect(page.getByText(/파일 준비 완료/)).toBeVisible();
     expect(await readdir(directory)).toEqual(expect.arrayContaining(['first', 'second']));
   } finally {
     server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve()));

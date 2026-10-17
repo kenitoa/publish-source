@@ -24,11 +24,11 @@ function snapshot(company: CompanyState, context: CompanyContext): EconomicSnaps
 /** A fixed-time, same-domain comparison. Never settles time, draws RNG, or mutates a save. */
 export function previewEconomicChoice(current: CompanyState, context: CompanyContext, intent: EconomicPreviewIntent, recalculateContext?: (company: CompanyState) => CompanyContext): EconomicPreviewResult {
   const before = snapshot(current, context); let projected = structuredClone(current); let nextContext = context;
-  let ok = true; let message = '현재 회사 시각·시장 수요·직원 경험·집중 상태를 고정한 비교입니다. 실제 적용 정산에서는 조건이 달라질 수 있습니다.';
+  let ok = true; let message = '현재 조건 기준 예상치입니다. 적용 시점의 수요·직원 경험·집중 상태에 따라 결과가 달라질 수 있습니다.';
   if (intent.type === 'research') {
     const definition = RESEARCH.research.find(research => research.id === intent.researchId);
     if (!definition) { ok = false; message = '연구를 찾을 수 없습니다.'; }
-    else if (!projected.completedResearchIds.includes(intent.researchId)) { projected.completedResearchIds.push(intent.researchId); message = '이 연구가 완료되었다고 가정한 비교입니다. 연구 도중의 시간·비용·다른 동시 변화는 포함하지 않습니다.'; }
+    else if (!projected.completedResearchIds.includes(intent.researchId)) { projected.completedResearchIds.push(intent.researchId); message = '연구 완료 시 예상 효과입니다. 연구 시간·비용과 진행 중 다른 변화는 제외합니다.'; }
   } else if (intent.type === 'knowledge') {
     if (![intent.productionPoints, intent.purchasePoints].every(value => Number.isInteger(value) && value >= 0 && value <= 10)) { ok = false; message = '각 노하우 점수는 0~10점입니다.'; }
     else nextContext = { ...context, knowledgeCapacityBonusBps: intent.productionPoints * 200, upgradeDiscountBps: intent.purchasePoints * 100 };

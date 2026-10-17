@@ -97,11 +97,11 @@ export function applyEventCommand(current: EventState, command: EventCommand, co
     if (!EVENT_IDS.includes(command.eventId) || !eventUnlocked(command.eventId, companyAct)) return done(false, 'LOCKED', '본편의 다음 장에서 열리는 체험입니다.');
     let project = state.projects[command.eventId];
     if (command.type === 'claim') {
-      if (project.status === 'ARCHIVED') return done(true, 'ALREADY_CLAIMED', '이미 받은 외형과 장면입니다.');
+      if (project.status === 'ARCHIVED') return done(true, 'ALREADY_CLAIMED', '이미 수령한 보상입니다.');
       if (project.status !== 'COMPLETED') return done(false, 'NOT_COMPLETED', '먼저 체험의 조건을 완료해 주세요.');
       state.ownedRewardIds = [...new Set([...state.ownedRewardIds, ...EVENT_REWARDS[project.id]])];
       project.status = 'ARCHIVED'; project.revision += 1;
-      return done(true, 'CLAIMED', '무료 외형과 완료 장면을 기록관에 남겼습니다.');
+      return done(true, 'CLAIMED', '장식·완료 기록 획득');
     }
     if (command.type === 'start' && (project.status === 'COMPLETED' || project.status === 'ARCHIVED')) return done(false, 'RESTART_REQUIRED', '기존 결과를 보거나 무료 재시작을 선택해 주세요.');
     if (state.activeId && state.activeId !== command.eventId) {
@@ -113,13 +113,13 @@ export function applyEventCommand(current: EventState, command: EventCommand, co
       state.projects[project.id] = project;
     }
     project.status = 'ACTIVE'; project.revision += 1; state.activeId = project.id;
-    return done(true, 'ACTIVE', '체험을 이어갑니다. 회사와 투자 계좌는 그대로 운영됩니다.');
+    return done(true, 'ACTIVE', '이벤트 진행. 회사·투자 계좌는 계속 운영됩니다.');
   }
   const project = state.activeId ? state.projects[state.activeId] : null;
   if (!project || project.status !== 'ACTIVE') return done(false, 'NO_ACTIVE_EVENT', '먼저 체험을 시작해 주세요.');
   if (command.type === 'pause') {
     project.status = 'PAUSED'; project.revision += 1; state.activeId = null;
-    return done(true, 'PAUSED', '진행을 보관했습니다. 언제든 이어 할 수 있습니다.');
+    return done(true, 'PAUSED', '이벤트 중지. 진행 내용 저장 완료.');
   }
   if (command.type === 'upgrade') {
     if (project.id !== 'EV01' || !departments.includes(command.department)) return done(false, 'INVALID_ACTION', '이 체험에서는 해당 업그레이드를 할 수 없습니다.');
@@ -127,13 +127,13 @@ export function applyEventCommand(current: EventState, command: EventCommand, co
     if (project.capacity[command.department] >= start[command.department] + 2) return done(false, 'CAP_REACHED', '이 부서는 체험 증가 상한 +2에 도달했습니다.');
     if (project.points < 3) return done(false, 'NOT_ENOUGH_POINTS', '작업점수 3W가 필요합니다. 무료 초기화로 다시 선택할 수 있습니다.');
     project.points -= 3; project.capacity[command.department] += 1; project.revision += 1;
-    return done(true, 'UPGRADED', '체험 부서의 처리량을 올렸습니다.');
+    return done(true, 'UPGRADED', '이벤트 부서 강화 완료');
   }
   if (command.type === 'compare') {
     if (project.id === 'EV03') {
       if (!command.layout || !validEventLayout(command.layout, true) || JSON.stringify(cards.map(card => command.layout?.[card])) === JSON.stringify(cards.map(card => project.layout[card]))) return done(false, 'INVALID_COMPARISON', '현재와 다른 유효한 전체 배치를 비교해 주세요.');
       project.comparisonSeen = true; project.revision += 1;
-      return done(true, 'COMPARED', '다른 배치의 처리량을 비교했습니다. 실제 배치는 그대로입니다.', eventLayoutCapacity(command.layout));
+      return done(true, 'COMPARED', '처리량 비교 완료. 현재 배치는 유지됩니다.', eventLayoutCapacity(command.layout));
     }
     project.comparisonSeen = true; project.revision += 1;
     return done(true, 'COMPARED', project.id === 'EV01' ? '초기 15분 예시 30W와 현재 처리량을 비교했습니다. 실제 시간이 흐른 보상은 아닙니다.' : 'A 24점·B 21.6점·C 25.2점/분과 완료 건수를 비교했습니다.');
@@ -146,18 +146,18 @@ export function applyEventCommand(current: EventState, command: EventCommand, co
     const id = command.goal === 'result' ? 'EV02-02' : 'EV02-03';
     if (success && !project.goalSuccessIds.includes(id)) project.goalSuccessIds.push(id);
     project.revision += 1;
-    return done(true, success ? 'GOAL_SUCCESS' : 'TRY_ANOTHER', success ? '선택한 목표를 만족했습니다.' : '이 목표에는 다른 제품이 더 잘 맞습니다. 무료로 다시 고를 수 있습니다.');
+    return done(true, success ? 'GOAL_SUCCESS' : 'TRY_ANOTHER', success ? '목표 달성' : '목표 미달. 비용 없이 제품을 다시 선택할 수 있습니다.');
   }
   if (command.type === 'apply-layout') {
     if (project.id !== 'EV03' || !validEventLayout(command.layout)) return done(false, 'INVALID_LAYOUT', '카드와 부서의 중복 없는 배치를 선택해 주세요.');
     project.layout = { ...command.layout }; project.capacity = eventLayoutCapacity(project.layout); project.revision += 1;
-    return done(true, 'LAYOUT_APPLIED', '체험 배치를 적용했습니다. 본업 직원의 소속과 능력은 그대로입니다.');
+    return done(true, 'LAYOUT_APPLIED', '이벤트 배치 적용 완료. 본사 직원은 변경되지 않습니다.');
   }
   const minimum = Math.min(...departments.map(department => project.capacity[department]));
   const complete = project.comparisonSeen && (project.id === 'EV01' ? minimum >= 4 : project.id === 'EV02' ? ['EV02-02', 'EV02-03'].every(id => project.goalSuccessIds.includes(id)) : minimum >= 6 && validEventLayout(project.layout, true));
   if (!complete) return done(false, 'GOALS_INCOMPLETE', '조건·비교 확인·실제 적용을 모두 완료한 뒤 저장해 주세요.');
   project.status = 'COMPLETED'; project.completedCount += 1; project.resultSnapshot = { ...project.capacity }; project.revision += 1; state.activeId = null;
-  return done(true, 'COMPLETED', '체험 결과를 저장했습니다. 무료 외형은 한 번만 받을 수 있습니다.');
+  return done(true, 'COMPLETED', '이벤트 결과 저장 완료. 장식 보상은 1회 지급됩니다.');
 }
 
 export function validateEventState(value: unknown): value is EventState {

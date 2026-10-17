@@ -45,3 +45,10 @@ Windows PowerShell의 `Compress-Archive`가 중첩 ZIP 원문 경로에 역슬�
 ## 최종 릴리스 증거
 
 최종빌드1117def79fccedc6의 Windows Edge100/100, Chromium·Firefox200/200, 운영9/9, 실제로컬HTTP112/112,116개패키지파일크기·SHA검증과20장면60캡처가통과했다. 이전7aab/2005개발검증과최종수치를합산하지않는다. WebKit100은Windows CodeIntegrity 서명정책으로게임시작전에차단되어통과가아니다. 실제이벤트근거는output/game/webkit-diagnostics/report.json에있으며보안정책을약화하지않았다. 원격CI·실기기·사람의수용과원격호스트응답은각각별도의증거범위다.
+
+
+## 2026-10-17 배포 정책 종결
+
+정적 호스트가 _headers를 적용하지 않는 문제는 같은 private Site의 Worker ESM 포장으로 해결했다. 요청한 파일만 디코딩하고 4 MiB 캐시를 사용한다. 원본 107개 파일은 그대로 포장하며 서비스 워커·manifest 두 파일만 배포 버전으로 갱신한다. HTML에는 응답마다 새 128비트 CSP nonce를 넣어 호스트 보안 스크립트와 호환한다. 비 HTML의 제한은 유지한다.
+
+새 포장/nonce 경계 시험9개와 기존 운영9개가 통과했다. 실제 원격109개 파일의 제공 바이트·MIME·보안 정책, 익명401, 소유자 Edge의 저장·106개 오프라인 캐시·회사 복원이 통과했다. 이 결과는 일반 방문자 로그인이나 물리 휴대전화 수용을 대신하지 않는다. 소스·배포·산출물 식별자와 SHA는 최종 release-report.json에 기록한다. Windows 공식 포장 도구의 cpSync 실패 때문에 검증된 같은 소스 commit을 native Linux 빌드로 배포했으며, 실제 원격 바이트를 전수 비교했다.

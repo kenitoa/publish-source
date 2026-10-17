@@ -251,7 +251,7 @@ export function applyMetaCommand(current: MetaState, main: CompanyState, command
       const branchCompany = createCompanyState({ id: branchId, branch: true, startingCashMinor: 20_000n, allowOnboardingGrant: false, coordinatorHired: false, initialCompanySeconds: main.companySeconds, contractDefinitions: branchContractDefinitions(command.condition) });
       state.branch = { id: branchId, status: 'RUNNING', startedAt: main.companySeconds, condition: command.condition,
         switchesUsed: 0, company: branchCompany, conditionHistory: [] };
-      return done(true, 'BRANCH_STARTED', '본사 자산을 보존하고 별도 지원금 200C로 지사를 시작했습니다.');
+      return done(true, 'BRANCH_STARTED', '지사 설립 완료. 별도 자금 200 C 지급, 본사 자산 유지.');
     }
     case 'branch-command': {
       if (!state.branch) return done(false, 'NO_BRANCH', '운영 중인 지사가 없습니다.');
@@ -263,7 +263,7 @@ export function applyMetaCommand(current: MetaState, main: CompanyState, command
       const run = state.branch;
       if (!run) return done(false, 'NO_BRANCH', '운영 중인 지사가 없습니다.');
       if (!['fast', 'stable'].includes(command.condition)) return done(false, 'INVALID_CONDITION', '지사 고객 조건을 확인해 주세요.');
-      if (run.condition === command.condition) return done(true, 'UNCHANGED', '현재 고객 조건을 유지합니다.');
+      if (run.condition === command.condition) return done(true, 'UNCHANGED', '계약 유형 변경 없음');
       if (run.switchesUsed >= 1) return done(false, 'SWITCH_USED', '이번 지사의 무료 조건 재선택 1회를 사용했습니다.');
       if (Object.values(run.company.contracts).some(contract => contract.status === 'active') && command.confirmCancel !== true) return done(false, 'CANCEL_CONFIRMATION_REQUIRED', '현재 계약 진행을 취소하고 새 목표를 0부터 시작하는 변경을 확인해 주세요.');
       run.conditionHistory.push({ condition: run.condition, atSeconds: main.companySeconds,
@@ -274,13 +274,13 @@ export function applyMetaCommand(current: MetaState, main: CompanyState, command
       for (const contract of Object.values(run.company.contracts)) {
         contract.status = 'available'; contract.creditedQuantityMicro = 0n; contract.completedAt = null;
       }
-      return done(true, 'CONDITION_CHANGED', '기존 생산과 완료 기록을 보존하고 새 고객 조건을 적용했습니다.');
+      return done(true, 'CONDITION_CHANGED', '계약 유형 변경 완료. 생산량·완료 기록 유지.');
     }
     case 'abandon-branch': {
       if (!state.branch) return done(false, 'NO_BRANCH', '운영 중인 지사가 없습니다.');
       if (command.confirmed !== true) return done(false, 'ABANDON_CONFIRMATION_REQUIRED', '본사 이전금과 노하우가 0인 운영 포기를 확인해 주세요.');
       state.branchHistory.push(branchSummary(state.branch, main.companySeconds, 'ABANDONED', 0n, 0n, null)); state.branch = null;
-      return done(true, 'BRANCH_ABANDONED', '지사 운영을 종료했습니다. 본사와 투자 자산은 보존했습니다.');
+      return done(true, 'BRANCH_ABANDONED', '지사 운영 종료. 본사·투자 자산 유지.');
     }
     case 'settle-branch': {
       const run = state.branch;
@@ -298,7 +298,7 @@ export function applyMetaCommand(current: MetaState, main: CompanyState, command
         if (!state.knowledge.ownedDecorationIds.includes(decoration)) state.knowledge.ownedDecorationIds.push(decoration);
       }
       state.branchHistory.push(branchSummary(run, main.companySeconds, 'SETTLED', preview.transferableMinor, granted, command.id)); state.branch = null;
-      return done(true, 'BRANCH_SETTLED', '정상 성과 잔여금과 누적 성과 차액 노하우를 한 번 정산했습니다.');
+      return done(true, 'BRANCH_SETTLED', '지사 정산 완료. 본사 이전금과 신규 노하우 지급.');
     }
     case 'allocate-knowledge': {
       const { productionPoints: production, purchasePoints: purchase } = command;
@@ -308,16 +308,16 @@ export function applyMetaCommand(current: MetaState, main: CompanyState, command
       const changed = production !== state.knowledge.productionPoints || purchase !== state.knowledge.purchasePoints;
       if (changed && (reduced || state.knowledge.lastRespecAt === null)) state.knowledge.lastRespecAt = main.companySeconds;
       state.knowledge.productionPoints = production; state.knowledge.purchasePoints = purchase;
-      return done(true, 'KNOWLEDGE_ALLOCATED', '다음 생산 구간과 다음 부서 구매부터 노하우를 적용합니다.');
+      return done(true, 'KNOWLEDGE_ALLOCATED', '노하우 저장 완료. 다음 생산·부서 강화부터 적용.');
     }
     case 'confirm-ipo-tutorial':
       state.ipo.tutorialCompleted = true;
-      return done(true, 'IPO_TUTORIAL_COMPLETED', '발행대금은 기업 지갑으로 들어가며 창업자 지분은 희석되는 설명을 확인했습니다.');
+      return done(true, 'IPO_TUTORIAL_COMPLETED', '상장 안내 확인 완료. 발행 대금은 회사 자금으로 입금됩니다.');
     case 'create-ipo-quote': {
       const eligibility = ipoEligibility(state, main, { ...context.companyContext, ...getMetaEffects(state) });
       if (!eligibility.ready) return done(false, 'IPO_NOT_READY', eligibility.reasons.join(' '));
       const tick = Math.floor(main.companySeconds / 900);
-      if (state.ipo.quote && tick < state.ipo.quote.expiryTick) return done(true, 'QUOTE_PRESERVED', '현재 유효한 발행 견적을 유지합니다.');
+      if (state.ipo.quote && tick < state.ipo.quote.expiryTick) return done(true, 'QUOTE_PRESERVED', '기존 발행가 유지. 유효시간 안에 발행하세요.');
       if (state.ipo.demandFactor === null) {
         if (!context.seed || !/^[0-9a-f]{32}$/i.test(context.seed)) return done(false, 'SEED_REQUIRED', '기업의 저장된 시장 시드가 필요합니다.');
         const rng = nextXorshift32(initialStreamState(context.seed, 'ipo:demand'));
@@ -330,7 +330,7 @@ export function applyMetaCommand(current: MetaState, main: CompanyState, command
       state.ipo.quote = { id: command.id, createdTick: tick, expiryTick: tick + 1, priceMinor: price,
         corporateCashMinor: main.cashMinor, equipmentBookCostMinor: equipmentBookCost(main), recentProfitsMinor: recent,
         valuationMinor: halfText(v), demandFactor: state.ipo.demandFactor };
-      return done(true, 'IPO_QUOTED', '다음 15분 시장 경계까지 유효한 기업가치 견적을 만들었습니다.');
+      return done(true, 'IPO_QUOTED', '발행가 조회 완료. 다음 시세 정산까지 유효합니다.');
     }
     case 'issue-ipo': {
       const eligibility = ipoEligibility(state, main, { ...context.companyContext, ...getMetaEffects(state) });
@@ -348,14 +348,14 @@ export function applyMetaCommand(current: MetaState, main: CompanyState, command
       const ownF = roundedRatio(valuation(company,recentProfits(state)),2n*state.ipo.totalShares);
       state.ipo.fundamentalMinor = ownF < 10n ? 10n : ownF;
       state.ipo.lastDisclosureAt = main.companySeconds - main.companySeconds % DAY;
-      return done(true, 'IPO_ISSUED', '신주와 2% 발행비용을 정산하고 기업 지갑에 순유입금을 기록했습니다.');
+      return done(true, 'IPO_ISSUED', '신주 발행 완료. 발행 비용 2%를 뺀 대금이 회사에 입금됐습니다.');
     }
     case 'set-dividend-policy': {
       if (state.ipo.status !== 'LISTED') return done(false, 'NOT_LISTED', '첫 신주 발행 후 배당 정책을 정할 수 있습니다.');
       if (command.payoutBps !== 0 && command.payoutBps !== 1000) return done(false, 'INVALID_POLICY', '유보 0% 또는 배당 10% 정책만 선택할 수 있습니다.');
       if (state.ipo.lastDisclosureAt === null || main.companySeconds < state.ipo.lastDisclosureAt || main.companySeconds >= state.ipo.lastDisclosureAt + 900) return done(false, 'POLICY_WINDOW_CLOSED', '공시 직후 15분 동안 다음 지급기간 정책을 정할 수 있습니다.');
       state.ipo.payoutBps = command.payoutBps;
-      return done(true, 'DIVIDEND_POLICY_SET', '다음 공시 기간의 배당 정책을 저장했습니다.');
+      return done(true, 'DIVIDEND_POLICY_SET', '배당 정책 저장 완료. 다음 공시 기간부터 적용.');
     }
   }
   return done(false, 'INVALID_COMMAND', '지원하지 않는 확장 명령입니다.');

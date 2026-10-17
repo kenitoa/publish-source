@@ -243,12 +243,12 @@ function reviewGoal(state:GameState,payload:Record<string,unknown>):GameResult {
   const observations={...companyObservations(state.company,getCompanyView(state.company,companyContext(state)),state.progress),...gameObservations(state)};
   if(goalStatus(definition,state.progress,state.company,observations)==='LOCKED')return {ok:false,code:'GOAL_LOCKED',message:'선행 목표와 해금 조건을 먼저 확인해 주세요. 설명 미리보기는 기록을 바꾸지 않습니다.'};
   if(id==='LG-010'&&state.meta.ipo.disclosures.length<1)return {ok:false,code:'DISCLOSURE_REQUIRED',message:'첫 상장 후 공시가 나온 뒤 실제 보고서를 확인해 주세요.'};
-  if(reviewFacts[id]){state.progress.facts[reviewFacts[id]]=true;return {ok:true,code:'REVIEWED',message:'학습 내용을 확인했습니다. 실제 거래나 완료 사실을 대신하지 않습니다.'};}
-  if(id==='IN-001'){state.progress.facts['learning.practiceAccountOpened']=true;return {ok:true,code:'PRACTICE_OPENED',message:'회사와 분리된 연습 계좌를 확인했습니다.'};}
+  if(reviewFacts[id]){state.progress.facts[reviewFacts[id]]=true;return {ok:true,code:'REVIEWED',message:'설명 확인 완료. 거래 실적과는 별도입니다.'};}
+  if(id==='IN-001'){state.progress.facts['learning.practiceAccountOpened']=true;return {ok:true,code:'PRACTICE_OPENED',message:'연습 계좌 확인 완료'};}
   if(id==='IN-005'){
-    state.progress.facts['learning.budgetChoiceDisposition']='declined';return {ok:true,code:'BUDGET_DECLINED',message:'이번에는 본업을 유지하기로 기록했습니다. 자동 입금은 없습니다.'};
+    state.progress.facts['learning.budgetChoiceDisposition']='declined';return {ok:true,code:'BUDGET_DECLINED',message:'투자 보류. 회사 자금은 입금되지 않습니다.'};
   }
-  if(id==='IN-010'){state.progress.facts['learning.investmentReportAcknowledgementRoute']='worked_example';return {ok:true,code:'EXAMPLE_REVIEWED',message:'투자 복귀 보고 예시를 확인했습니다.'};}
+  if(id==='IN-010'){state.progress.facts['learning.investmentReportAcknowledgementRoute']='worked_example';return {ok:true,code:'EXAMPLE_REVIEWED',message:'투자 보고서 예시 확인 완료'};}
   if(id==='OV-001'){
     if(state.progress.planId<1)return {ok:false,code:'PLAN_REQUIRED',message:'먼저 다음 목표를 하나 골라 고정해 주세요.'};
     const action=typeof payload.nextAction==='string'?payload.nextAction.trim():state.extension.plan?.nextAction;
@@ -283,14 +283,14 @@ function reviewGoal(state:GameState,payload:Record<string,unknown>):GameResult {
     const exactNet=getCompanyView(state.company,companyContext(state)).netMinorPerMinute;const net=fractionToNumber(exactNet);
     const configuration=signature({type:'operating-configuration',payload:{departments:state.company.departments,placements:Object.fromEntries(Object.entries(state.company.staff).map(([key,p])=>[key,{hired:p.hired,placement:p.placement,slot:p.slot}])),portfolio:state.company.portfolio,research:state.company.completedResearchIds,customer:state.extension.customerSegment,projects:Object.fromEntries(Object.entries(state.extension.projects).map(([key,p])=>[key,p.status]))}});
     const plan=state.extension.plan??{planId:state.progress.planId,atSeconds:state.company.companySeconds,nextAction:'운영 변경 전후 순수익 비교',blockedReason:'',comparedProductIds:[],beforeNet:null,afterNet:null,comparisonAtSeconds:null,beforePortfolio:[],beforeConfiguration:null};
-    if(plan.beforeNet===null){state.extension={...state.extension,plan:{...plan,beforeNet:exactNet,beforePortfolio:state.company.portfolio.map(p=>({...p})),beforeConfiguration:configuration}};state.progress.sessionBaselineNet=net;state.progress.sessionFacts['plan.beforeSnapshotSaved']=true;return {ok:true,code:'BASELINE_SAVED',message:'현재 수익과 배분을 저장했습니다. 실제 운영 선택을 바꾼 뒤 비교해 주세요.'};}
+    if(plan.beforeNet===null){state.extension={...state.extension,plan:{...plan,beforeNet:exactNet,beforePortfolio:state.company.portfolio.map(p=>({...p})),beforeConfiguration:configuration}};state.progress.sessionBaselineNet=net;state.progress.sessionFacts['plan.beforeSnapshotSaved']=true;return {ok:true,code:'BASELINE_SAVED',message:'비교 기준 저장 완료. 운영을 바꾼 뒤 다시 비교하세요.'};}
     if(plan.beforeConfiguration===configuration)return {ok:false,code:'OPERATING_CHANGE_REQUIRED',message:'배분·배치·연구·부서·고객군 중 실제 운영 선택을 바꾼 뒤 비교해 주세요.'};
     state.extension={...state.extension,plan:{...plan,afterNet:exactNet,comparisonAtSeconds:state.company.companySeconds}};
     state.progress.sessionFacts['plan.afterSnapshotSaved']=true;
     const difference=exactNet.numerator*plan.beforeNet.denominator-plan.beforeNet.numerator*exactNet.denominator;
     state.progress.sessionFacts['plan.comparisonConclusion']=difference>0n?'better':difference<0n?'worse':'same';
   }else return {ok:false,code:'ACTUAL_ACTION_REQUIRED',message:'이 목표는 실제 행동이 필요합니다. 연결된 화면에서 진행해 주세요.'};
-  return {ok:true,code:'PLAN_RECORDED',message:'개인 계획을 기록했습니다. 제품 출시나 연구 완료 조건은 그대로입니다.'};
+  return {ok:true,code:'PLAN_RECORDED',message:'계획 저장 완료. 제품·연구 목표는 따로 완료해야 합니다.'};
 }
 
 function applyIntentToMutable(state:GameState,command:GameCommand):GameResult {
@@ -411,7 +411,7 @@ function applyIntentToMutable(state:GameState,command:GameCommand):GameResult {
     case 'save':break;
     default:return {ok:false,code:'UNSUPPORTED_ACTION',message:'지원하지 않는 행동입니다.'};
   }
-  return {ok:true,code:'APPLIED',message:'회사에 기록했습니다.'};
+  return {ok:true,code:'APPLIED',message:'적용 완료'};
 }
 
 export function storyUnlocked(state:GameState,id:string):boolean {

@@ -259,14 +259,14 @@ export function applyMarketCommand(current: MarketState, company: CompanyState, 
   if (!command.id.trim()) return { state: current, company, result: { ok: false, code: 'INVALID_REQUEST', message: '요청 식별자가 없습니다.' } };
   if (command.type === 'read-introduction') {
     if (!isSymbol(command.symbol) || !['READ','SKIPPED'].includes(command.disposition)) return finish(false, 'INVALID_INPUT', '유효한 기업 소개를 선택해 주세요.');
-    state.introductionDispositions[command.symbol] = command.disposition; return finish(true, 'INTRODUCTION_RECORDED', '기업 소개를 기록했습니다. 실제 매수는 별도 선택입니다.');
+    state.introductionDispositions[command.symbol] = command.disposition; return finish(true, 'INTRODUCTION_RECORDED', '종목 정보 확인 완료. 주식 주문은 별도입니다.');
   }
   if (command.type === 'activate-p1') {
-    if (state.release === 'P1') return finish(true, 'ALREADY_P1', '본편 시장을 사용 중입니다.');
+    if (state.release === 'P1') return finish(true, 'ALREADY_P1', '전체 종목 개방 중');
     state.release = 'P1'; state.p1StartedTick=state.tick; state.pendingP1ActivationTick = (Math.floor(state.tick / 96) + 1) * 96;
-    return finish(true, 'P1_SCHEDULED', '새 종목은 다음 회사일 경계에 열립니다. 기존 자산은 유지됩니다.');
+    return finish(true, 'P1_SCHEDULED', '새 종목은 다음 회사일에 열립니다. 기존 자산 유지.');
   }
-  if (command.type === 'reset-practice') { state.practiceAccount = account(true); return finish(true, 'PRACTICE_RESET', '연습 계좌만 초기화했습니다. 실제 회사와 시장 가격은 그대로입니다.'); }
+  if (command.type === 'reset-practice') { state.practiceAccount = account(true); return finish(true, 'PRACTICE_RESET', '연습 계좌 초기화 완료. 회사 자금·시장 가격 유지.'); }
   if(company.branch)return finish(false,'BRANCH_ACCOUNT_NOT_ALLOWED','투자 거래는 본사 계좌에서 진행합니다. 지사 지원금은 이전하지 않습니다.');
   const a = 'practice' in command && command.practice ? state.practiceAccount : state.realAccount;
   const reserve = context.reserveMinor ?? getOperatingReserveMinor(company, context.companyContext);
@@ -290,21 +290,21 @@ export function applyMarketCommand(current: MarketState, company: CompanyState, 
     if (deposit > 0n) { nextCompany = debitCompanyCash(company, deposit, 'investment_transfer', command.id); a.cashMinor += deposit; a.totalDepositsMinor += deposit; }
     a.budgetMinor = b; a.cycleStartedAt = seconds; a.nextRenewalAt = seconds + 86400; a.canRecontract = false;
     ledger(state,a,{ kind: deposit > 0n ? 'DEPOSIT' : 'BUDGET', atSeconds:seconds, cashBeforeMinor:before,cashAfterMinor:a.cashMinor,amountMinor:deposit,requestId:command.id });
-    return finish(true,'BUDGET_APPROVED','운용 약정을 저장했습니다. 24시간 동안 자동 추가 입금은 없습니다.');
+    return finish(true,'BUDGET_APPROVED','투자 예산 승인 완료. 24시간 동안 자동 추가 입금 없음.');
   }
   if (command.type === 'withdraw') {
     if (typeof command.amountMinor !== 'bigint' || command.amountMinor < 1n || command.amountMinor > freeCashMinor(a)) return finish(false,'FREE_CASH_REQUIRED','예약되지 않은 투자 현금만 회사로 출금할 수 있습니다.');
     const before = a.cashMinor; a.cashMinor -= command.amountMinor; a.totalWithdrawalsMinor += command.amountMinor;
     nextCompany = creditCompanyCash(company, command.amountMinor, 'investment_withdrawal', command.id);
     ledger(state,a,{kind:'WITHDRAWAL',atSeconds:seconds,cashBeforeMinor:before,cashAfterMinor:a.cashMinor,amountMinor:-command.amountMinor,requestId:command.id});
-    return finish(true,'WITHDRAWN','회사 지갑으로 옮겼습니다. 내부 이동은 투자 이익이 아닙니다.');
+    return finish(true,'WITHDRAWN','회사 자금으로 인출 완료. 이체금은 투자 이익에서 제외됩니다.');
   }
   if (command.type === 'cancel-order') {
     const order = a.orders.find(value => value.id === command.orderId);
     if (!order) return finish(false,'ORDER_NOT_FOUND','해당 주문을 찾을 수 없습니다.');
     if (order.status === 'FILLED') return finish(false,'ALREADY_FILLED','이미 체결한 주식과 수수료는 취소되지 않습니다.');
-    if (['CANCELLED','EXPIRED'].includes(order.status)) return finish(true,'ALREADY_CLOSED','이미 잔여 예약이 해제된 주문입니다.');
-    endOrder(state,a,order,'CANCELLED',seconds); return finish(true,'CANCELLED','미체결 잔여 예약만 해제했습니다.');
+    if (['CANCELLED','EXPIRED'].includes(order.status)) return finish(true,'ALREADY_CLOSED','이미 종료된 주문입니다.');
+    endOrder(state,a,order,'CANCELLED',seconds); return finish(true,'CANCELLED','잔여 주문 취소 완료. 체결분 유지.');
   }
   if (command.type !== 'market-order' && command.type !== 'limit-order') return finish(false,'INVALID_COMMAND','지원하지 않는 시장 명령입니다.');
   if (!isSymbol(command.symbol) || !state.issuers[command.symbol].active || !['BUY','SELL'].includes(command.side) || !validQuantity(command.quantity)) return finish(false,'INVALID_ORDER','활성 종목과 양의 정수 주수를 선택해 주세요.');
@@ -314,7 +314,7 @@ export function applyMarketCommand(current: MarketState, company: CompanyState, 
     if (command.side === 'BUY' && command.quantity > maximumBuyQuantity(state,a,command.symbol)) return finish(false,'BUY_LIMIT','자유 현금·전체 예산·수수료 포함 종목 40% 한도를 확인해 주세요.');
     if (command.side === 'SELL' && command.quantity > a.holdings[command.symbol].quantity - reservedShares(a,command.symbol)) return finish(false,'SHARES_RESERVED','미예약 보유 주식이 부족합니다.');
     fill(state,a,command.symbol,command.side,command.quantity,issuer.priceMinor,seconds,command.id);
-    return finish(true,'FILLED','현재 확인 시세로 전량 체결했습니다. 수수료와 원가를 원장에 기록했습니다.');
+    return finish(true,'FILLED','전량 체결 완료. 수수료·매입 금액은 거래 내역에서 확인하세요.');
   }
   if (state.release !== 'P1') return finish(false,'P1_REQUIRED','지정가는 본편 시장에서 열립니다.');
   if (a.orders.filter(order => ['OPEN','PARTIAL'].includes(order.status)).length >= 8) return finish(false,'ORDER_COUNT_LIMIT','미완료 지정가 주문은 계좌 전체 8건까지입니다.');
@@ -325,7 +325,7 @@ export function applyMarketCommand(current: MarketState, company: CompanyState, 
     symbol:command.symbol,side:command.side,originalQuantity:command.quantity,filledQuantity:0n,remainingQuantity:command.quantity,
     limitPriceMinor:command.limitPriceMinor,createdTick:state.tick,expiryTick:state.tick+command.expiryTicks,cumulativeGrossMinor:0n,chargedFeeMinor:0n,reservedCashMinor:0n,status:'OPEN' };
   order.reservedCashMinor = buyReservation(order); a.orders.push(order);
-  return finish(true,'OPEN','잔여 최대 비용과 주식을 예약했습니다. 다음 시장 정산부터 조건을 평가합니다.');
+  return finish(true,'OPEN','지정가 주문 접수. 필요한 자금·주식이 예약되며 다음 시세 정산부터 조건에 따라 체결됩니다.');
 }
 
 function newsEffects(state: MarketState, issuer: IssuerState, tick: number): { demand: number; cost: number; price: Decimal } {

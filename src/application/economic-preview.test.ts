@@ -26,7 +26,7 @@ describe('fixed-time economic decisions',()=>{
     const company=createCompanyState({coordinatorHired:true});const original=structuredClone(company);
     const research=previewEconomicChoice(company,{}, {type:'research',researchId:'RE02'});
     const completed={...company,completedResearchIds:[...company.completedResearchIds,'RE02']};
-    expect(research.after.netMinorPerMinute).toBe(fractionToNumber(getCompanyView(completed).netMinorPerMinute));expect(research.message).toContain('가정');
+    expect(research.after.netMinorPerMinute).toBe(fractionToNumber(getCompanyView(completed).netMinorPerMinute));expect(research.message).toContain('연구 완료 시 예상 효과');
     const rejected=previewEconomicChoice(company,{}, {type:'staff',placements:[{staffId:'S01',placement:'active',slot:0}]});
     expect(rejected.ok).toBe(false);expect(rejected.before).toEqual(rejected.after);expect(company).toEqual(original);
   });

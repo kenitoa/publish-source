@@ -69,7 +69,7 @@ export function startGrowthProject(company: CompanyState, extension: EconomyExte
   if (company.portfolio.filter(p => p.shareBps > 0).length < def.minimumPortfolioProducts) return reject('PROJECT_PORTFOLIO_REQUIRED', `${def.minimumPortfolioProducts}개 제품을 함께 운영해야 합니다.`);
   if (company.cashMinor < def.costMinor) return reject('PROJECT_CASH_REQUIRED', '고객 프로젝트의 투자금이 부족합니다.');
   const paid = debitCompanyCash(company, def.costMinor, 'growth_project', commandId);
-  return { company: paid, extension: { ...extension, projects: { ...extension.projects, [projectId]: { ...saved, status: 'active', startedAt: company.companySeconds, paidMinor: def.costMinor } } }, result: { ok: true, code: 'PROJECT_STARTED', message: '실제 납품과 적격 운영시간으로 고객 약속을 진행합니다.' } };
+  return { company: paid, extension: { ...extension, projects: { ...extension.projects, [projectId]: { ...saved, status: 'active', startedAt: company.companySeconds, paidMinor: def.costMinor } } }, result: { ok: true, code: 'PROJECT_STARTED', message: '사업 시작. 조건 충족 시간과 납품량을 모두 채우세요.' } };
 }
 export function productComparison(company: CompanyState, ids: readonly ProductId[], context: CompanyContext): { productId: ProductId; netMinorPerMinute: ExactFraction }[] {
   return ids.map(productId => ({ productId, netMinorPerMinute: getCompanyView({ ...company, portfolio: [{ productId, shareBps: 10000 }] }, context).netMinorPerMinute }));

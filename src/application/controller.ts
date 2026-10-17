@@ -127,7 +127,7 @@ export class GameController {
       if(!named.result.ok)return named.result;
       this.runtime.busy=true;this.publish();assertGameState(named.state);await this.storage.save(named.state);this.game=named.state;
       this.needsNewCompany=false;this.fatal=false;this.runtime.error=null;this.platform.setArchiveFiles(0);this.lastSaveWallMs=Date.now();this.lastSaveMonotonicMs=performance.now();this.runtime.savedAt=new Date(this.lastSaveWallMs).toLocaleString('ko-KR');
-      this.channel?.postMessage({type:'saved'});return {ok:true,code:'CREATED',message:'새 회사의 첫 책상을 준비했습니다.'};
+      this.channel?.postMessage({type:'saved'});return {ok:true,code:'CREATED',message:'회사 설립 완료'};
     }catch(error){this.reportError(error);return {ok:false,code:'CREATE_FAILED',message:this.runtime.error??'새 회사를 저장하지 못했습니다.'};}
     finally{this.runtime.busy=false;this.publish();}
   }

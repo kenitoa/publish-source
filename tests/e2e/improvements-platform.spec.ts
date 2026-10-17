@@ -4,7 +4,7 @@ import { readBackup } from '../../src/infrastructure/codec';
 declare global { interface Window { audioContexts?: AudioContext[]; audioGains?: GainNode[] } }
 
 async function enter(page: Page) {
-  await page.goto('/'); await page.getByRole('button', { name: '새 회사 시작', exact: true }).click();
+  await page.goto('/'); await page.getByRole('button', { name: '회사 설립', exact: true }).click();
   await expect(page.locator('.game-app')).toBeVisible();
 }
 async function screen(page: Page, id: string) {
@@ -22,7 +22,7 @@ test.describe('browser services and safe presentation recovery', () => {
     await expect(page.getByText('일반 브라우저 저장 · 자동 제거 가능', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: '지금 저장', exact: true }).click();
     await expect(page.locator('.toast.success')).toContainText('확정 저장');
-    const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '지원용 진단 파일 내보내기', exact: true }).click();
+    const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '진단 파일 내보내기', exact: true }).click();
     const file = await (await pending).path(); if (!file) throw new Error('DIAGNOSTIC_DOWNLOAD_MISSING');
     const raw = await readFile(file, 'utf8'); const diagnostic = JSON.parse(raw) as Record<string, unknown>;
     expect(diagnostic.format).toBe('company-idle-diagnostics');
@@ -43,7 +43,7 @@ test.describe('browser services and safe presentation recovery', () => {
     await enter(page); await screen(page, 'settings');
     await page.getByRole('checkbox', { name: '음소거', exact: true }).uncheck();
     await expect.poll(() => page.evaluate(() => window.audioContexts?.[0]?.state)).toBe('running');
-    const slider = page.getByRole('slider', { name: '음악 크기', exact: true }); await slider.focus(); await slider.press('Home');
+    const slider = page.getByRole('slider', { name: '배경음', exact: true }); await slider.focus(); await slider.press('Home');
     await expect(slider).toHaveValue('0');
     await expect.poll(() => page.evaluate(() => window.audioGains?.[1]?.gain.value)).toBeLessThan(.01);
     expect(await page.evaluate(() => window.audioGains?.[2]?.gain.value)).toBeGreaterThan(.9);
@@ -64,22 +64,22 @@ test.describe('browser services and safe presentation recovery', () => {
 
   test('a missing office image provides retry while the saved company remains intact', async ({ page }) => {
     await page.route('**/game-assets/OFF01_SHELL.webp', route => route.fulfill({ status: 404, body: 'missing' }));
-    await enter(page); await expect(page.locator('.scene-load-notice')).toContainText('회사 운영과 저장은 계속됩니다');
+    await enter(page); await expect(page.locator('.scene-load-notice')).toContainText('생산과 저장은 계속됩니다');
     await page.unroute('**/game-assets/OFF01_SHELL.webp');
-    await page.getByRole('button', { name: '그림 다시 불러오기', exact: true }).click();
+    await page.getByRole('button', { name: '이미지 재시도', exact: true }).click();
     await expect(page.locator('.scene-load-notice')).toHaveCount(0); await screen(page, 'settings');
     await page.getByRole('button', { name: '지금 저장', exact: true }).click(); await expect(page.locator('.toast.success')).toContainText('확정 저장');
   });
 
   test('a presentation exception shows recovery and exports a valid preserved backup', async ({ page }) => {
     await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = (() => { throw new Error('INJECTED_RENDER_FAILURE_private_company_text'); }) as typeof HTMLCanvasElement.prototype.getContext; });
-    await page.goto('/'); await page.getByRole('button', { name: '새 회사 시작', exact: true }).click();
-    await expect(page.getByRole('heading', { name: '화면을 다시 열 수 있어요', exact: true })).toBeVisible();
-    const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '보존된 회사 백업', exact: true }).click();
+    await page.goto('/'); await page.getByRole('button', { name: '회사 설립', exact: true }).click();
+    await expect(page.getByRole('heading', { name: '화면 오류', exact: true })).toBeVisible();
+    const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '백업 저장', exact: true }).click();
     const file = await (await pending).path(); if (!file) throw new Error('RECOVERY_BACKUP_MISSING');
     const saved = await readBackup(await readFile(file, 'utf8')) as { schemaVersion: number; progress: { companyName: string } };
     expect(saved.schemaVersion).toBe(2); expect(saved.progress.companyName).toBe('작은약속');
-    const diagnosticDownload = page.waitForEvent('download'); await page.getByRole('button', { name: '지원 정보 저장', exact: true }).click();
+    const diagnosticDownload = page.waitForEvent('download'); await page.getByRole('button', { name: '진단 파일 저장', exact: true }).click();
     const diagnosticFile = await (await diagnosticDownload).path(); if (!diagnosticFile) throw new Error('RECOVERY_DIAGNOSTIC_MISSING');
     const diagnostic = await readFile(diagnosticFile, 'utf8'); expect(diagnostic).toContain('RENDER_FAILED'); expect(diagnostic).not.toContain('private_company_text');
   });
@@ -88,10 +88,10 @@ test.describe('browser services and safe presentation recovery', () => {
 test.describe('truthful offline readiness', () => {
   test('all cached files are ready in the UI before an offline reopen', async ({ page, context }) => {
     test.setTimeout(180000); await enter(page); await screen(page, 'settings');
-    await expect(page.getByText(/모든 파일 준비 완료/)).toBeVisible({ timeout: 120000 });
+    await expect(page.getByText(/파일 준비 완료/)).toBeVisible({ timeout: 120000 });
     const versionText = await page.locator('.runtime-facts').innerText(); expect(versionText).toMatch(/[a-f0-9]{16}/);
     await page.getByRole('button', { name: '지금 저장', exact: true }).click();
     await context.setOffline(true); await page.reload(); await expect(page.locator('.company-heading h1')).toHaveText('작은약속');
-    await expect(page.getByText(/모든 파일 준비 완료/)).toBeVisible(); await context.setOffline(false);
+    await expect(page.getByText(/파일 준비 완료/)).toBeVisible(); await context.setOffline(false);
   });
 });

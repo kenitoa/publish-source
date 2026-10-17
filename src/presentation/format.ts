@@ -28,5 +28,5 @@ export function parseMoney(input: string): Minor | null {
   return (BigInt(whole) * 100n + BigInt(fractional.padEnd(2, '0'))).toString();
 }
 export const departmentName = { sales: '영업', development: '개발', delivery: '납품' } as const;
-export const offices = ['작은 시작', '햇살 사무실', '구도심 스튜디오', '강변 오피스', '혁신 캠퍼스', '다온 타워'];
-export const statuses: Record<string, string> = { locked: '아직 열리지 않음', available: '시작 가능', queued: '예약됨', developing: '개발 중', launched: '출시됨', researching: '연구 중', completed: '완료', active: '진행 중', ready: '달성 가능', complete: '달성', claimed: '보상 수령', canceled: '취소됨', AVAILABLE: '시작 가능', ACTIVE: '진행 중', PAUSED: '잠시 쉬는 중', COMPLETED: '완료', ARCHIVED: '기록됨', RUNNING: '운영 중', SETTLED: '정산 완료', OPEN: '접수', FILLED: '체결', EXPIRED: '만료', PARTIAL: '부분 체결', CANCELLED: '취소', CANCELED: '취소' };
+export const offices = ['초기 사무실', '확장 사무실', '개발실', '본사', '연구 단지', '본사 타워'];
+export const statuses: Record<string, string> = { locked: '잠김', available: '시작 가능', queued: '예약', developing: '개발 중', launched: '출시', researching: '연구 중', completed: '완료', active: '진행 중', ready: '조건 충족', complete: '달성', claimed: '보상 수령', canceled: '취소', AVAILABLE: '시작 가능', ACTIVE: '진행 중', PAUSED: '일시 중지', COMPLETED: '완료', ARCHIVED: '보관', RUNNING: '운영 중', SETTLED: '정산 완료', OPEN: '접수', FILLED: '체결', EXPIRED: '만료', PARTIAL: '부분 체결', CANCELLED: '취소', CANCELED: '취소' };

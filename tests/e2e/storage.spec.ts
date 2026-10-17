@@ -4,12 +4,12 @@ import { parseMoney } from '../../src/presentation/format';
 
 test.use({serviceWorkers:'block'});
 async function settings(page:Page){
-  if(await page.locator('.sidebar').isVisible())await page.locator('.sidebar').getByRole('button',{name:'설정과 저장',exact:true}).click();
-  else{await page.getByRole('button',{name:'더 보기',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'설정과 저장',exact:true}).click();}
+  if(await page.locator('.sidebar').isVisible())await page.locator('.sidebar').getByRole('button',{name:'설정',exact:true}).click();
+  else{await page.getByRole('button',{name:'더 보기',exact:true}).click();await page.getByRole('dialog').getByRole('button',{name:'설정',exact:true}).click();}
 }
 async function twoGenerations(page:Page){
-  await page.goto('/');await page.getByRole('button',{name:'새 회사 시작',exact:true}).click();await expect(page.locator('.company-heading h1')).toHaveText('작은약속');
-  await settings(page);await page.getByRole('textbox',{name:/^회사 이름/}).fill('새로운 이름');await page.getByRole('button',{name:'회사 이름 확인하고 저장',exact:true}).click();await expect(page.locator('.company-heading h1')).toHaveText('새로운 이름');
+  await page.goto('/');await page.getByRole('button',{name:'회사 설립',exact:true}).click();await expect(page.locator('.company-heading h1')).toHaveText('작은약속');
+  await settings(page);await page.getByRole('textbox',{name:/^회사 이름/}).fill('새로운 이름');await page.getByRole('button',{name:'회사명 저장',exact:true}).click();await expect(page.locator('.company-heading h1')).toHaveText('새로운 이름');
 }
 async function damage(page:Page,mode:'checksum'|'both'|'structure'|'future'){
   return page.evaluate(async selected=>{
@@ -37,11 +37,11 @@ test('검증값이 맞아도 경제 원장이 어긋나면 이전 정상 세대�
   await twoGenerations(page);await damage(page,'structure');await page.reload();await expect(page.getByText(/직전 정상 저장 세대에서 회사를 복구/)).toBeVisible();await expect(page.locator('.company-heading h1')).toHaveText('작은약속');
 });
 test('두 세대가 손상되면 원본을 남기고 새 회사로 덮어쓰지 않는다',async({page})=>{
-  await twoGenerations(page);const expected=await damage(page,'both');await page.reload();await expect(page.getByRole('heading',{name:'회사 기록을 확인해 주세요',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'새 회사 시작',exact:true})).toHaveCount(0);
+  await twoGenerations(page);const expected=await damage(page,'both');await page.reload();await expect(page.getByRole('heading',{name:'저장 확인 필요',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'회사 설립',exact:true})).toHaveCount(0);
   const preserved=await page.evaluate(async()=>{const opening=indexedDB.open('company-idle-game',1);const database=await new Promise<IDBDatabase>(resolve=>{opening.onsuccess=()=>resolve(opening.result);});const operation=database.transaction('records','readonly').objectStore('records').get('current');const record=await new Promise<{payload:string}>(resolve=>{operation.onsuccess=()=>resolve(operation.result);});database.close();return record.payload;});expect(preserved).toBe(expected);
 });
 test('미래 콘텐츠 저장은 이전 버전으로 조용히 되돌리거나 초기화하지 않는다',async({page})=>{
-  await twoGenerations(page);await damage(page,'future');await page.reload();await expect(page.getByRole('alert')).toContainText('지원하지 않는 저장·콘텐츠 버전');await expect(page.getByRole('heading',{name:'회사 기록을 확인해 주세요',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'새 회사 시작',exact:true})).toHaveCount(0);
+  await twoGenerations(page);await damage(page,'future');await page.reload();await expect(page.getByRole('alert')).toContainText('지원하지 않는 저장·콘텐츠 버전');await expect(page.getByRole('heading',{name:'저장 확인 필요',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'회사 설립',exact:true})).toHaveCount(0);
 });
 test('열려 있는 회사는 시스템 날짜 도약으로 하루 수익을 즉시 지급하지 않는다',async({page})=>{
   await twoGenerations(page);
@@ -51,5 +51,5 @@ test('열려 있는 회사는 시스템 날짜 도약으로 하루 수익을 즉
   await expect.poll(readCash).toBeGreaterThan(before);
   expect(await readCash()-before).toBeLessThan(100n);
   await page.getByRole('button',{name:'지금 저장',exact:true}).click();await expect(page.locator('.toast')).toContainText('확정 저장');
-  await expect(page.getByRole('heading',{name:'회사 기록을 확인해 주세요',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'저장 확인 필요',exact:true})).toHaveCount(0);
 });

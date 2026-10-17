@@ -29,8 +29,8 @@ async function navigate(page: Page, label: string): Promise<void> {
 async function begin(page: Page, url = '/'): Promise<number> {
   const frozen = Date.now() + 100;
   await page.clock.install({ time: frozen - 100 }); await page.clock.pauseAt(frozen);
-  await page.goto(url); await page.getByRole('button', { name: '새 회사 시작', exact: true }).click();
-  await expect(page.locator('.game-app')).toBeVisible(); await navigate(page, '설정과 저장');
+  await page.goto(url); await page.getByRole('button', { name: '회사 설립', exact: true }).click();
+  await expect(page.locator('.game-app')).toBeVisible(); await navigate(page, '설정');
   const moduleSrc = await page.locator('script[type="module"][src]').first().getAttribute('src');
   test.info().annotations.push({ type: 'loaded-runtime-module', description: moduleSrc ?? '' });
   return frozen;
@@ -38,9 +38,9 @@ async function begin(page: Page, url = '/'): Promise<number> {
 async function restore(page: Page, state: GameState | LegacyGameState, now?: number): Promise<string> {
   const selected = structuredClone(state); if (now !== undefined) selected.clock.wallAnchorMs = now;
   const backup = await createBackup(selected);
-  await navigate(page, '설정과 저장');
+  await navigate(page, '설정');
   await page.getByLabel('저장 파일 가져오기', { exact: true }).setInputFiles({ name: 'verified-history-company.json', mimeType: 'application/json', buffer: Buffer.from(backup) });
-  await page.getByRole('dialog').getByRole('button', { name: '확인하고 진행', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '확인', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.company-heading h1')).toHaveText(selected.progress.companyName);
   await expect(page.locator('.runtime-error')).toHaveCount(0);
@@ -60,7 +60,7 @@ function current(rows: StoredRow[]): { row: StoredRow; state: GameState } {
 async function waitEpoch(page: Page, epoch: number): Promise<void> { await expect.poll(async () => current(await records(page)).state.extension.history.epoch).toBe(epoch); }
 async function save(page: Page): Promise<void> { await page.getByRole('button', { name: '지금 저장', exact: true }).click(); await expect(page.locator('.runtime-error')).toHaveCount(0); }
 async function downloadText(download: Download): Promise<string> { const filename = await download.path(); if (!filename) throw new Error('다운로드 파일이 없습니다.'); return readFile(filename, 'utf8'); }
-async function backup(page: Page): Promise<GameState> { await navigate(page, '설정과 저장'); const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '저장 파일 내보내기', exact: true }).click(); return game(await readBackup(await downloadText(await pending))); }
+async function backup(page: Page): Promise<GameState> { await navigate(page, '설정'); const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '저장 파일 내보내기', exact: true }).click(); return game(await readBackup(await downloadText(await pending))); }
 
 function crc32(bytes: Uint8Array): number { let crc = 0xffffffff; for (const byte of bytes) { crc ^= byte; for (let bit = 0; bit < 8; bit++) crc = crc >>> 1 ^ (crc & 1 ? 0xedb88320 : 0); } return (crc ^ 0xffffffff) >>> 0; }
 function zipEntries(buffer: Buffer): Map<string, string> {
@@ -145,9 +145,9 @@ test('두 회사 복구 뒤 이전 버전 원본과 이름·제품·노하우 �
   const original: unknown = deserializeExact(await readFile(path.resolve('tests/fixtures/meta-route-endgame.json'), 'utf8'));
   if (original === null || typeof original !== 'object' || !('schemaVersion' in original) || original.schemaVersion !== 1) throw new Error('원본 1.0 재생 자료가 없습니다.');
   const legacy = original as LegacyGameState; await restore(page, legacy); await expect.poll(async()=>{await page.clock.runFor(100);return current(await records(page)).state.company.companySeconds;},{timeout:60000}).toBeGreaterThanOrEqual(legacy.company.companySeconds+86400); await expect(page.getByLabel('회사 이름', { exact: true })).toHaveValue(legacy.progress.companyName);
-  await navigate(page, '제품 포트폴리오'); const inputs = page.locator('.portfolio-fields input'); await expect(inputs).toHaveCount(Object.values(legacy.company.products).filter(p => p.status === 'launched').length); await expect(inputs.first()).toHaveValue('0'); await expect(inputs.last()).toHaveValue('100');
-  await navigate(page, '그룹과 지사'); await expect(page.getByLabel('생산에 배치할 점수', { exact: true })).toHaveValue(String(legacy.meta.knowledge.productionPoints)); await expect(page.getByLabel('구매에 배치할 점수', { exact: true })).toHaveValue(String(legacy.meta.knowledge.purchasePoints));
-  await navigate(page, '설정과 저장'); const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '이전 버전 원본 백업', exact: true }).click(); const downloaded = await readBackup(await downloadText(await pending));
+  await navigate(page, '제품'); const inputs = page.locator('.portfolio-fields input'); await expect(inputs).toHaveCount(Object.values(legacy.company.products).filter(p => p.status === 'launched').length); await expect(inputs.first()).toHaveValue('0'); await expect(inputs.last()).toHaveValue('100');
+  await navigate(page, '지사'); await expect(page.getByLabel('생산 노하우 배분', { exact: true })).toHaveValue(String(legacy.meta.knowledge.productionPoints)); await expect(page.getByLabel('구매 노하우 배분', { exact: true })).toHaveValue(String(legacy.meta.knowledge.purchasePoints));
+  await navigate(page, '설정'); const pending = page.waitForEvent('download'); await page.getByRole('button', { name: '이전 저장 내보내기', exact: true }).click(); const downloaded = await readBackup(await downloadText(await pending));
   // The preserved original predates the controller's resume and wall-anchor update.
   expect(serializeExact(downloaded)).toBe(serializeExact(legacy)); expect((downloaded as LegacyGameState).economyVersion).toBe('1.0');
   const migrated = await backup(page); expect(migrated.schemaVersion).toBe(2); expect(migrated.meta.knowledge).toEqual(legacy.meta.knowledge); expect(migrated.company.portfolio).toEqual(legacy.company.portfolio);

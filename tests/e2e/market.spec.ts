@@ -38,10 +38,10 @@ async function restoreCanonicalFixture(page: Page): Promise<TestSaveState> {
   const moduleSrc=await page.locator('script[type="module"][src]').first().getAttribute('src');
   test.info().annotations.push({type:'loaded-runtime-module',description:moduleSrc??'module src가 없습니다.'});
   await test.info().attach('loaded-runtime-module',{body:JSON.stringify({moduleSrc,viewport:page.viewportSize(),fixtureMutation:['clock.wallAnchorMs'],economicGoalAndRngMutation:false}),contentType:'application/json'});
-  await page.getByRole('button', { name: '새 회사 시작', exact: true }).click();
-  await expect(page.locator('.game-app')).toBeVisible(); await navigate(page, '설정과 저장');
+  await page.getByRole('button', { name: '회사 설립', exact: true }).click();
+  await expect(page.locator('.game-app')).toBeVisible(); await navigate(page, '설정');
   await page.locator('input[type="file"]').setInputFiles({ name: 'canonical-campaign-endgame.json', mimeType: 'application/json', buffer: Buffer.from(backup) });
-  await page.getByRole('button', { name: '확인하고 진행', exact: true }).click();
+  await page.getByRole('button', { name: '확인', exact: true }).click();
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.company-heading h1')).toHaveText(state.progress.companyName);
   await expect(page.locator('.company-heading .eyebrow')).toContainText('ACT 6');
@@ -50,7 +50,7 @@ async function restoreCanonicalFixture(page: Page): Promise<TestSaveState> {
 }
 
 async function exportCurrent(page: Page): Promise<TestSaveState> {
-  await navigate(page, '설정과 저장');
+  await navigate(page, '설정');
   const downloadPromise = page.waitForEvent('download'); await page.getByRole('button', { name: '저장 파일 내보내기', exact: true }).click();
   const download = await downloadPromise; const filename = await download.path(); if (!filename) throw new Error('정상 백업 다운로드 경로가 없습니다.');
   const state = await readBackup(await readFile(filename, 'utf8')); assertGameState(state); return state;
@@ -63,23 +63,23 @@ async function tradeReviewValue(page: Page, label: string): Promise<bigint> {
 }
 
 async function openFirstStock(page: Page) { await page.locator('.stock-card').first().click(); await expect(page.getByRole('dialog')).toHaveCount(1); }
-async function confirmOrder(page: Page) { await page.getByRole('button', { name: '확인하고 진행', exact: true }).click(); await expect(page.getByRole('dialog')).toHaveCount(1); }
+async function confirmOrder(page: Page) { await page.getByRole('button', { name: '확인', exact: true }).click(); await expect(page.getByRole('dialog')).toHaveCount(1); }
 
 test('정상 완주 파일 복구 후 실전 매수·매도 수수료와 현금 원장이 일치한다', async ({ page }) => {
   const fixture = await restoreCanonicalFixture(page);
-  await navigate(page, '가상 거래소'); await expect(page.getByText('본업을 먼저 탄탄하게 준비해요', { exact: true })).toHaveCount(0);
+  await navigate(page, '주식'); await expect(page.getByText('거래 잠김', { exact: true })).toHaveCount(0);
   const price = fixture.market.issuers.LIFE.priceMinor; const fee = tradeFeeMinor(price);
   const requiredBudget = (price + fee) * 10000n / 4000n + 1n;
   const budget = requiredBudget > 100000n ? requiredBudget : 100000n;
   await page.getByLabel('승인할 예산 (C)', { exact: true }).fill(money(budget).replace(/ C$/, '').replaceAll(',', ''));
   await page.getByRole('button', { name: '예산 승인', exact: true }).click();
-  await page.getByRole('button', { name: '확인하고 진행', exact: true }).click(); await expect(page.getByRole('dialog')).toHaveCount(0);
+  await page.getByRole('button', { name: '확인', exact: true }).click(); await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(page.locator('.stat-grid .stat').first().locator('strong')).toHaveText(money(budget));
-  await openFirstStock(page); await page.getByLabel('수량 (주)', { exact: true }).fill('1'); await page.getByRole('button', { name: '주문 내용을 확인하기', exact: true }).click();
+  await openFirstStock(page); await page.getByLabel('수량 (주)', { exact: true }).fill('1'); await page.getByRole('button', { name: '주문 확인', exact: true }).click();
   const buyPrice = await tradeReviewValue(page, '확인 시세'); const buyFee = await tradeReviewValue(page, '수수료');
   expect(buyFee).toBe(tradeFeeMinor(buyPrice)); expect(await tradeReviewValue(page, '지불 총액')).toBe(buyPrice + buyFee);
   await confirmOrder(page); await expect(page.getByRole('dialog').getByText('1주', { exact: true })).toBeVisible();
-  await page.getByRole('dialog').getByRole('button', { name: '매도', exact: true }).click(); await page.getByRole('button', { name: '주문 내용을 확인하기', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: '매도', exact: true }).click(); await page.getByRole('button', { name: '주문 확인', exact: true }).click();
   const sellPrice = await tradeReviewValue(page, '확인 시세'); const sellFee = await tradeReviewValue(page, '수수료');
   expect(sellFee).toBe(tradeFeeMinor(sellPrice)); expect(await tradeReviewValue(page, '수령 예상')).toBe(sellPrice - sellFee);
   await confirmOrder(page); await expect(page.getByRole('dialog').getByText('0주', { exact: true })).toBeVisible(); await page.keyboard.press('Escape');
@@ -96,22 +96,22 @@ test('정상 완주 파일 복구 후 실전 매수·매도 수수료와 현금 
 });
 
 test('연습 보유와 지정가 예약·취소는 회사 및 실전 자금과 분리된다', async ({ page }) => {
-  const fixture = await restoreCanonicalFixture(page); await navigate(page, '가상 거래소');
+  const fixture = await restoreCanonicalFixture(page); await navigate(page, '주식');
   await page.getByRole('button', { name: '가상 연습 계좌', exact: true }).click(); await openFirstStock(page);
-  await page.getByRole('button', { name: '주문 내용을 확인하기', exact: true }).click();
+  await page.getByRole('button', { name: '주문 확인', exact: true }).click();
   const price = await tradeReviewValue(page, '확인 시세'); const fee = await tradeReviewValue(page, '수수료'); await confirmOrder(page);
   await expect(page.getByRole('dialog').getByText('1주', { exact: true })).toBeVisible();
-  await expect(page.getByRole('dialog').locator('.stat').filter({has:page.getByText('보유 취득 원가',{exact:true})}).locator('strong')).toHaveText(money(price+fee));
+  await expect(page.getByRole('dialog').locator('.stat').filter({has:page.getByText('매입 금액',{exact:true})}).locator('strong')).toHaveText(money(price+fee));
   await page.getByRole('combobox',{name:'주문 방식',exact:true}).selectOption('limit');
   const limit = price > 10n ? price - 1n : 10n;
   await page.getByLabel('지정 가격 (C)', { exact: true }).fill(money(limit).replace(/ C$/, '').replaceAll(',', ''));
-  await page.getByRole('button', { name: '주문 내용을 확인하기', exact: true }).click(); await confirmOrder(page); await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: '주문 확인', exact: true }).click(); await confirmOrder(page); await page.keyboard.press('Escape');
   await expect(page.locator('.table-scroll tbody tr')).toHaveCount(1); await expect(page.locator('.table-scroll tbody tr').first()).toContainText(money(limit));
   const reserved = await exportCurrent(page);
   expect(reservedCashMinor(reserved.market.practiceAccount)).toBe(limit + tradeFeeMinor(limit));
   expect(reserved.market.practiceAccount.holdings.LIFE.quantity).toBe(1n); expect(reserved.market.realAccount.holdings.LIFE.quantity).toBe(0n);
   expect(reserved.market.realAccount.cashMinor).toBe(fixture.market.realAccount.cashMinor);
-  await navigate(page, '가상 거래소'); await page.getByRole('button', { name: '가상 연습 계좌', exact: true }).click();
+  await navigate(page, '주식'); await page.getByRole('button', { name: '가상 연습 계좌', exact: true }).click();
   await page.locator('.table-scroll tbody tr').first().getByRole('button', { name: '취소', exact: true }).click();
   await expect(page.locator('.table-scroll tbody tr').first().locator('td').nth(3)).toHaveText('취소');
   await expect(page.locator('.table-scroll tbody tr').first().getByRole('button', { name: '취소', exact: true })).toBeDisabled();
@@ -130,11 +130,11 @@ test('연습 보유와 지정가 예약·취소는 회사 및 실전 자금과 �
 
 test('연습 지정가는 다음 15분 시장 경계에서 실제로 체결된다', async ({ page }) => {
   await page.clock.install({ time: new Date() }); const fixture = await restoreCanonicalFixture(page);
-  await navigate(page, '가상 거래소'); await page.getByRole('button', { name: '가상 연습 계좌', exact: true }).click(); await openFirstStock(page);
+  await navigate(page, '주식'); await page.getByRole('button', { name: '가상 연습 계좌', exact: true }).click(); await openFirstStock(page);
   await page.getByRole('combobox',{name:'주문 방식',exact:true}).selectOption('limit');
   const limit = fixture.market.practiceAccount.cashMinor * 100n / 101n - 1n;
   await page.getByLabel('지정 가격 (C)', { exact: true }).fill(money(limit).replace(/ C$/, '').replaceAll(',', ''));
-  await page.getByRole('button', { name: '주문 내용을 확인하기', exact: true }).click(); await confirmOrder(page); await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: '주문 확인', exact: true }).click(); await confirmOrder(page); await page.keyboard.press('Escape');
   await expect(page.locator('.table-scroll tbody tr').first()).toContainText('접수');
   await page.clock.fastForward(900_000);
   await expect(page.locator('.table-scroll tbody tr').first()).toContainText('체결', { timeout: 30_000 });
@@ -146,14 +146,14 @@ test('연습 지정가는 다음 15분 시장 경계에서 실제로 체결된�
 });
 
 test('여섯 종목 소개와 경영·투자 보고서를 UI에서 확인하고 정상 저장한다', async ({ page }) => {
-  await restoreCanonicalFixture(page); await navigate(page, '가상 거래소');
+  await restoreCanonicalFixture(page); await navigate(page, '주식');
   await expect(page.locator('.stock-card')).toHaveCount(6);
   for (let index = 0; index < 6; index++) {
-    await page.locator('.stock-card').nth(index).click(); await page.getByRole('button', { name: '종목 소개 확인하기', exact: true }).click();
+    await page.locator('.stock-card').nth(index).click(); await page.getByRole('button', { name: '종목 정보 확인', exact: true }).click();
     await expect(page.getByRole('button', { name: '✓ 종목 소개 확인함', exact: true })).toBeVisible(); await page.keyboard.press('Escape');
   }
-  await navigate(page, '이야기 기록관'); await page.getByRole('button', { name: '경영 보고서', exact: true }).click();
-  for (const title of ['현재의 경영 보고서', '투자 계좌의 현재 기록']) {
+  await navigate(page, '기록'); await page.getByRole('button', { name: '경영 보고서', exact: true }).click();
+  for (const title of ['경영 보고서', '투자 내역']) {
     await page.locator('.report-card').filter({ has: page.getByRole('heading', { name: title, exact: true }) }).click();
     await expect(page.getByRole('dialog').locator('.report-lines')).toBeVisible(); await page.keyboard.press('Escape');
   }

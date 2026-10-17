@@ -18,6 +18,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 root=Path(__file__).resolve().parents[1]
 resolved='--resolved' in sys.argv
 document_version='1.1' if resolved else '1.0'
+review_date='2026.10.17' if resolved else '2026.10.14'
+cover_date='2026년 10월 17일' if resolved else '2026년 10월 14일'
 pdf=root/('output/pdf/회사키우기_개선결과_v1.1.pdf' if resolved else 'output/pdf/회사키우기_부족한점및개선계획_v1.0.pdf')
 rendered=root/('tmp/pdfs/improvements/rendered' if resolved else 'tmp/pdfs/audit/rendered');rendered.mkdir(parents=True,exist_ok=True)
 styles['body']=ParagraphStyle('audit_body',parent=styles['body'],leading=16,spaceAfter=6)
@@ -45,7 +47,7 @@ class AuditDoc(BaseDocTemplate):
         canvas.setFillColor(TEAL);canvas.rect(MARGIN,H-28,28,3,fill=1,stroke=0);canvas.setFont('Korean',8);canvas.setFillColor(GRAY)
         canvas.drawString(MARGIN+39,H-30,f'회사키우기 | QUALITY & IMPROVEMENT REVIEW | v{document_version}')
         canvas.setStrokeColor(LINE);canvas.line(MARGIN,35,W-MARGIN,35)
-        canvas.drawString(MARGIN,23,'2026.10.14 | 확인한 문제 · 설계 가설 · 검증 한계 구분')
+        canvas.drawString(MARGIN,23,f'{review_date} | 확인한 문제 · 설계 가설 · 검증 한계 구분')
         canvas.drawRightString(W-MARGIN,23,f'{doc.page:03d}');canvas.restoreState()
     def afterFlowable(self,item):
         if isinstance(item,Paragraph) and hasattr(item,'bookmark'):
@@ -117,7 +119,7 @@ for _,name in inputs:
     if not (root/name).is_file():raise SystemExit(f'감사 원고가 없습니다: {name}')
 content=[Spacer(1,17),para('GAME QUALITY REVIEW','callout_title'),Spacer(1,8),para('회사키우기\n개선 구현과 검증 결과' if resolved else '회사키우기\n부족한 점과 개선 계획','cover_title'),para('감사 58항목을 기준으로 한 개정 기록\n실제 변경 · 새 규칙 · 원본 보존 · 실행 증거 · 남은 수용 시험' if resolved else '실제 게임을 기준으로 한 문제 목록\n근거 · 사용자 영향 · 우선순위 · 개선안 · 검증 기준','cover_subtitle'),Spacer(1,20)]
 art=root/'assets/imagegen/v1/extras/TITLE01_key_art.png'
-content.extend([Image(str(art),width=CW,height=CW*2/3),Spacer(1,16),para(f'2026년 10월 14일 | v{document_version} | 코드 개선과 실제 수용 검증을 구분','callout_title'),para('게임을 실제로 개편하고 기존 백업·원장·147개 목표를 보존했습니다. 자동화할 수 있는 실행 검증과 실제 기기·사람의 수용 평가를 명확히 구분합니다.' if resolved else '실제 코드·정본 규칙·정상 명령 기반 재생·브라우저 화면을 검토했습니다. 이용자 전체의 재미나 상용 출시 준비를 입증하는 문서는 아닙니다.'),PageBreak(),heading('문서 안내와 목차')])
+content.extend([Image(str(art),width=CW,height=CW*2/3),Spacer(1,16),para(f'{cover_date} | v{document_version} | 코드 개선과 실제 수용 검증을 구분','callout_title'),para('게임을 실제로 개편하고 기존 백업·원장·147개 목표를 보존했습니다. 자동화할 수 있는 실행 검증과 실제 기기·사람의 수용 평가를 명확히 구분합니다.' if resolved else '실제 코드·정본 규칙·정상 명령 기반 재생·브라우저 화면을 검토했습니다. 이용자 전체의 재미나 상용 출시 준비를 입증하는 문서는 아닙니다.'),PageBreak(),heading('문서 안내와 목차')])
 content.append(para('확인된 결함과 개선 가설을 구분합니다. P0은 데이터·경제의 중대 손상, P1은 출시 전 또는 다음 버전에서 먼저 다룰 품질 과제, P2는 플레이 경험과 콘텐츠 확장입니다. 이미 수정한 문제는 해결 이력으로만 기록합니다. 현재 버전의 개인 플레이 범위 밖인 계정·결제·공유 시장을 미구현 버그로 분류하지 않습니다.'))
 toc=TableOfContents();toc.levelStyles=[ParagraphStyle('audit_toc',fontName='Korean',fontSize=10.2,leading=20,textColor=INK,wordWrap='CJK')];content.extend([toc,PageBreak()])
 for index,(title,name) in enumerate(inputs):
