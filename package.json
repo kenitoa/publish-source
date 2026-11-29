@@ -16,6 +16,7 @@
     "verify:http": "node scripts/verify-release-http.mjs",
     "verify:sources": "node scripts/verify-canonical-sources.mjs",
     "build": "tsc --noEmit && vite build && node scripts/write-offline.mjs",
+    "build:static": "tsc --noEmit && vite build && node scripts/write-offline.mjs --static-only",
     "package:game": "npm run build && node scripts/package-game.mjs",
     "prepare:content": "python tools/prepare_runtime_content.py"
   },

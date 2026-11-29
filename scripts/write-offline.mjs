@@ -18,5 +18,7 @@ await writeFile('dist/sw.js',worker.replace('__COMPANY_IDLE_CACHE_VERSION__',ver
 console.log(JSON.stringify({offlineVersion:version,offlineFiles:paths.length}));
 // Hosting adaptation runs after the static game is complete. The existing
 // package metadata and browser application bytes remain unchanged.
-const { buildSitesWorker } = await import('./build-sites-worker.mjs');
-console.log(JSON.stringify(await buildSitesWorker()));
+if (!process.argv.includes('--static-only')) {
+  const { buildSitesWorker } = await import('./build-sites-worker.mjs');
+  console.log(JSON.stringify(await buildSitesWorker()));
+}

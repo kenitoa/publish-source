@@ -1,7 +1,7 @@
 /* global fetch, AbortSignal */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, mkdir, writeFile, readFile, rm } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, writeFile, readFile, realpath, rm } from 'node:fs/promises';
 import path from 'node:path';
 import os from 'node:os';
 import { spawn } from 'node:child_process';
@@ -33,7 +33,7 @@ test('server identity identifies exact build and non-ASCII path without disclosi
   assert.equal(response.status, 200);
   assert.equal(identity.application, 'company-idle-game');
   assert.equal(identity.build, '0123456789abcdef');
-  assert.equal(identity.distDirectory, root);
+  assert.equal(identity.distDirectory, await realpath(root));
   assert.equal(identity.pid, process.pid);
   assert.equal(identity.token, undefined);
   const record = JSON.parse(await readFile(running.statePath, 'utf8'));
