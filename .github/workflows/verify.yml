@@ -91,6 +91,18 @@ jobs:
       - run: npm ci
       - run: npm run build:static
       - run: npx playwright install --with-deps ${{ matrix.engine }}
+      # Linux headless runners have no physical sink. Keep the real browser
+      # audio graph/gesture test by giving Firefox and WebKit a virtual output.
+      - name: Start headless audio output
+        if: matrix.engine != 'chromium'
+        run: |
+          if ! command -v pulseaudio >/dev/null; then
+            sudo apt-get install -y pulseaudio
+          fi
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=company_idle_ci
+          pactl set-default-sink company_idle_ci
+          pactl get-default-sink
       - run: npx playwright test -c playwright.crossbrowser.config.ts --project='${{ matrix.engine }}-*'
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
